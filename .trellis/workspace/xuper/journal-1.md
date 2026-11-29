@@ -898,3 +898,42 @@ A5b标题类型和A5c删除独立实施、复核、完整验收并经PR33/34及P
 
 - A5f仍NOTGO：倾向一次完成三读取，先批准nullable read/string create、列表可操作性/keys/未知类型、batch NULL查找顺序及精确observer/type变更，再原生验证并实施。
 - 阶段3及父任务继续，PR8draft/base dev，不发布不归档；并发上限3。旧Tooltip偶发复发先保留可信事件与同时状态。
+
+
+## Session 26: Drizzle笔记完整读取与恢复清理验收及站点查询交接
+<!-- trellis-session: v=2 fp=2d60741e32de4676 -->
+
+**Date**: 2026-11-29
+**Task**: Drizzle笔记完整读取与恢复清理验收及站点查询交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A5f及有界恢复清理正式集成；保留被拒绝同步候选和原故障证据，异步方案全量验收及PR40/PR8 CI通过；下一站点detail-only仅研究预检，阶段3未完成。
+
+### Main Changes
+
+- 笔记三完整读取保留原生字段绑定、文件回退及NULL行，读写类型分离并限制无效ID的UI操作。
+- 恢复仅await已验证且关闭的临时目录原生清理，失败仍阻断；同步方案真实测试失败后保留并拒绝。
+- PR40CI46246688818与PR8CI46247614712通过，squash50e3581与受测树完全一致；原D62dirty与全部保留现场不变。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `9a61baf` | refactor(db): 迁移笔记完整读取并加固恢复清理 |
+| `50e3581` | refactor(db): 迁移笔记完整读取并加固恢复清理 |
+
+### Testing
+
+- [OK] 独立377focused/双类型/lint，pnpm test:db1495、test:all3365与UI18、原生93/真实应用48、build:check及正常hooks全部通过。
+- [OK] 首次推送在正常test:ci全绿后SSH断开exit141，确认远端不存在；仅单次命令SSH保活重试，完整hooks再次通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6a只读研究/独立预检NOTGO：先审核getSiteById单bind、raw16及stored-ID局部NULL证明，再做隔离原生差分；两列表及凭据/UI类型不扩大。
+- PR8保持draft/base dev，不发布版本、不归档阶段3；后续领域与主进程目录拆分仍待完成。

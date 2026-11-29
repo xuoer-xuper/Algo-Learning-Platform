@@ -46,6 +46,14 @@ drizzle-kit0.31.11，安装后按实际API和Electron ABI验证，不采用beta�
 
 ## A5f Notes Full Reads (2026-11-29)
 
+### Integrated Result And Next Research Boundary
+
+A5f plus its separately approved recovery prerequisite passes final local and
+required hosted gates; PR40 squash50e3581 retains exact testedtree209e684c and
+PR8CI46247614712 passes. No release/phase archive. Site-read research/precheck
+remains NOT GO; detail-only stored-ID/one-bind feasibility is the next candidate,
+not permission for nullable site lists or credential/create/import/UI widening.
+
 ### Approved Recovery Cleanup Prerequisite
 
 User accepts the isolated prerequisite2026-11-29. Governing contract is

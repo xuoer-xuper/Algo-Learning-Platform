@@ -195,3 +195,11 @@ old ASTs, original D62dirty and all incident inventories remain unchanged.
 Full details and exact evidence are in the supplemental recovery verification.
 Parent proceeds to ordinary hooks/commit/immediate push and CI; no earlier failed
 run is relabeled, no original OS cause is asserted and no release/archive follows.
+
+Work9a61baf passes normal hooks. First push transport fails141 after green
+test:ci; remote branch absence is checked. Unchanged normal-hook retry with
+per-command SSH keepalive succeeds. PR40CI46246688818 passes and squash50e3581
+matches tested tree209e684c. PR8 remains draft/open/base dev; integration
+CI46247614712 also passes with gh run watch --exit-status. See supplemental
+verification for full evidence; no installer, release or whole-phase completion
+is implied. Site detail-only research/precheck remain NOT GO for implementation.
