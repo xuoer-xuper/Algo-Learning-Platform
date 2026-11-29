@@ -159,6 +159,11 @@ function statementKind(source: string): string {
   const normalized = source.replace(/"/g, '').replace(/\s+/g, ' ').trim().toLowerCase()
   if (/^select file_path from notes /.test(normalized)) return 'lookup'
   if (/^select \* from notes /.test(normalized)) return 'list'
+  if (
+    normalized ===
+    'select id, problem_id, title, file_path, note_type, created_at, updated_at, content, word_count, deleted_at from notes where notes.problem_id = ? order by notes.updated_at desc'
+  )
+    return 'list'
   if (/^update notes /.test(normalized)) return 'update'
   if (
     normalized.startsWith(
@@ -417,6 +422,84 @@ function createdFixture(h: Harness, parent = '_standalone', id = UUID): Fixture 
   const filePath = contained(h.directory, path.join(h.directory, 'notes', parent, `${id}.md`))
   const assetsDir = contained(h.directory, path.join(path.dirname(filePath), 'assets', id))
   return { id, filePath, assetsDir }
+}
+
+function observedFullRead<T>(
+  h: Harness,
+  action: () => T,
+  fault?: { stage: 'prepare' | 'step'; error: unknown },
+): T {
+  const prepareDescriptor = Object.getOwnPropertyDescriptor(h.db, 'prepare')
+  const nativePrepare = h.db.prepare
+  const readDescriptor = Object.getOwnPropertyDescriptor(fs, 'readFileSync')
+  assert.ok(readDescriptor)
+  const nativeRead = fs.readFileSync
+  const restoreFiles = observeFiles(h)
+  const restoreClock = observeClock(h)
+  Object.defineProperty(h.db, 'prepare', {
+    configurable: true,
+    value: (query: string) => {
+      assert.match(query.trim(), /^select /i, 'Full read must not prepare a write')
+      h.trace.push('prepare:full-read')
+      if (fault?.stage === 'prepare') throw fault.error
+      const statement: Database.Statement = Reflect.apply(nativePrepare, h.db, [query])
+      for (const method of ['get', 'all', 'run'] as const) {
+        const execute = statement[method]
+        Object.defineProperty(statement, method, {
+          configurable: true,
+          value: (...parameters: unknown[]) => {
+            assert.notEqual(method, 'run', 'Full read must not execute a write')
+            h.trace.push(`${method}:full-read:${JSON.stringify(parameters)}`)
+            if (fault?.stage === 'step') throw fault.error
+            return Reflect.apply(execute, statement, parameters)
+          },
+        })
+      }
+      return statement
+    },
+  })
+  Object.defineProperty(fs, 'readFileSync', {
+    ...readDescriptor,
+    value: (...args: unknown[]) => {
+      const target = args[0]
+      assert.equal(typeof target, 'string')
+      if (typeof target !== 'string') assert.fail('Expected an owned read path')
+      const absolute = contained(h.directory, target)
+      h.trace.push(`fs:readFileSync:${path.relative(h.directory, absolute).replace(/\\/g, '/')}`)
+      return Reflect.apply(nativeRead, fs, args)
+    },
+  })
+  try {
+    return action()
+  } finally {
+    Object.defineProperty(fs, 'readFileSync', readDescriptor)
+    restoreClock()
+    restoreFiles()
+    if (prepareDescriptor) Object.defineProperty(h.db, 'prepare', prepareDescriptor)
+    else Reflect.deleteProperty(h.db, 'prepare')
+  }
+}
+
+function fullReadState(h: Harness) {
+  return {
+    rows: h.db.prepare('SELECT * FROM notes ORDER BY rowid').all(),
+    schema: h.db.prepare('SELECT * FROM sqlite_schema ORDER BY type,name').all(),
+    ledger: h.db.prepare('SELECT * FROM schema_migrations ORDER BY version').all(),
+    changes: h.db.prepare('SELECT total_changes() AS count').get(),
+    files: metadataFiles(h),
+  }
+}
+
+function assertFullReadTrace(h: Harness, reads: number): void {
+  assert.equal(h.trace.filter((item) => item === 'prepare:full-read').length, reads)
+  assert.equal(h.trace.filter((item) => /^(?:get|all):full-read:/.test(item)).length, reads)
+  assert.equal(
+    h.trace.some((item) =>
+      /^(?:clock|uuid|event:|fs:(?:writeFileSync|mkdirSync|unlinkSync|rmSync):)/.test(item),
+    ),
+    false,
+  )
+  assert.deepEqual(h.events, [])
 }
 
 async function runTests(noteProtocol: NoteProtocol): Promise<void> {
@@ -1857,6 +1940,193 @@ async function runTests(noteProtocol: NoteProtocol): Promise<void> {
       }
       assert.deepEqual(results[1], results[0])
     }
+  })
+
+  const fullReadOracleModule = await import('../db/notes-full-reads-oracle')
+  const originalFullReads = fullReadOracleModule.createNotesFullReadsOracle({
+    getDb: currentConnection().getDb,
+    readNoteFile: storage.readNoteFile,
+  })
+
+  await test('full reads retain anonymous orphan and tombstoned rows with no list or cached-detail file access', (h) => {
+    const cached = seed(h, 'cached', { deleted: true })
+    const anonymous = seed(h, 'anonymous', { nullable: true, updatedAt: 4 })
+    seed(h, 'another-anonymous', { nullable: true, updatedAt: 4 })
+    const orphan = seed(h, 'orphan', { updatedAt: 4 })
+    addAsset(h, cached)
+    h.db
+      .prepare('UPDATE notes SET note_type=?,content=? WHERE id=?')
+      .run('__proto__', initialBody, cached.id)
+    h.db.prepare('UPDATE notes SET problem_id=? WHERE id=?').run('missing-parent', orphan.id)
+    h.db
+      .prepare('UPDATE notes SET content=?,word_count=? WHERE file_path=?')
+      .run('', 991, anonymous.filePath)
+    const before = fullReadState(h)
+    const results = []
+    h.db.pragma('query_only=ON')
+    try {
+      for (const reads of [originalFullReads, service]) {
+        h.trace.length = 0
+        const value = observedFullRead(h, () => ({
+          list: reads.getNotesByProblem('problem'),
+          all: reads.getAllNotes(),
+          cached: reads.getNoteWithContent(cached.id),
+          missing: reads.getNoteWithContent('missing'),
+        }))
+        assert.equal(value.list.length, 3)
+        assert.equal(value.all.length, 4)
+        assert.equal(value.list.filter((note) => note.id === null).length, 2)
+        assert.equal(value.cached?.note_type, '__proto__')
+        assert.equal(value.cached?.content, initialBody)
+        assert.equal(value.missing, null)
+        for (const note of value.all)
+          assert.deepEqual(Object.keys(note), [
+            'id',
+            'problem_id',
+            'title',
+            'file_path',
+            'note_type',
+            'content',
+            'word_count',
+            'created_at',
+            'updated_at',
+          ])
+        assertFullReadTrace(h, 4)
+        assert.equal(
+          h.trace.some((item) => item.startsWith('fs:')),
+          false,
+        )
+        assert.deepEqual(fullReadState(h), before)
+        results.push({ value, trace: [...h.trace] })
+      }
+      assert.deepEqual(results[1], results[0])
+      assert.equal(service.getNotesByProblemForDelete('problem').length, 3)
+    } finally {
+      h.db.pragma('query_only=OFF')
+    }
+  })
+
+  await test('detail fallback retains original stale and empty headers and catches actual missing or unreadable files', (h) => {
+    const normal = seed(h, 'normal')
+    const renamed = seed(h, 'renamed')
+    const missing = seed(h, 'missing-file')
+    const unreadable = seed(h, 'unreadable')
+    addAsset(h, normal)
+    addAsset(h, renamed)
+    addAsset(h, missing)
+    addAsset(h, unreadable)
+    service.updateNoteTitle(renamed.id, 'Renamed database title')
+    fs.unlinkSync(contained(h.directory, missing.filePath))
+    const unreadableDirectory = contained(
+      h.directory,
+      path.join(h.directory, 'notes', 'unreadable-directory'),
+    )
+    fs.mkdirSync(unreadableDirectory)
+    h.db.prepare('UPDATE notes SET file_path=? WHERE id=?').run(unreadableDirectory, unreadable.id)
+    h.db.prepare('UPDATE notes SET content=?,word_count=?').run('', 991)
+    const created = observedCreate(h, () =>
+      service.createNote({ title: 'Empty created title', content: '' }),
+    )
+    h.events.length = 0
+    const before = fullReadState(h)
+    const fixtures = [
+      [normal.id, '# Title\n\nold body', 991],
+      [renamed.id, '# Title\n\nold body', 991],
+      [missing.id, '', 991],
+      [unreadable.id, '', 991],
+      [created.id, '# Empty created title\n\n', 0],
+    ] as const
+    for (const [id, body, count] of fixtures) {
+      const results = []
+      for (const reads of [originalFullReads, service]) {
+        h.trace.length = 0
+        const note = observedFullRead(h, () => reads.getNoteWithContent(id))
+        assert.equal(note?.content, body)
+        assert.equal(note?.word_count, count)
+        if (id === renamed.id) assert.equal(note?.title, 'Renamed database title')
+        assertFullReadTrace(h, 1)
+        ordered(h.trace, ['prepare:full-read', 'get:full-read:', 'fs:existsSync:'])
+        assert.equal(
+          h.trace.filter((item) => item.startsWith('fs:readFileSync:')).length,
+          id === missing.id ? 0 : 1,
+        )
+        assert.deepEqual(fullReadState(h), before)
+        results.push({ note, trace: [...h.trace] })
+      }
+      assert.deepEqual(results[1], results[0])
+    }
+  })
+
+  await test('full-read prepare and step errors preserve identity before any real file access', (h) => {
+    const fixture = seed(h, 'failure')
+    addAsset(h, fixture)
+    h.db.prepare('UPDATE notes SET content=?').run('')
+    const before = fullReadState(h)
+    for (const stage of ['prepare', 'step'] as const) {
+      const sentinel = { stage }
+      for (const reads of [originalFullReads, service]) {
+        const actions: Array<() => unknown> = [
+          () => reads.getNotesByProblem('problem'),
+          () => reads.getAllNotes(),
+          () => reads.getNoteWithContent(fixture.id),
+        ]
+        for (const action of actions) {
+          h.trace.length = 0
+          assert.throws(
+            () => observedFullRead(h, action, { stage, error: sentinel }),
+            (error) => error === sentinel,
+          )
+          assert.equal(h.trace.length, stage === 'prepare' ? 1 : 2)
+          assert.equal(
+            h.trace.some((item) => item.startsWith('fs:')),
+            false,
+          )
+          assert.deepEqual(h.events, [])
+          assert.deepEqual(fullReadState(h), before)
+        }
+      }
+    }
+    h.db.exec('ALTER TABLE notes RENAME COLUMN id TO removed_id')
+    for (const reads of [originalFullReads, service]) {
+      h.trace.length = 0
+      observedFullRead(h, () => sqliteError(() => reads.getNoteWithContent(fixture.id)))
+      assert.deepEqual(h.trace, ['prepare:full-read'])
+      assert.deepEqual(metadataFiles(h), before.files)
+    }
+  })
+
+  await test('full reads observe caller savepoint changes without cache file count or event repair', (h) => {
+    const fixture = seed(h, 'transaction-read')
+    addAsset(h, fixture)
+    const before = fullReadState(h)
+    h.db.exec('BEGIN')
+    h.db
+      .prepare('UPDATE notes SET title=?,content=?,word_count=? WHERE id=?')
+      .run('Uncommitted title', '', 991, fixture.id)
+    h.db.exec('SAVEPOINT nested')
+    h.db.prepare('UPDATE notes SET note_type=? WHERE id=?').run('constructor', fixture.id)
+    const during = fullReadState(h)
+    const results = []
+    for (const reads of [originalFullReads, service]) {
+      h.trace.length = 0
+      const value = observedFullRead(h, () => ({
+        list: reads.getNotesByProblem('problem'),
+        detail: reads.getNoteWithContent(fixture.id),
+      }))
+      assert.equal(value.detail?.title, 'Uncommitted title')
+      assert.equal(value.detail?.note_type, 'constructor')
+      assert.equal(value.detail?.content, '# Title\n\nold body')
+      assert.equal(value.list[0]?.content, '')
+      assertFullReadTrace(h, 2)
+      assert.equal(h.db.inTransaction, true)
+      assert.deepEqual(fullReadState(h), during)
+      results.push({ value, trace: [...h.trace] })
+    }
+    assert.deepEqual(results[1], results[0])
+    h.db.exec('ROLLBACK TO nested; RELEASE nested; ROLLBACK')
+    assert.deepEqual(h.db.prepare('SELECT * FROM notes ORDER BY rowid').all(), before.rows)
+    assert.deepEqual(metadataFiles(h), before.files)
+    assert.deepEqual(h.events, [])
   })
 
   console.log(`[PASS] notes native Electron storage: ${passed}/${caseNumber} groups`)

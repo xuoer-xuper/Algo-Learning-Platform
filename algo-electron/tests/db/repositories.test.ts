@@ -1,4 +1,14 @@
 import assert from 'node:assert'
+import {
+  findNoteRow,
+  listAllNoteRows,
+  listNoteRowsByProblem,
+} from '../../electron/db/repositories/notes/reads'
+import {
+  oldFindNoteRow,
+  oldListAllNoteRows,
+  oldListNoteRowsByProblem,
+} from './notes-full-reads-oracle'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -6554,6 +6564,357 @@ test('Notes create native savepoints and actual deferred COMMIT failures retain 
     assert.deepStrictEqual(db.prepare('SELECT * FROM create_commit').all(), [])
     return result
   })
+})
+
+const nativeNoteReadKeys = [
+  'id',
+  'problem_id',
+  'title',
+  'file_path',
+  'note_type',
+  'created_at',
+  'updated_at',
+  'content',
+  'word_count',
+  'deleted_at',
+]
+const nativeNoteReadQueries = {
+  problem: [oldListNoteRowsByProblem, listNoteRowsByProblem],
+  all: [oldListAllNoteRows, listAllNoteRows],
+  detail: [oldFindNoteRow, findNoteRow],
+  path: [oldFindNoteFilePath, findNoteFilePath],
+} as const
+type NativeNoteReadQuery = keyof typeof nativeNoteReadQueries
+
+function seedNativeNoteRead(db: Database.Database, row: Record<string, unknown> = {}): void {
+  const values: Record<string, unknown> = {
+    id: 'note',
+    problem_id: 'parent',
+    title: 'Title',
+    file_path: 'synthetic/path',
+    note_type: 'unknown-type',
+    created_at: 0,
+    updated_at: 2,
+    content: 'cached body',
+    word_count: 19,
+    deleted_at: null,
+    ...row,
+  }
+  db.prepare(
+    'INSERT INTO notes(id,problem_id,title,file_path,note_type,created_at,updated_at,content,word_count,deleted_at) VALUES (?,?,?,?,?,?,?,?,?,?)',
+  ).run(...nativeNoteReadKeys.map((key) => values[key]))
+}
+
+function traceNativeNoteFullRead(
+  db: Database.Database,
+  fail?: { stage: 'prepare' | 'step'; error: unknown },
+) {
+  const descriptor = Object.getOwnPropertyDescriptor(db, 'prepare')
+  const nativePrepare = db.prepare
+  const statements: Array<{ query: string; method?: string; bindings?: unknown[] }> = []
+  const trace: string[] = []
+  Object.defineProperty(db, 'prepare', {
+    configurable: true,
+    value: (query: string) => {
+      trace.push('prepare')
+      const entry: (typeof statements)[number] = { query }
+      statements.push(entry)
+      if (fail?.stage === 'prepare') throw fail.error
+      const statement: Database.Statement = Reflect.apply(nativePrepare, db, [query])
+      for (const method of ['all', 'get', 'run'] as const) {
+        const execute = statement[method]
+        Object.defineProperty(statement, method, {
+          configurable: true,
+          value: (...bindings: unknown[]) => {
+            trace.push(method)
+            entry.method = method
+            entry.bindings = bindings
+            if (fail?.stage === 'step') throw fail.error
+            return Reflect.apply(execute, statement, bindings)
+          },
+        })
+      }
+      return statement
+    },
+  })
+  return {
+    statements,
+    trace,
+    restore() {
+      if (descriptor) Object.defineProperty(db, 'prepare', descriptor)
+      else Reflect.deleteProperty(db, 'prepare')
+    },
+  }
+}
+
+function compareNativeNoteFullRead(
+  db: Database.Database,
+  query: NativeNoteReadQuery,
+  input: unknown,
+  fail?: { stage: 'prepare' | 'step'; error: unknown },
+  damaged = false,
+) {
+  const results = []
+  const observations = []
+  for (const operation of nativeNoteReadQueries[query]) {
+    const tracking = traceNativeNoteFullRead(db, fail)
+    let caught: unknown
+    let value: unknown
+    try {
+      value = Reflect.apply(operation, undefined, [db, input])
+    } catch (error) {
+      caught = error
+    } finally {
+      tracking.restore()
+    }
+    assert.strictEqual(tracking.statements.length, 1)
+    const statement = tracking.statements[0]
+    assert.ok(statement)
+    if (statement.bindings) {
+      assert.strictEqual(statement.method, query === 'problem' || query === 'all' ? 'all' : 'get')
+      assert.strictEqual(statement.bindings.length, query === 'all' ? 0 : 1)
+      if (query !== 'all') assert.strictEqual(statement.bindings[0], input)
+    }
+    if (fail) assert.strictEqual(caught, fail.error)
+    if (value && query !== 'path') {
+      const rows: unknown[] = Array.isArray(value) ? value : [value]
+      for (const row of rows) {
+        assert.ok(row && typeof row === 'object')
+        assert.deepStrictEqual(Object.keys(row), nativeNoteReadKeys)
+      }
+    }
+    results.push({
+      value,
+      error:
+        caught instanceof Error
+          ? {
+              name: caught.name,
+              code: 'code' in caught ? caught.code : undefined,
+              ...(!damaged ? { message: caught.message } : {}),
+            }
+          : caught,
+    })
+    observations.push({ trace: tracking.trace, bindings: statement.bindings })
+  }
+  assert.deepStrictEqual(results[1], results[0])
+  assert.deepStrictEqual(observations[1], observations[0])
+  return results[1]
+}
+
+test('Notes full native reads retain ten fields, NULL rows, tombstones, unknown types and DESC-only tie order', () => {
+  const db = getDbForTest()
+  for (const query of ['problem', 'all', 'detail', 'path'] as const)
+    compareNativeNoteFullRead(db, query, 'missing')
+  seedNativeNoteRead(db, { id: null, updated_at: 7, note_type: '__proto__' })
+  seedNativeNoteRead(db, { id: null, updated_at: 7, note_type: '__proto__' })
+  seedNativeNoteRead(db, { id: '', updated_at: 7, note_type: 'constructor', deleted_at: 0 })
+  seedNativeNoteRead(db, { id: 'note', updated_at: -3, note_type: 'toString', deleted_at: 8 })
+  seedNativeNoteRead(db, { id: 'orphan', problem_id: 'missing-parent', updated_at: 99 })
+  seedNativeNoteRead(db, { id: 'standalone', problem_id: null })
+  const before = nativeStatsSnapshot(db)
+  const events: DataChangedPayload[] = []
+  const off = subscribeDataChanges((event) => events.push(event))
+  const originalNow = Date.now
+  const originalUuid = crypto.randomUUID
+  Date.now = () => {
+    throw new Error('Full read acquired a clock')
+  }
+  crypto.randomUUID = () => {
+    throw new Error('Full read acquired a UUID')
+  }
+  try {
+    for (const query of ['problem', 'all', 'detail', 'path'] as const)
+      compareNativeNoteFullRead(db, query, query === 'problem' ? 'parent' : '')
+    assert.strictEqual(listNoteRowsByProblem(db, 'parent').length, 4)
+    assert.strictEqual(listAllNoteRows(db).length, 6)
+    assert.deepStrictEqual(events, [])
+    assert.deepStrictEqual(nativeStatsSnapshot(db), before)
+  } finally {
+    Date.now = originalNow
+    crypto.randomUUID = originalUuid
+    off()
+  }
+})
+
+test('Notes full native reads and amended path lookup preserve exact raw parameter containers and stored IDs', () => {
+  const db = getDbForTest()
+  for (const id of [
+    'note',
+    '',
+    "O'Reilly_%",
+    ' \t\n',
+    '\u4e2d\u6587\ud83d\ude00',
+    'nul\0tail',
+    '\ud800',
+  ])
+    seedNativeNoteRead(db, { id, problem_id: id, file_path: '', deleted_at: 0 })
+  seedNativeNoteRead(db, { id: null })
+  const inputs: unknown[] = [
+    'note',
+    '',
+    "O'Reilly_%",
+    ' \t\n',
+    '\u4e2d\u6587\ud83d\ude00',
+    'nul\0tail',
+    '\ud800',
+    null,
+    undefined,
+    123,
+    0.5,
+    NaN,
+    Infinity,
+    123n,
+    2n ** 63n,
+    true,
+    false,
+    Symbol('id'),
+    {},
+    { noteId: 'note' },
+    new Date(0),
+    () => 'note',
+    Buffer.from('note'),
+    new Uint8Array([110, 111, 116, 101]),
+    new ArrayBuffer(0),
+    [],
+    ['note'],
+    ['note', 'other'],
+    [null],
+    [undefined],
+    [['note']],
+    [{}],
+  ]
+  const before = nativeStatsSnapshot(db)
+  for (const input of inputs)
+    for (const query of ['problem', 'detail', 'path'] as const)
+      compareNativeNoteFullRead(db, query, input)
+  assert.deepStrictEqual(nativeStatsSnapshot(db), before)
+})
+
+test('Notes full native reads bypass every Date decoder including discarded deleted_at and safe integers', () => {
+  const db = getDbForTest()
+  for (const safe of [false, true]) {
+    db.defaultSafeIntegers(safe)
+    for (const value of [
+      0,
+      -1,
+      1.75,
+      8.64e15 + 1,
+      -(8.64e15 + 1),
+      9223372036854775807n,
+      'raw-time',
+      Buffer.from([0, 255]),
+    ]) {
+      db.exec('DELETE FROM notes')
+      seedNativeNoteRead(db, {
+        created_at: value,
+        updated_at: value,
+        deleted_at: value,
+        word_count: safe ? 9007199254740993n : 19,
+      })
+      const before = nativeStatsSnapshot(db)
+      for (const query of ['problem', 'all', 'detail'] as const)
+        compareNativeNoteFullRead(db, query, query === 'problem' ? 'parent' : 'note')
+      assert.deepStrictEqual(nativeStatsSnapshot(db), before)
+    }
+  }
+  db.exec('DELETE FROM notes')
+  seedNativeNoteRead(db, { created_at: 1, updated_at: 2, deleted_at: 3 })
+  assert.strictEqual(findNoteRow(db, 'note')?.deleted_at, 3n)
+  assert.throws(() => createDrizzleClient(db).select().from(ormNotes).get(), TypeError)
+  db.defaultSafeIntegers(false)
+})
+
+test('Notes full native reads preserve injected and common native preparation failures while qualifying damaged projections', () => {
+  const db = getDbForTest()
+  seedNativeNoteRead(db)
+  for (const query of ['problem', 'all', 'detail', 'path'] as const)
+    for (const stage of ['prepare', 'step'] as const)
+      compareNativeNoteFullRead(db, query, 'note', { stage, error: { query, stage } })
+  for (const column of ['id', 'problem_id', 'updated_at']) {
+    db.exec(`ALTER TABLE notes RENAME COLUMN ${column} TO damaged_column`)
+    try {
+      const result = compareNativeNoteFullRead(
+        db,
+        column === 'id' ? 'detail' : 'problem',
+        'note',
+        undefined,
+        true,
+      )
+      assert.deepStrictEqual(result?.error, { name: 'SqliteError', code: 'SQLITE_ERROR' })
+    } finally {
+      db.exec(`ALTER TABLE notes RENAME COLUMN damaged_column TO ${column}`)
+    }
+  }
+  for (const column of ['word_count', 'deleted_at', 'content', 'created_at']) {
+    db.exec(`ALTER TABLE notes RENAME COLUMN ${column} TO damaged_column`)
+    try {
+      assert.ok(oldFindNoteRow(db, 'note'))
+      const tracking = traceNativeNoteFullRead(db)
+      try {
+        assert.throws(
+          () => findNoteRow(db, 'note'),
+          (error: unknown) =>
+            error instanceof Error &&
+            error.name === 'SqliteError' &&
+            Reflect.get(error, 'code') === 'SQLITE_ERROR',
+        )
+        assert.deepStrictEqual(tracking.trace, ['prepare'])
+      } finally {
+        tracking.restore()
+      }
+    } finally {
+      db.exec(`ALTER TABLE notes RENAME COLUMN damaged_column TO ${column}`)
+    }
+  }
+  db.exec('DROP TABLE notes')
+  for (const query of ['problem', 'all', 'detail', 'path'] as const)
+    compareNativeNoteFullRead(db, query, null, undefined, true)
+})
+
+test('Notes full native reads preserve readonly, explicit closed/replaced handles and caller rollback visibility', () => {
+  const db = getDbForTest()
+  seedNativeNoteRead(db)
+  db.pragma('query_only=ON')
+  for (const query of ['problem', 'all', 'detail'] as const)
+    compareNativeNoteFullRead(db, query, query === 'problem' ? 'parent' : 'note')
+  db.pragma('query_only=OFF')
+  db.exec('BEGIN')
+  seedNativeNoteRead(db, { id: 'outer' })
+  compareNativeNoteFullRead(db, 'all', undefined)
+  db.exec('SAVEPOINT nested')
+  seedNativeNoteRead(db, { id: 'inner' })
+  compareNativeNoteFullRead(db, 'detail', 'inner')
+  db.exec('ROLLBACK TO nested; RELEASE nested')
+  assert.strictEqual(findNoteRow(db, 'inner'), undefined)
+  db.exec('ROLLBACK')
+  assert.strictEqual(listAllNoteRows(db).length, 1)
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'algo-notes-full-native-'))
+  const file = path.join(directory, 'readonly.sqlite')
+  db.prepare('VACUUM INTO ?').run(file)
+  const readonly = new NativeDatabase(file, { readonly: true })
+  const other = new NativeDatabase(':memory:')
+  try {
+    other.exec(nativeNoteCreateSchema())
+    seedNativeNoteRead(other, { title: 'independent' })
+    for (const query of ['problem', 'all', 'detail'] as const)
+      compareNativeNoteFullRead(readonly, query, query === 'problem' ? 'parent' : 'note')
+    closeDb()
+    compareNativeNoteFullRead(db, 'detail', 'note')
+    assert.strictEqual(findNoteRow(other, 'note')?.title, 'independent')
+    const next = initDbAtPath(':memory:')
+    seedNativeNoteRead(next, { title: 'reinitialized' })
+    compareNativeNoteFullRead(next, 'all', undefined)
+    assert.strictEqual(findNoteRow(other, 'note')?.title, 'independent')
+  } finally {
+    other.close()
+    readonly.close()
+    const absolute = path.resolve(directory)
+    assert.strictEqual(path.dirname(absolute), path.resolve(os.tmpdir()))
+    assert.ok(path.basename(absolute).startsWith('algo-notes-full-native-'))
+    assert.strictEqual(fs.lstatSync(absolute).isSymbolicLink(), false)
+    assert.strictEqual(path.dirname(fs.realpathSync(absolute)), fs.realpathSync(os.tmpdir()))
+    fs.rmSync(absolute, { recursive: true, force: true })
+  }
 })
 
 let dbForTest: Database.Database | null = null

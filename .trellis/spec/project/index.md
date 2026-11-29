@@ -36,9 +36,11 @@ which today.
 | [drizzle-notes-delete.md](./drizzle-notes-delete.md) | A5c explicit-handle DELETE, files-first effects, native results and batch/transaction ordering | Before notes deletion changes |
 | [drizzle-notes-content.md](./drizzle-notes-content.md) | A5d single-row CTE preserving content bind order, ignored results and file-first catch/event semantics | Before notes content updates |
 | [drizzle-notes-create.md](./drizzle-notes-create.md) | A5e eager INSERT factory, original nine bindings, getter/file/event sequencing and frozen030 qualification | Before notes creation changes |
+| [drizzle-notes-reads.md](./drizzle-notes-reads.md) | A5f full raw reads, read/create types, bounded list actions and private nullable batch boundary | Before notes full reads or their consumers change |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |
+| [recovery-scratch-cleanup.md](./recovery-scratch-cleanup.md) | Bounded native retries for verified recovery scratch, preserved terminal errors and controlled native proof | When changing successful reconstruction cleanup |
 
 ---
 

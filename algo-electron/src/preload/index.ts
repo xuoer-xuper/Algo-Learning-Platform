@@ -98,7 +98,7 @@ import type {
   CredentialCaptureResult,
   CredentialSummary,
 } from '../shared/types/credentials'
-import type { NoteRecord, SaveNoteImageResult } from '../shared/types/notes'
+import type { NoteReadRecord, NoteRecord, SaveNoteImageResult } from '../shared/types/notes'
 import type { OmniboxSuggestion, ProblemDetailRecord, ProblemRecord } from '../shared/types/problem'
 import type {
   CodeforcesSyncOutput,
@@ -339,9 +339,11 @@ const api = {
 
   notes: {
     listByProblem: (problemId: string) =>
-      ipcRenderer.invoke(IPC_CHANNELS.NOTES.LIST_BY_PROBLEM, problemId) as Promise<NoteRecord[]>,
+      ipcRenderer.invoke(IPC_CHANNELS.NOTES.LIST_BY_PROBLEM, problemId) as Promise<
+        NoteReadRecord[]
+      >,
     get: (noteId: string) =>
-      ipcRenderer.invoke(IPC_CHANNELS.NOTES.GET, noteId) as Promise<NoteRecord | null>,
+      ipcRenderer.invoke(IPC_CHANNELS.NOTES.GET, noteId) as Promise<NoteReadRecord | null>,
     create: (input: InputOf<typeof notesCreateInput>) =>
       ipcRenderer.invoke(IPC_CHANNELS.NOTES.CREATE, input) as Promise<NoteRecord>,
     updateTitle: (input: InputOf<typeof updateTitleInput>) =>
@@ -355,7 +357,7 @@ const api = {
     delete: (noteId: string) =>
       ipcRenderer.invoke(IPC_CHANNELS.NOTES.DELETE, noteId) as Promise<boolean>,
     getForDelete: (problemId: string) =>
-      ipcRenderer.invoke(IPC_CHANNELS.NOTES.GET_FOR_DELETE, problemId) as Promise<NoteRecord[]>,
+      ipcRenderer.invoke(IPC_CHANNELS.NOTES.GET_FOR_DELETE, problemId) as Promise<NoteReadRecord[]>,
     deleteByProblem: (problemId: string) =>
       ipcRenderer.invoke(IPC_CHANNELS.NOTES.DELETE_BY_PROBLEM, problemId) as Promise<number>,
     openDir: () => ipcRenderer.invoke(IPC_CHANNELS.NOTES.OPEN_DIR) as Promise<void>,

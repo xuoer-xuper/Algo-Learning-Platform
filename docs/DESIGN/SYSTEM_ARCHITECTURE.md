@@ -368,6 +368,12 @@ A3a提交读取保留全部16个字段与raw数值时间，SubmissionRow由schem
 只读时间轴submission_id允许null；公开指标仍由string题目ID构造，LLM上下文的字段白名单与最后10条顺序不变。
 首次AC空数组不获取数据库；非空IN保留重复绑定和原生变量上限，固定AC字面量不增加参数，MIN不经Date/String解码。
 
+A5f笔记读取保留十列原值和原九字段输出，三个时间列绕过Date解码；列表不丢弃墓碑、孤立记录或空ID。
+`NoteReadRecord`只将旧`NoteRecord`的ID扩为可空；列表、详情、删除确认使用读类型，创建仍是字符串ID。
+preload只改读返回类型，不添加输出解析或删除既有字段。列表用现有notes输入长度规则保护操作，
+无效行仍展示并说明原因；批量删除仍先执行NULL等值查询，不提前跳过数据库错误。输入schema、
+正文文件回读与写入通知不变；显式投影仅保证冻结030结构，不声称任意损坏DDL等价。
+
 A3b1提交去重插入按冻结030物理表/default0与NULL定义兼容范围；ORM列举16列与旧14列的差异不隐瞒为任意改表等价。
 lookup/INSERT先prepare后读参数，UUID只在miss且INSERT准备成功后生成；成功IGNORE的旧true/通知行为保留，事务仍由调用者拥有。
 

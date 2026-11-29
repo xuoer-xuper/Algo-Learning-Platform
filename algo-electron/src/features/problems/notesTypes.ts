@@ -1,4 +1,4 @@
-import type { NoteRecord } from '@shared/types/notes'
+import type { NoteReadRecord, NoteRecord } from '@shared/types/notes'
 
 export const NOTE_TYPE_LABELS: Record<string, string> = {
   solution: '题解',
@@ -15,6 +15,7 @@ export const NOTE_TYPE_LABELS: Record<string, string> = {
 
 /**
  * 笔记列表项：列表总在单题上下文里渲染，不需要 problem_id
- * （收口前是手抄副本，阶段 2 R2 改为对 NoteRecord 的 Omit，design §3）。
+ * 读取保留可空 ID；新建结果单独派生，供创建后直接打开笔记。
  */
-export type NoteItem = Omit<NoteRecord, 'problem_id'>
+export type NoteItem = Omit<NoteReadRecord, 'problem_id'>
+export type NoteCreatedItem = Omit<NoteRecord, 'problem_id'>

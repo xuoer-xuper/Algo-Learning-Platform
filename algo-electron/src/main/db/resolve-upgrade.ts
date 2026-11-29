@@ -299,10 +299,10 @@ function verifyRecoverySet(checkpoint: MigrationCheckpoint): void {
   }
 }
 
-function expectedTarget(
+async function expectedTarget(
   checkpoint: MigrationCheckpoint,
   resources?: MigrationResources,
-): RecoveryDatabaseState {
+): Promise<RecoveryDatabaseState> {
   const backupPath = path.join(checkpoint.backupDirectory, checkpoint.backupBasename)
   const temporaryDirectory = path.join(
     checkpoint.backupDirectory,
@@ -348,7 +348,7 @@ function expectedTarget(
     refuse('VALIDATION_PATH', 'Unexpected temporary validation path.')
   }
   assertNoPathLinks(temporaryDirectory)
-  fs.rmSync(temporaryDirectory, { recursive: true })
+  await fs.promises.rm(temporaryDirectory, { recursive: true, maxRetries: 3, retryDelay: 100 })
   return state
 }
 
@@ -389,7 +389,7 @@ export async function resolveUpgrade(
   verifyRecoverySet(checkpoint)
   const expected =
     request.resolution === 'keep-current'
-      ? expectedTarget(checkpoint, context.resources)
+      ? await expectedTarget(checkpoint, context.resources)
       : checkpoint.source
   withDatabase(checkpoint.databasePath, true, (database) =>
     validateDatabaseState(database, expected),
