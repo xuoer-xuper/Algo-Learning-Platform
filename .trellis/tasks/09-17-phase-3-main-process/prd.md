@@ -46,6 +46,11 @@ first-AC batches must still acquire no database. Submission writes remain separa
 
 ### A5f Recovery Prerequisite Approval (2026-11-29)
 
+Acceptance checkpoint: final independent/local/native/UI/build and required
+PR40/PR8CI pass; squash50e3581 preserves the tested tree. Phase3 stays in_progress.
+Next-site research/precheck does not authorize implementation or expand nullable
+IDs into credential, import, create or UI action contracts.
+
 User accepts the proposed narrow fix after global recovery cleanup ENOTEMPTY.
 Make removal of an already-verified and closed disposable reconstruction resilient
 to a bounded set of native retries, while preserving every final-error/startup

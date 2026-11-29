@@ -151,7 +151,43 @@ or establish antivirus, external-process or other original OS interference.
 - Context manifests now validate82implementation/74check entries, same
   historical size warnings. All60current-task dirty paths are explicitly
   classified; no original D or unrelated changes enter the commit candidate.
-- Pending: ordinary commit/push hooks, accepted feature squash and integrationCI.
+- All local and feature/integration gates completed as recorded next.
 
-No commit, push or merge is claimed at this checkpoint. No release or phase
-completion follows from the bounded A5f acceptance.
+## Commit, Push And Feature Integration
+
+Work9a61bafdb0d3efbcde082c7739d032fb891d4274 passes normal pre-commit formatting,
+lint and both full type programs. No amended commit or hook bypass. All848tested
+source bytes remain identical after hooks.
+
+First immediate normal push passes its complete test:ci (237files3365 plus18UI),
+but the SSH peer closes during the long hook and git exits141. Parent verifies
+the feature branch is absent by both ls-remote and GitHub API before retrying.
+The first log/exit remain in tmp/drizzle-a5f-push.*. This is a transport failure,
+not a test failure or evidence of the exact network-side idle policy.
+
+One unchanged retry sets only per-command SSH ServerAliveInterval30 and
+ServerAliveCountMax10. All normal hooks run again and pass; push succeeds as
+tmp/drizzle-a5f-push-keepalive.*. No persistent SSH config or product change.
+
+PR40 targets refactor/drizzle. Required CI46246688818 passes; parent follows it
+with gh run watch --exit-status. Squash50e35817400f0e71b21273c7c812a03947b15b7b
+lands2026-11-29 17:28:57 Asia/Shanghai. Its tree209e684c641b7ab4ff6705578790d1b0c452926f
+is identical to tested work9a61baf. PR8 stays draft/open/base dev;
+integrationCI46247614712 also passes, followed with gh run watch --exit-status.
+Hosted required core/packaging/docs and Electron/renderer checks are green;
+manual full/packaged/NSIS jobs stay skipped and are not claimed as executed.
+
+Original D62dirty/HEAD, original incident25entries, rejected native4entries and
+first-success3entries remain unchanged. All historical failed logs are retained.
+No release or phase completion follows from the bounded A5f acceptance.
+
+## Next Handoff
+
+Separate read-only a6a-site-reads.md and independent a6a-site-reads-precheck.md
+recommend getSiteById-only feasibility before broader nullable site-list work.
+They are NOT GO: no site production/native/type proof is accepted yet. Retain
+stored ID with an explicitly reviewed local null proof and one raw native bind;
+keep lists/shared create-import/security policy unchanged. Never translate a
+nullable site ID to undefined: CredentialVault.list(undefined) means all sites.
+Later domains and phase3 layouts remain incomplete. Session26 records only the
+accepted notes/recovery slice and this bounded next-design handoff.

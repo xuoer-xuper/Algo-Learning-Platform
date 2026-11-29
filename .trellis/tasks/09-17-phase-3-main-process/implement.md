@@ -114,7 +114,13 @@ baseline; retain exact checks and record only the new approved recovery delta.
   causal error/scheduled retry/release/success/fulfillment; no root-cause claim.
 - [x] Parent: actual-native proof, retained incident inventory and independent
  377focused/full review; actual pnpmDB1495/all3365+UI18/build pass on848snapshot.
-- [ ] Normal hooks/immediate push, accepted feature squash and PR8 integrationCI.
+- [x] Normal hooks/immediate push, accepted feature squash and PR8 integrationCI.
+
+Work9a61baf passes ordinary hooks and full test:ci. First immediate push fails141
+after SSH peer disconnect; branch absent is verified, evidence retained. One
+unchanged per-command SSH-keepalive retry reruns hooks and succeeds. PR40 required
+CI46246688818 passes, squash50e3581 matches testedtree209e684c. PR8 integration
+CI46247614712 passes; draft/open/base dev unchanged.
 
 No original incident cleanup or in-place DB read. Finite native retry count is
 not a guaranteed wall-clock bound or proof of the original OS interference cause.
@@ -139,7 +145,8 @@ not a guaranteed wall-clock bound or proof of the original OS interference cause
   ASTs; amended code-point ID policy and corrected explicit-undefined coverage.
 - [x] Parent serial native93/app48/DB1495/full3365/UI18/build with stable848
   source hashes,70protected originals and retained failed evidence.
-- [ ] Ordinary hooks/immediate push, featureCI/squash and PR8 integrationCI.
+- [x] Ordinary hooks/immediate push, PR40CI46246688818/squash50e3581 and
+  PR8CI46247614712 pass. Original D/evidence/hashes unchanged; no release/archive.
 
 Historical HOLD2026-11-29: native93/realapp48, DB48files1462, notesUI2 and build pass;
 846source hashes stable. Full237files3331tests/1conditional skip passes, but first
@@ -155,6 +162,19 @@ frozen recovery files, suppress errors or rerun until green.
 Keep original70 protected hashes; only exact approved changes, not file-wide
 rebaselines. No assertion relaxation, extra native queries, hidden NULL rows,
 storage compensation, release or archive. Later domains/layout remain incomplete.
+
+### A6a Site Detail Candidate: NOT GO
+
+After A5f accepted integration, research/a6a-site-reads.md and independent
+research/a6a-site-reads-precheck.md inventory3SELECTs/6write prepares. Prefer
+getSiteById-only feasibility: public full16-column raw projection, one original
+native bind and stored-ID local nullability proof. Exact invariant branch and
+compiled/native differential evidence still require design acceptance. Do not
+silently change mapper/types/lists/create/import/credential/UI policies or use
+sql<string>, extra bound projection, JS input-ID substitution or NULL->undefined
+credential lookup. No site code is authorized or implemented by this handoff.
+Next: persist exact bounded candidate, run fresh contained actual-native proof,
+independently review findings, then decide implementation GO. Keep cap3total.
 
 ### Earlier A5f Full Reads: NOT GO (Superseded By Reviewed GO)
 
