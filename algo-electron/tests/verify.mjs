@@ -42,6 +42,8 @@ const dbVitestFiles = [
   'tests/db/notes-create-writes.test.ts',
   'tests/db/notes-full-reads.test.ts',
   'tests/db/notes-read-observers.test.ts',
+  'tests/db/site-detail-reads.test.ts',
+  'tests/db/site-detail-callers.test.ts',
   'tests/db/omniboxSuggestions.test.ts',
   'tests/db/problemContextMigration.test.ts',
   'tests/db/problemLookup.test.ts',
@@ -250,6 +252,7 @@ function runDbElectronTests() {
     'db-dailyStatsPerformance',
   )
   runElectronNodeTest(path.join('tests', 'db', 'repositories.test.ts'), 'db-repositories')
+  runElectronNodeTest(path.join('tests', 'db', 'site-detail-native.test.ts'), 'db-site-detail')
   runNotesStorageTest()
 }
 

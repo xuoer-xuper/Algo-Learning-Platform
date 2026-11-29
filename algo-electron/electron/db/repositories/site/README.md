@@ -10,6 +10,7 @@
 
 - `types.ts`：`SiteConfigData`、导入导出类型、SQLite row 映射和导入 payload 清理。
 - `crud.ts`：站点列表、启用站点、按 id 查询、创建、更新、启停、删除非内置站点。
+- `detail.ts`：按 ID 查询的 Drizzle helper，仅包装调用方连接；保留十六列原始值、单参数绑定，三个时间列均绕过 Date 解码。
 - `builtins.ts`：应用启动时写入默认内置站点，使用 `INSERT OR IGNORE` 保留用户已有配置。
 - `importExport.ts`：站点配置导出、导入预览、确认导入和冲突覆盖。
 - `../siteRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
@@ -19,13 +20,15 @@
 - CRUD：`getAllSites`、`getEnabledSites`、`getSiteById`、`createSite`、`updateSite`、`toggleSite`、`deleteSite`。
 - Seed：`seedBuiltinSites`。
 - Import/export：`exportSitesConfig`、`previewImportSites`、`confirmImportSites`。
-- Helper：`rowToSite`、`parseImportedSite`。
+- Helper：`rowToSite`、`parseImportedSite`、`findSiteDetailRow`。
 
 ## 4. 边界规则
 
 - 内置站点 seed 只插入不存在的记录，不能覆盖用户启停状态。
 - 删除只允许非内置站点。
 - 导入预览必须跳过内置站点覆盖，并把自定义站点冲突交给用户确认。
+- 导入确认仍按数据库存储的内置标记重新检查；不能把预览结果或渲染进程传入的 `isBuiltin` 当作覆盖授权。
+- 详情缺失返回 `null`，命中时保留数据库返回的 ID 和原十三字段 mapper；局部 NULL 断言仅证明等值查询不可返回 NULL，不扩展列表、公共类型或凭据政策。显式十六列投影的兼容承诺以冻结 030 结构为限，不保证任意手动删列后的等价行为。
 - `siteRepository.ts` 是 DB 边界；新增平台时在 `repositories/site/builtins.ts` 补充 DB seed，并同步 adapter、parser、renderer 展示映射和测试。登录自动填充 pattern/selector 也必须随 seed 或站点配置一起进入 `site_configs`。
 - 不在导入导出数据中写 Cookie、源码、请求体或可复用登录态。
 

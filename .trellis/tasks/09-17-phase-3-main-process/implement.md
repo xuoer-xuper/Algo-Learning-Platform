@@ -163,7 +163,38 @@ Keep original70 protected hashes; only exact approved changes, not file-wide
 rebaselines. No assertion relaxation, extra native queries, hidden NULL rows,
 storage compensation, release or archive. Later domains/layout remain incomplete.
 
-### A6a Site Detail Candidate: NOT GO
+### A6a Site Detail: Local Acceptance Passed
+
+Parent accepts exact candidate2026-11-29 after native424diff/8controls/3DDL and
+supplement14diff/1providercontrol, both full strict programs and independent
+design recommendation. See project/drizzle-site-detail.md and feasibility/review.
+This supersedes earlier production NOTGO. Final local gates pass; normal hooks
+and hosted integration are still open, so the slice is not yet integrated.
+
+- [x] Freeze exact candidate, typed/raw/native evidence and independent review.
+- [x] Persist exact helper/service/invariant/frozen030/security scope before code.
+- [x] Core: detail.ts/crud substitution, independent site-detail-oracle.ts and
+  site-detail-reads.test.ts/site-detail-callers.test.ts. Preserve all other code.
+- [x] Second worker: new site-detail-native.test.ts and sites-detail-ipc.test.ts;
+  no existing native-suite edits. Use production helper/oracle after core freeze.
+- [x] Parent: exact2focusedDB/1native registration and exclusion; docs/protected.
+- [x] Independent pinned22types/lint/UTC254; exact new-static-test removal only.
+  Actualnative10, DB1570 before one static removal, full240files3473/native93+
+  new10/app48/UI18/build pass on amended854snapshot. Failed full log retained.
+- [ ] Normal hooks/immediate push, feature CI/squash and PR8 integrationCI.
+
+No list/nullability/security/credential/create/import policy change, no release,
+phase completion or archive. Actual parent native commands are serialized.
+
+### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
+
+Continuation2026-11-29 accepts **isolated feasibility only**, as specified in
+research/a6a-site-detail-candidate.md. Branch codex/drizzle-site-detail starts
+cc5bb64 after clean/equal-tree verification. Exact stored-local NULL invariant,
+raw16/one-bind helper and both complete strict type programs are the candidate;
+production remains NOTGO pending actual-native proof and independent review.
+Parent alone runs native gates; prototype/review workers have disjoint ownership
+and total concurrency remains3. No existing site or preserved evidence edits.
 
 After A5f accepted integration, research/a6a-site-reads.md and independent
 research/a6a-site-reads-precheck.md inventory3SELECTs/6write prepares. Prefer

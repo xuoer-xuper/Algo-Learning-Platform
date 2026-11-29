@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `sites-detail-ipc.test.ts`：站点详情的字符串输入校验、返回/错误透传，以及创建/导入严格形状和 `sites:update` 不可用边界；不扩大凭据或站点输入政策。
+
 - `insight-list-schemas.test.ts`：三种洞察输出ID的string/null边界、复访string约束、整数时间和原请求校验保持。
 
 - `channels.test.ts`：`IPC_CHANNELS`（`src/shared/constants/channels.ts`）的**值快照**。

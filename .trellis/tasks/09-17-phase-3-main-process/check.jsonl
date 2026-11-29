@@ -74,3 +74,10 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a5f-recovery-final-review.md", "reason": "Final independent complete notes+recovery review, only diagnostic wording correction,377focus/both types/protected+forensic checks; parent global gates required"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-reads.md", "reason": "Next-slice NOTGO inventory:3SELECT/6write,raw16/mapper13,one-bind stored ID and nullable credential/list risks; no site execution"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-reads-precheck.md", "reason": "Independent NOTGO detail-only recommendation; exact local NULL proof/strict compile+native gates, forbid undefined credential scope and public list widening"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-candidate.md", "reason": "Independent exact site-detail feasibility review boundary"}
+{"file": ".trellis/spec/project/drizzle-site-detail.md", "reason": "Exact site detail, original mapper/security and independent coverage boundary"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-feasibility.md", "reason": "A6a accepted native/type design evidence; not final acceptance"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-design-review.md", "reason": "A6a accepted native/type design evidence; not final acceptance"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-implementation.md", "reason": "A6a exact helper/crud and independent behavioral caller regressions"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-native-implementation.md", "reason": "A6a dedicated actual native and strict IPC boundary regressions"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-implementation-review.md", "reason": "Final independent no-blocker review; exact static-test removal,254 UTC,3473 full/native/UI/build and frozen sources; hosted gates remain"}

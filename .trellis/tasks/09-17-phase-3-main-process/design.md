@@ -44,6 +44,37 @@ drizzle-kit0.31.11，安装后按实际API和Electron ABI验证，不采用beta�
 - 当前规模：25表、electron321个TS文件、250处prepare；排除迁移222处，repository162处。
   main1164/TabManager2494/CoachOrchestrator1474行，仅作分批规划，不硬套旧计数。
 
+## A6a Site Detail Implementation GO (2026-11-29)
+
+Parent accepts research/a6a-site-detail-feasibility.md and independent
+research/a6a-site-detail-design-review.md after both full strict programs and
+first actual-native424diff/8controls/3qualifiedDDL plus bounded supplemental
+14diff/1provider-control pass. Original848source files remain byte-identical
+before GO. Governing executable contract: project/drizzle-site-detail.md.
+
+Only new site/detail.ts and getSiteById's initializer/null-proof/import change.
+Keep stored ID via local ===null guard with exact approved error text and call
+unchanged rowToSite. No mapper/types/list/write/seed/import/security changes.
+Public16 projection/3rawtimes/one-placeholder preserves native binding and
+stored encoding; frozen030 qualification and impossible NULL diagnostic are
+explicit, not promises about damaged DDL. No source query/body test exceptions.
+
+Core implementer owns helper/crud plus new independent oracle, focused reads
+and caller regressions. Second implementer owns only new dedicated native suite
+and sites IPC tests. Parent registers two focused DB suites and one native suite
+plus exact Vitest exclusion; keeps original repositories/native93 byte-identical,
+docs/spec/context/protected accounting, serial full gates and Git. Cap3total,
+no recursive delegation. Final independent review follows writer freeze.
+
+### Earlier Feasibility-Only Gate (Superseded)
+
+Parent accepts research/a6a-site-detail-candidate.md for isolated proof only.
+No production GO yet. Preserve full raw16/one native bind and unchanged mapper
+with a stored-ID local null check; do not widen lists/shared/security contracts.
+Compile the exact candidate, run actual-native differential and independently
+review before deciding implementation. The candidate records the exact proposed
+invariant text and frozen030 projection qualification. No schema/recovery edit.
+
 ## A5f Notes Full Reads (2026-11-29)
 
 ### Integrated Result And Next Research Boundary

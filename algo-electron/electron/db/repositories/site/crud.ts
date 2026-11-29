@@ -4,6 +4,7 @@ import { getDb } from '../../connection'
 import { nowMillis } from '../../../shared/time'
 import type { SiteConfigData, SiteConfigRow } from './types'
 import { rowToSite } from './types'
+import { findSiteDetailRow } from './detail'
 
 export function getAllSites(): SiteConfigData[] {
   const db = getDb()
@@ -23,9 +24,11 @@ export function getEnabledSites(): SiteConfigData[] {
 
 export function getSiteById(id: string): SiteConfigData | null {
   const db = getDb()
-  const row = db.prepare('SELECT * FROM site_configs WHERE id = ?').get(id) as
-    SiteConfigRow | undefined
-  return row ? rowToSite(row) : null
+  const row = findSiteDetailRow(db, id)
+  if (!row) return null
+  const storedId = row.id
+  if (storedId === null) throw new Error('Site detail equality query returned a null id')
+  return rowToSite({ ...row, id: storedId })
 }
 
 export function createSite(data: Omit<SiteConfigData, 'isBuiltin'>): string {
