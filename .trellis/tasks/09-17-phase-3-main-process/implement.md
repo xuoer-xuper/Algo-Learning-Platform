@@ -163,13 +163,13 @@ Keep original70 protected hashes; only exact approved changes, not file-wide
 rebaselines. No assertion relaxation, extra native queries, hidden NULL rows,
 storage compensation, release or archive. Later domains/layout remain incomplete.
 
-### A6a Site Detail: Local Acceptance Passed
+### A6a Site Detail: Integrated Acceptance Passed
 
 Parent accepts exact candidate2026-11-29 after native424diff/8controls/3DDL and
 supplement14diff/1providercontrol, both full strict programs and independent
 design recommendation. See project/drizzle-site-detail.md and feasibility/review.
-This supersedes earlier production NOTGO. Final local gates pass; normal hooks
-and hosted integration are still open, so the slice is not yet integrated.
+This supersedes earlier production NOTGO. Final local gates, normal hooks and
+hosted feature/integration checks pass; only this bounded slice is integrated.
 
 - [x] Freeze exact candidate, typed/raw/native evidence and independent review.
 - [x] Persist exact helper/service/invariant/frozen030/security scope before code.
@@ -181,10 +181,27 @@ and hosted integration are still open, so the slice is not yet integrated.
 - [x] Independent pinned22types/lint/UTC254; exact new-static-test removal only.
   Actualnative10, DB1570 before one static removal, full240files3473/native93+
   new10/app48/UI18/build pass on amended854snapshot. Failed full log retained.
-- [ ] Normal hooks/immediate push, feature CI/squash and PR8 integrationCI.
+- [x] Workfe94a4d normal hooks/immediate push; PR42CI46260979127 passes,
+  squash881d809 matches testedtree469ab9ca and PR8CI46261969655 passes.
 
 No list/nullability/security/credential/create/import policy change, no release,
 phase completion or archive. Actual parent native commands are serialized.
+
+### A6b Site Toggle/Delete: Research Only, NOT GO
+
+- [x] Static two-statement inventory and independent precheck: no concrete
+  static incompatibility in the proposed public APIs; no execution evidence.
+- [ ] After A6a integration, freeze the exact candidate and independent original
+  SQL/services. Keep toggle3bind/delete1bind+literal0, clock-before-prepare,
+  truthiness-after-prepare, untouched RunResult and both changes reads.
+- [ ] Compile both complete strict programs and run fresh contained actual
+  Electron/native differential matrices/negative controls before design GO.
+- [ ] Independently review exact candidate/evidence, then persist approval and
+  disjoint implementation/test ownership. Do not infer GO from this precheck.
+
+Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
+topic, unchanged IPC true-only script refresh and all A6a/old tests. No broader
+site/list/security/policy or main-layout work is part of this candidate.
 
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 

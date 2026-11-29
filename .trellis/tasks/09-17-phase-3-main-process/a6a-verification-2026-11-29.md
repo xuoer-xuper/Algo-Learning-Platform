@@ -130,3 +130,27 @@ Normal commit/hooks/immediate push, feature hosted CI, squash and PR8 integratio
 CI are pending. Next static candidate is only research/a6b-site-toggle-delete-
 precheck.md: two writes, still NOTGO pending exact compiled/native/design scope.
 Do not widen to nullable lists, credential policy or full site migration.
+
+## Git Integration
+
+Work commit fe94a4d0c6c8e5f9b479d48952976665b5d464de passes ordinary pre-commit
+and commit-message hooks, then immediate push with mandatory pnpm test:ci.
+Both exits0 are retained in tmp/drizzle-a6a-commit and drizzle-a6a-push logs.
+No hook bypass/amend/force push. Per-command SSH keepalive only; first push passes.
+Final854source and original848exact-delta checks stay unchanged after hooks.
+
+PR42 targets refactor/drizzle; required hosted CI46260979127 passes both fast
+guard and Electron/renderer smoke. gh run watch exits0, with manual full/package/
+installer jobs correctly not requested. Squash881d809d47032eb6f67c1e49305e44d4e7d5caa2
+merges on2026-11-29; its full tree469ab9ca846fc85f3d641d868c929dbedc3481b3
+matches tested workfe94a4d exactly. No new source changes are folded into merge.
+PR8 integration CI46261969655 passes both required jobs; gh run watch exits0.
+Hosted manual full/package/installer jobs remain unrequested, not run or passed.
+
+A6b independent static precheck is now available alongside the initial inventory.
+Both agree NOTGO: exact compiler/native/design evidence is still required for
+toggle3bind/delete1bind+literal0, clock-before-prepare, native result and two
+changes reads/event, SQL-only builtin protection and FK cascade. No production
+implementation is included. The handoff branch starts the identical integrated
+tree and carries only task/research/journal updates. Phase3 remains in_progress;
+PR8 stays draft/base dev. No release/tag, dev/master merge or task archive.
