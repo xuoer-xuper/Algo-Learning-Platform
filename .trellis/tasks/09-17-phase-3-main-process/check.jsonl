@@ -81,3 +81,5 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-implementation.md", "reason": "A6a exact helper/crud and independent behavioral caller regressions"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-native-implementation.md", "reason": "A6a dedicated actual native and strict IPC boundary regressions"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6a-site-detail-implementation-review.md", "reason": "Final independent no-blocker review; exact static-test removal,254 UTC,3473 full/native/UI/build and frozen sources; hosted gates remain"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6b-site-toggle-delete-precheck.md", "reason": "A6b static NOTGO: toggle3bind/clock-before-prepare, delete1bind literal0, two changes reads/event and native FK; exact compiler/native/design gates required"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6b-site-toggle-delete-precheck-review.md", "reason": "Independent static NOTGO: public API candidate checked, SQL builtin boundary and true-only IPC refresh; no execution or implementation approval"}

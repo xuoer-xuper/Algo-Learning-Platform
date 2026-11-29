@@ -55,7 +55,10 @@ Do not change lists, mapper/shared types, writes/seeding/import/security/UI or
 schema/history/recovery/version. Frozen030 qualification is explicit; missing
 projection-only columns are not equivalent to SELECT-star. Existing native
 site/credential safeguards stay exact. Permanent caller/import/IPC/native and
-independent/full gates remain required; this is implementation GO only.
+independent/full gates were required at this design checkpoint. Final acceptance
+now passes full3473/UI18/build and normal hooks, PR42CI46260979127 and squash
+881d809 with tested-tree equality, then PR8CI46261969655. This accepts only A6a;
+the remaining site queries, domains and phase3 are not complete.
 
 ### A5f Recovery Prerequisite Approval (2026-11-29)
 

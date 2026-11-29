@@ -937,3 +937,41 @@ A5f及有界恢复清理正式集成；保留被拒绝同步候选和原故障�
 
 - A6a只读研究/独立预检NOTGO：先审核getSiteById单bind、raw16及stored-ID局部NULL证明，再做隔离原生差分；两列表及凭据/UI类型不扩大。
 - PR8保持draft/base dev，不发布版本、不归档阶段3；后续领域与主进程目录拆分仍待完成。
+
+
+## Session 27: Drizzle站点详情迁移验收与启用删除边界交接
+<!-- trellis-session: v=2 fp=5d61f27b0bc1eade -->
+
+**Date**: 2026-11-29
+**Task**: Drizzle站点详情迁移验收与启用删除边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6a保留raw16、单原生绑定和存储ID，独立复核与全量验收通过，经PR42和PR8集成CI合入Drizzle；A6b启用/删除完成静态研究及独立预审，尚待精确编译和原生证明。
+
+### Main Changes
+
+- 只新增详情helper及替换getSiteById查询；保留mapper、列表、所有写入、导入及凭据边界；新增108行为测试和10组实际原生回归。
+- 首次全量被架构守卫拦截，精确移除一个新增源码AST测试；不改守卫/旧测试/行为断言，失败日志和修复前快照保留。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `fe94a4d` | refactor(db): 迁移站点详情并保留原生绑定与导入保护 |
+| `881d809` | refactor(db): 迁移站点详情并保留原生绑定与导入保护 (#42) |
+
+### Testing
+
+- [OK] 固定Node22.23.2双完整strict/lint及UTC254通过；最终test:all240文件3473、native93+10/realapp48/UI18和build:check通过，854源码稳定。
+- [OK] 普通hooks及首次push成功；PR42CI46260979127/squash881d809与PR8CI46261969655全绿，受测树469ab9ca一致；原D62dirty和故障现场保持不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6b仍NOTGO：先冻结toggle3bind/delete1bind+literal0、clock-before-prepare和两次changes/event契约，做两完整strict及实际native差分，再独立设计GO。
+- 阶段3继续in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态仍未手测，Tooltip复发先取证。

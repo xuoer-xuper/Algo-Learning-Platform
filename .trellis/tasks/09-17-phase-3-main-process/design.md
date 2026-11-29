@@ -46,6 +46,11 @@ drizzle-kit0.31.11，安装后按实际API和Electron ABI验证，不采用beta�
 
 ## A6a Site Detail Implementation GO (2026-11-29)
 
+Integrated acceptance: independent/local full3473/native93+10/app48/UI18/build
+and normal hooks pass. PR42CI46260979127 passes; squash881d809 matches tested
+workfe94a4d tree469ab9ca exactly, and PR8CI46261969655 passes. No release/phase
+completion or broader site scope follows. The original design proof remains:
+
 Parent accepts research/a6a-site-detail-feasibility.md and independent
 research/a6a-site-detail-design-review.md after both full strict programs and
 first actual-native424diff/8controls/3qualifiedDDL plus bounded supplemental
@@ -74,6 +79,29 @@ with a stored-ID local null check; do not widen lists/shared/security contracts.
 Compile the exact candidate, run actual-native differential and independently
 review before deciding implementation. The candidate records the exact proposed
 invariant text and frozen030 projection qualification. No schema/recovery edit.
+
+## A6b Site Toggle/Delete Research Boundary (2026-11-29)
+
+Static inventory and independent precheck recommend these two mutations as the
+next coherent candidate after A6a integration. This is NOT GO for implementation:
+research/a6b-site-toggle-delete-precheck.md and its independent precheck-review
+contain uncompiled public-API shapes, not executed native evidence.
+
+The candidate uses explicit caller-owned handles and returns untouched native
+RunResult. Toggle must keep getDb -> nowMillis -> prepare -> enabled truthiness
+-> run(flag, now, id), both SET targets and exactly three original bindings.
+Delete keeps one raw ID binding plus SQL literal is_builtin=0, no clock or
+prelookup, physical FK cascade and only the existing sites topic. DTO false is
+not deletion authorization for stored2/-1/TEXT/BLOB flags. Both services retain
+two separate changes reads with the conditional event between them.
+
+Before implementation GO, freeze exact helpers/service substitutions and
+independent original SQL/service oracles, compile both complete strict programs,
+run fresh contained actual Electron/native differentials and negative controls,
+then independently review the evidence and approve the bounded design. Retain
+A6a and all old native tests exactly. No nullable-list policy, create/update/seed/
+import conversion, credential/cookie/public/UI/schema/history/recovery/version
+change is approved. Concurrency remains at most3, parent-owned native/Git gates.
 
 ## A5f Notes Full Reads (2026-11-29)
 
