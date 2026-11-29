@@ -27,6 +27,7 @@ export default defineConfig({
       'tests/db/drizzleMigrationInterruption.test.ts',
       'tests/db/recovery-scratch-cleanup-native.test.ts',
       'tests/db/repositories.test.ts',
+      'tests/db/site-detail-native.test.ts',
       'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',

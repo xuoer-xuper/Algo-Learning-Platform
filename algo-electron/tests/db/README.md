@@ -6,6 +6,10 @@
 
 ## 2. 当前覆盖
 
+- `site-detail-reads.test.ts` / `site-detail-oracle.ts`：站点详情对照冻结原 SQL 与 mapper，验证十六列原生读取、十三键返回、单参数绑定、JSON 顺序、三个时间列不解码及事务/只读/异常边界；损坏投影列的差异明确限定，不冒充等价。
+- `site-detail-callers.test.ts`：更新的取库/时钟/详情/写入/通知顺序，以及导入预览和提交时按已存内置标记复查，保证失败不会变成缺失记录。
+- `site-detail-native.test.ts`：由既有 DB/all runner 独立串行执行的真实 Electron/SQLite 套件，不进入 Vitest；原 `repositories.test.ts` 的内置七站、重播种和恶意覆盖保护测试保持原样。
+
 - `drizzleSchema.test.ts`：固定基线SQL与生产0→30结构的25表列/默认值/null/PK、完整索引、FK和CHECK等价，并验证约束行为。
 - `drizzleClient.test.ts`：传入连接无副作用包装、Date毫秒/epoch0/null、BLOB及事务回滚；`repositories.test.ts`另在真实Electron ABI验证相同契约，不激活Drizzle迁移器。
 - `drizzleMigrationResources.test.ts`：可信SQL/journal完整集合、hash/顺序/时间/路径、缺失或篡改资源在开库前拒绝，以及开发/打包解析路径。

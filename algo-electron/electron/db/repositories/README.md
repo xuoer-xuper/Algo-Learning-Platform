@@ -19,6 +19,7 @@
 - `statsRepository.ts`：统计 repository 兼容导出口；实际实现位于 `stats/`。
 - `stats/`：趋势查询、平台分布、时间线、复访、错题、未复习、连续活跃和日统计重算。
 - `notes/`：文件路径查询、标题/类型/正文更新、删除、创建和三个完整读取均通过 Drizzle；service 保留文件、映射与通知编排。
+- `site/detail.ts`：仅按 ID 查询改为 Drizzle；列表、创建、更新、导入与内置站点保护仍保持原实现。
 - `siteRepository.ts`：站点配置 repository 兼容导出口；实际实现位于 `site/`。
 - `site/`：站点配置 CRUD、内置站点 seed、导入导出预览和确认。
 - `userScriptRepository.ts`：用户脚本 repository 兼容导出口；实际实现位于 `userScript/`。
@@ -54,6 +55,7 @@
 ## 4. 边界规则
 
 - Repository 只使用 `getDb()` 获取连接，不自己创建 `Database`。
+- 站点详情 helper 只包装显式传入的连接，保留十六列和三个时间列的原生值、单参数绑定；service 从数据库返回 ID 做局部空值证明，原十三字段 mapper 不变。兼容范围是冻结 030 结构，不保证任意手动删列后与 `SELECT *` 等价，也不扩展站点列表或凭据输入的空值政策。
 - 窄例外：`notes/file-path.ts` 接受 service 在原位置取得的显式连接，只包装该连接查询，不自行调用 `getDb()`；这保留文件操作与数据库错误顺序，不改变生命周期归属。
 - A5b 同样批准 `notes/title-type.ts` 接受显式连接完成标题/类型两条元数据更新：只返回原生 `RunResult`，不获取连接、读时钟、发通知或操作文件；service 保留两次 `changes` 判断及事件顺序。
 - A5c 的 `notes/delete.ts` 也接受显式连接并返回原生结果；service 仍先查询路径、清理文件，再执行删除和两次 `changes` 判断，helper 不接管文件或事务。

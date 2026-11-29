@@ -44,6 +44,19 @@ read-only timeline submission ID output to allow already-returned null; keep
 request/problem IDs, metric outputs and LLM privacy allowlist unchanged. Empty
 first-AC batches must still acquire no database. Submission writes remain separate.
 
+### A6a Site Detail Acceptance Boundary (2026-11-29)
+
+Parent accepts the independently reviewed detail-only design after both full
+strict type programs and actual-native438differentals/9controls/3qualifiedDDL
+checks. Convert only getSiteById, preserving one raw bind, sixteen raw columns,
+the unchanged thirteen-key mapper and current public string-ID result. Accept
+the exact stored-ID NULL invariant only as an unreachable equality diagnostic.
+Do not change lists, mapper/shared types, writes/seeding/import/security/UI or
+schema/history/recovery/version. Frozen030 qualification is explicit; missing
+projection-only columns are not equivalent to SELECT-star. Existing native
+site/credential safeguards stay exact. Permanent caller/import/IPC/native and
+independent/full gates remain required; this is implementation GO only.
+
 ### A5f Recovery Prerequisite Approval (2026-11-29)
 
 Acceptance checkpoint: final independent/local/native/UI/build and required
