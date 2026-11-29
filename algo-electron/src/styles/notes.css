@@ -113,6 +113,18 @@
   background: var(--color-accent-soft);
 }
 
+.note-item--unaddressable {
+  cursor: default;
+}
+
+.note-item__reason {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .note-item-main {
   display: flex;
   align-items: center;
@@ -212,6 +224,13 @@
 .note-item-del:hover {
   background: var(--color-danger-soft);
   color: var(--color-danger);
+}
+
+.note-item--unaddressable .note-item-del:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--text-muted);
 }
 
 /* 编辑区 */

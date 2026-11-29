@@ -175,6 +175,12 @@ type Kind = 'lookup' | 'list' | 'delete'
 function kindOf(query: string): Kind {
   if (/^\s*delete/i.test(query)) return 'delete'
   if (/select\s+\*/i.test(query)) return 'list'
+  const normalized = query.replaceAll('"', '').replace(/\s+/g, ' ').trim().toLowerCase()
+  if (
+    normalized ===
+    'select id, problem_id, title, file_path, note_type, created_at, updated_at, content, word_count, deleted_at from notes where notes.problem_id = ? order by notes.updated_at desc'
+  )
+    return 'list'
   return 'lookup'
 }
 

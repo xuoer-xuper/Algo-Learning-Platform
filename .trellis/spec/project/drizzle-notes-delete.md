@@ -10,6 +10,14 @@ IPC/UI, storage repair, directory migration or notification-policy change.
 
 ## 2. Signatures
 
+A5f amendment2026-11-29: nullable read types require private
+deleteStoredNote(string|null), public deleteNote(string) delegation and batch
+calling the private helper. The existing lookup and missing return precede an
+explicit impossible-foundNULL throw; files/DELETE/two changes reads remain in
+their original order. This is an approved private adapter, not a literal-body
+freeze or an early NULL skip. deleteNoteRow/storage/public IPC stay string.
+The exact guard and amended path binder are specified in drizzle-notes-reads.md.
+
 ```ts
 // electron/db/repositories/notes/delete.ts
 deleteNoteRow(db: Database.Database, noteId: string): Database.RunResult

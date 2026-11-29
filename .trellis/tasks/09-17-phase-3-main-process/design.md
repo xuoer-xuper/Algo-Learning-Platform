@@ -44,6 +44,66 @@ drizzle-kit0.31.11，安装后按实际API和Electron ABI验证，不采用beta�
 - 当前规模：25表、electron321个TS文件、250处prepare；排除迁移222处，repository162处。
   main1164/TabManager2494/CoachOrchestrator1474行，仅作分批规划，不硬套旧计数。
 
+## A5f Notes Full Reads (2026-11-29)
+
+### Approved Recovery Cleanup Prerequisite
+
+User accepts the isolated prerequisite2026-11-29. Governing contract is
+project/recovery-scratch-cleanup.md. The sync3/100 candidate failed actual-native
+controlled EPERM tests and is rejected, with source/bundle/evidence retained.
+After independent async-design review, replace only private expectedTarget's
+success cleanup with awaited fs.promises.rm(recursive:true,maxRetries:3,
+retryDelay:100), make that private return Promise<RecoveryDatabaseState> and
+await it from already-async resolveUpgrade before even readonly current access.
+Keep path/non-link guards and confirmed candidate close; no force/catch/finally/
+global helper or public/persisted changes. Sole production caller is the locked
+maintenance-only startup branch, already awaiting resolution; normal services
+remain excluded. Pending/rejected cleanup must not start any current/audit work.
+Append deterministic recovery faults, add separate actual-native lock controls,
+and preserve all old recovery/native cases and failed fixture25entries. Parent
+owns runner/exclusion/spec/protected accounting, serial gates and Git. This
+supersedes the request-for-approval status, not the integration HOLD before gates.
+Native async proof must observe genuine held-path failure and scheduled retry
+before external release; progress deletion alone can race concurrent traversal
+or Windows EPERM fallback. Transparent observers delegate originals unchanged.
+Finite per-path retry settings are not a global600ms/three-OS-operation bound.
+
+### Notes Read Design
+
+Parent GO accepts research/a5f-full-reads-native-feasibility.md and independent
+research/a5f-full-reads-design-review.md. Governing contract is
+project/drizzle-notes-reads.md, superseding only the earlier A5f NOTGO boundary.
+
+- reads.ts uses public getTableColumns/all-three raw timestamps and named
+  placeholders. Helpers take explicit handles; no extra ID projection or Date
+  decoding. Service keeps exact nine-key mapper and falsy-cache file fallback.
+- Read types expose nullable IDs/arbitrary string type; create stays string/enum.
+  Shared derived read schema, preload read annotations and NoteCreatedItem keep
+  create->open string-safe without output parsing or extra-field removal.
+- NoteList retains rows and existing design: code-point length1..200 action policy, tagged
+  real-string/null-ordinal keys, own-property raw type fallback, visible invalid
+  reason and isolated row/delete keyboard behavior. No editor/layout redesign.
+- Private deleteStoredNote preserves native NULL lookup before missing/guard;
+  impossible foundNULL throws before files. Public delete stays string. Path
+  helper changes to named-placeholder binder; actual native oracle parity passed.
+- Approve only spec's exact three classifier additions, old lookup type-slot,
+  derived read schema/two comments and batch adapter exceptions. Preserve all
+  old assertions/oracles, original70 protected hashes and native/app ASTs.
+- Frozen030 only: actual removed projection columns differ from SELECT-star;
+  startup/recovery validation is unchanged. No compensation or new guarantees.
+- Amendment2026-11-29: installed Zod4.6.7 measures code points, not UTF-16 units.
+  The first permanent equivalence run rejects the incorrect length assumption;
+  independent source/probe review confirms it. Preserve unchanged inputs and
+  use the spec's bounded pure code-point predicate. Add astral/mixed/combining/
+  malformed-surrogate regressions and native UI action coverage; no schema edit.
+
+Core worker owns query/service/path + focused/oracle/read IPC and two focused
+classifiers. Frontend worker owns shared/preload/feature types, NoteList/predicate/
+minimal CSS and new schema/component/native UI tests. After one slot frees,
+native worker appends query/app groups and exact app classifier. Parent owns
+spec/task/context/docs, two focused DB registrations,3-to0 ratchet, serial gates/Git.
+Cap3 total, no recursive delegation; no phase completion/archive/release.
+
 ## A5e Notes Creation (2026-11-28)
 
 Parent accepts research/a5e-create-native-feasibility.md and independent

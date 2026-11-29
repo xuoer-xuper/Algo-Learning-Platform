@@ -44,6 +44,35 @@ read-only timeline submission ID output to allow already-returned null; keep
 request/problem IDs, metric outputs and LLM privacy allowlist unchanged. Empty
 first-AC batches must still acquire no database. Submission writes remain separate.
 
+### A5f Recovery Prerequisite Approval (2026-11-29)
+
+User accepts the proposed narrow fix after global recovery cleanup ENOTEMPTY.
+Make removal of an already-verified and closed disposable reconstruction resilient
+to a bounded set of native retries, while preserving every final-error/startup
+block and all current/source data. Retain the failed forensic fixture unchanged.
+No other recovery, A5f query/UI, migration/history, schema or release change.
+Complete independent/native/full acceptance before normal push and integration.
+The first sync-options-only candidate failed actual-runtime controlled locks;
+do not ship it on the strength of passing mocks. An effective replacement must
+retain the same public API and wait for cleanup before any current-state access.
+
+### A5f Notes Full-Read Contract
+
+Parent accepts the coherent three-read scope after A5e/handoff4c5e346 and green
+PR8CI46155052596. Actual-native241 checks/230 differential operations and
+independent design review support implementation, not final acceptance.
+Preserve ten-column raw reads/nine-key output, one/zero/one binds, stored IDs,
+all rows, DESC-only ordering and unchanged file fallback. Separate nullable
+read from string-ID create types. Approve bounded invalid-ID list actions,
+tagged keys, raw unknown labels and isolated keyboard handling. Approve private
+nullable batch deletion only after native lookup/missing detection, path binder
+reproof and the precise old observer/type exceptions in drizzle-notes-reads.md.
+Explicitly qualify frozen030; damaged missing-projection-column behavior is not
+equivalent. No schema/history, input widening, dual-store repair or release.
+The notes action policy must match the installed unchanged IPC schemas, including
+their Unicode code-point length1..200. The earlier UTF-16 design assumption is
+corrected after executable equivalence evidence; valid astral IDs stay actionable.
+
 ### A5e Notes Creation Acceptance (2026-11-28)
 
 After A5d/handoff integration4fe73b3 and green PR8CI46133166016, parent accepts

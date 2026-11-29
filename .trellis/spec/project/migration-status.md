@@ -7,7 +7,7 @@
 > Plan and evidence: `.trellis/tasks/archive/2026-09/00-bootstrap-guidelines/research/spec-alignment-plan.md`,
 > `spec-alignment-report.md`, `reinvented-wheels-audit.md`.
 
-Last reviewed: 2026-11-28. Released v2.0.1 at `de89ce4` has passed final validation and
+Last reviewed: 2026-11-29. Released v2.0.1 at `de89ce4` has passed final validation and
 publication. Phase 3 A0/A1/A2a-A2c remain on the Drizzle branch: schema/client, migration
 coordinator and bounded problem queries are implemented. The current synchronization
 slice combines released durable recovery with Drizzle adoption; independent review,
@@ -104,8 +104,19 @@ DB46files1372/native88/realapp44, full231files3127/UI16 and build pass first run
 836source and66protected originals preserved. Work8e02ad3 normal hooks/immediate
 push, PR38CI46152514921/squashf27cb67 and PR8CI46153057040 pass with identical
 testedtree3129dc17. Three full reads/types/UI remain separately reviewed work;
-A5f research/precheck is NOTGO pending explicit consumer/batch/protected-type
-and observer decisions plus native proof. No future exception is approved.
+A5f preliminary NOTGO is superseded2026-11-29 by actual-native241 checks/230
+zero-difference operations and independent final design review. Parent GO on
+handoff4c5e346 approves all3 raw reads, read/create type split, bounded NoteList
+actions/keys/labels/keyboard, private nullable batch/path and precise observer/
+type/schema exceptions. Frozen030 damaged-projection-column qualification is
+explicit. Implementation and independent review now pass (UTC730/both types/lint),
+with the corrected Unicode code-point action policy matching unchanged Zod.
+Native93/realapp48, DB48files1462, notesUI2 and build pass;846source hashes stable.
+Integration is ON HOLD: the second full gate reaches unchanged production
+recovery cleanup ENOTEMPTY; its failed synthetic fixture remains untouched.
+One fresh4case diagnostic pass is not a fix. A separately approved bounded
+recovery-cleanup prerequisite is required; no commit/push/merge yet. Full global
+and integration acceptance remain pending, including the final complete UI gate.
 Later domain/layout work remains incomplete.
 See phase3 a3a/a3b1/a3b2 verification artifacts; PR8 stays draft.
 
@@ -135,7 +146,7 @@ See phase3 a3a/a3b1/a3b2 verification artifacts; PR8 stays draft.
 | Logging | ✅ 1.1（2026-11-01）：**electron-log 5.4.4**，`logger.scope()` + 脱敏 hook（原 regex 全量迁移 + `cookie=`）；RUN_AS_NODE 下文件 transport 关闭 | 同左 | 1.2 |
 | Config | ✅ 1.1（2026-11-01）：**electron-store 12**（原子存储层）+ zod 单层校验（`.default()`/`.catch()` 取代 normalizers）；conf 16 的 schema 校验会"坏文件即拒启"，与不清空红线冲突——故 schema 不传给 electron-store | 同左 | 1.3 |
 | Dev/prod isolation | ✅ 1.1（2026-11-01）：`envSetup.ts` 为 main.ts 首个 import（架构守卫强制），非打包且无冒烟 env 时 userData 加 `-dev`；冒烟覆盖优先 | 同左 | 1.3 |
-| Database | Drizzle0.45.4/Kit0.31.11 schema/client and trusted legacy/baseline coordinator; released2.0.1 recovery synchronized with preserved ancestry. Problem/submission/stats plus notes4file-path reads,2metadata writes andDELETE integrated through PR34. A5c passes independent/full2997/UI16/native75/realapp34/build and both CI gates. | Frozen historical branch; notes5queries/content-binding decision and full-read contracts pending, later domains/layout remain | 3.1; archived release-upgrade-safety |
+| Database | Drizzle0.45.4/Kit0.31.11 schema/client and trusted legacy/baseline coordinator; released2.0.1 recovery synchronized with preserved ancestry. Problem/submission/stats and notes path/metadata/delete/content/create integrated through PR38/39. A5f full reads and separately approved awaited recovery-scratch cleanup pass independent/native/full/UI/build acceptance locally; ordinary hooks and integration CI remain pending. | Frozen historical branch; complete A5f global/recovery prerequisite acceptance, then later domains/layout | 3.1; archived release-upgrade-safety |
 | Timestamps | R5: 82 INTEGER Unix-ms columns, numeric live writers/IPC/shared schemas, display-only Intl; strict history-derived local/UTC+8/SQLite `.0` conversion. Reconstructed 21/24/29 and isolated actual 24/29 copies pass; original user DBs unchanged. | Numeric timestamp target reached; future Drizzle uses timestamp_ms. See `unix-millisecond-time.md`. | 2.5 |
 | Result shape | ✅ 1.1（2026-11-01）：20 处真正的 IPC 返回统一为 `createOutputSchema()` 判别联合（6 个封闭 `code`）；34 处 `{ok:}` 经复核确认是内部校验器/运行时协议形状、不跨 IPC 边界，不转换 | 同左 | 1.4 |
 | Event bus | 9 hand-written `Set<callback>` buses + 3 `EventEmitter` | typed `EventEmitter` wrapper | 3.6 |

@@ -26,7 +26,9 @@
 - 支持删除单条笔记或题目关联笔记。
 - 正文、图片、附件解析、删除的文件路径读取共用 `db/repositories/notes/file-path.ts`；标题/类型更新委托 `db/repositories/notes/title-type.ts`，最终删除委托 `db/repositories/notes/delete.ts`。这些写入保留原连接、时钟、文件顺序及两次 `changes` 判断。
 - 正文更新委托 `db/repositories/notes/content.ts`，单行 CTE 保留四个原始绑定；路径查询仍在 catch 外，文件、时钟、字数、SQL 和通知顺序不变。正文不读 `changes`，成功的零变更仍通知并返回 true。
-- 创建写入委托 `db/repositories/notes/create.ts`，立即准备的工厂保留九个绑定，以及文件、字数、prepare、第二次输入读取、run、通知、第三次输入读取的顺序；不读取原生结果，成功零变更仍返回原构造对象。失败不补偿已写文件，SQL 回滚也不恢复文件。剩余三处原生 SQL 均为完整读取。
+- 创建写入委托 `db/repositories/notes/create.ts`，立即准备的工厂保留九个绑定，以及文件、字数、prepare、第二次输入读取、run、通知、第三次输入读取的顺序；不读取原生结果，成功零变更仍返回原构造对象。失败不补偿已写文件，SQL 回滚也不恢复文件。
+- 三个完整读取委托 `db/repositories/notes/reads.ts`，分别保持一个、零个、一个原生参数，列表仅按更新时间倒序；墓碑、孤立记录和空 ID 均保留。三时间列保持原值，service 仍返回原九字段。详情仅在缓存为假值时回读文件，保留完整旧标题头，不修复缓存或字数。
+- 读取类型允许可空 ID 与任意字符串类型；创建返回的 ID 仍为字符串。批量删除经私有 `deleteStoredNote`，空 ID 仍先执行原生等值查询，缺失即返回 false；不会跳过查询掩盖数据库错误。只有注入的不可能“NULL 参数却查到行”才在文件操作前明确报错，公开删除输入不变。
 - 标题/类型只更新 DB 元数据，不改 Markdown 或附件的路径、内容；保留原生绑定、错误与调用方事务语义。
 
 `noteAssetProtocol.ts`：

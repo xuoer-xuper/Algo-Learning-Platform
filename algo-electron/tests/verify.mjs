@@ -40,6 +40,8 @@ const dbVitestFiles = [
   'tests/db/notes-delete-writes.test.ts',
   'tests/db/notes-content-writes.test.ts',
   'tests/db/notes-create-writes.test.ts',
+  'tests/db/notes-full-reads.test.ts',
+  'tests/db/notes-read-observers.test.ts',
   'tests/db/omniboxSuggestions.test.ts',
   'tests/db/problemContextMigration.test.ts',
   'tests/db/problemLookup.test.ts',
@@ -238,6 +240,10 @@ function runDbElectronTests() {
   runElectronNodeTest(
     path.join('tests', 'db', 'drizzleMigrationInterruption.test.ts'),
     'db-drizzleMigrationInterruption',
+  )
+  runElectronNodeTest(
+    path.join('tests', 'db', 'recovery-scratch-cleanup-native.test.ts'),
+    'db-recovery-scratch-cleanup-native',
   )
   runElectronNodeTest(
     path.join('tests', 'db', 'dailyStatsPerformance.test.ts'),

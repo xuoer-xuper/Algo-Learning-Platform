@@ -10,6 +10,13 @@ All eight other native SQL boundaries and the four orchestration tails remain.
 
 ## 2. Signatures
 
+A5f amendment2026-11-29: internal findNoteFilePath accepts string|null and uses
+named-placeholder equality with prepare().get({noteId}). Public mutator/IPC IDs
+stay string. Actual-native230 differential operations include reproof against
+the unchanged A5a oracle. All row-presence/bind/error/file-order contracts remain.
+See drizzle-notes-reads.md for the precise batch/type/classifier exceptions;
+this supersedes only the original helper signature/construction below.
+
 ```ts
 // electron/db/repositories/notes/file-path.ts
 findNoteFilePath(db: Database.Database, noteId: string)

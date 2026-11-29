@@ -96,7 +96,67 @@ Cap3 total. A5d remains frozen; retain original protected hashes and their two
 historical observer exceptions, adding three exact A5d helper/oracle/test hashes.
 No success claim or compatibility qualification is inferred from mock execution.
 
-### Next A5f Full Reads: NOT GO
+## A5f Execution Boundary (2026-11-29)
+
+### User-Approved Recovery Prerequisite
+
+Approval2026-11-29: implement project/recovery-scratch-cleanup.md before resuming
+integration. Existing A5f source846 and70original protected hashes remain the
+baseline; retain exact checks and record only the new approved recovery delta.
+
+- [x] Reject sync3/100 after first actual-native controlled EPERM failure;
+  preserve immutable candidate source/bundle/evidence and deterministic150pass.
+- [x] Core worker: exact private awaited cleanup/call-site delta, original49
+  resolver cases plus33new including deferred boundary;7files172 pass.
+- [x] Native worker: separate actual Electron controlled-lock suite/helper;
+  parent owns DB-runner registration and Vitest exclusion, no old test edits.
+- [x] First actual async native control passes with EBUSY negative cases and
+  causal error/scheduled retry/release/success/fulfillment; no root-cause claim.
+- [x] Parent: actual-native proof, retained incident inventory and independent
+ 377focused/full review; actual pnpmDB1495/all3365+UI18/build pass on848snapshot.
+- [ ] Normal hooks/immediate push, accepted feature squash and PR8 integrationCI.
+
+No original incident cleanup or in-place DB read. Finite native retry count is
+not a guaranteed wall-clock bound or proof of the original OS interference cause.
+
+### Notes Read Execution
+
+- Branch codex/drizzle-notes-reads starts4c5e346, PR8CI46155052596 green. Original
+  D62dirty hashes/HEAD20ee62c and dev/master/v2.0.1 verified unchanged.
+- Gap: three native full reads and false read-ID/type declarations remain.
+  Query/service owns raw reads/fallback; shared/preload/NoteList owns truthful
+  outputs and minimal action/key/label safety. No schema/input/storage repair.
+- [x] Candidate strict/native241/230 zero differences and independent review;
+  preserve diagnostic wrong TEXT-affinity expectation failure separately.
+- [x] Parent persists full scope, frozen030 qualification, batch/path/keyboard/
+  schema and exact protected observer/type exceptions; implementation GO.
+- [x] Correct the UTF-16 design assumption after actual Zod4.6.7 equivalence
+  failure/independent source review. Parent accepts bounded pure code-point
+  counting with unchanged IPC and new boundary/component/native UI coverage.
+- [x] Disjoint backend and frontend implementation; append native/app cases after
+  a worker slot frees. Parent registration3-to0 and docs/protected accounting.
+- [x] Independent full review, both types/lint/UTC730 focused callers/protected
+  ASTs; amended code-point ID policy and corrected explicit-undefined coverage.
+- [x] Parent serial native93/app48/DB1495/full3365/UI18/build with stable848
+  source hashes,70protected originals and retained failed evidence.
+- [ ] Ordinary hooks/immediate push, featureCI/squash and PR8 integrationCI.
+
+Historical HOLD2026-11-29: native93/realapp48, DB48files1462, notesUI2 and build pass;
+846source hashes stable. Full237files3331tests/1conditional skip passes, but first
+full stops on a new doc command example (corrected), second full stops in the
+unchanged production recovery's verified-scratch cleanup with native ENOTEMPTY.
+Original failed fixture25entries retained; one fresh unchanged4case diagnostic
+passes without proving a fix. No commit/push/merge. See A5f verification and
+research/a5f-recovery-cleanup-incident.md plus independent review addendum.
+This earlier hold led to the approved bounded prerequisite recorded above;
+integration still requires its complete gates. Do not silently change other
+frozen recovery files, suppress errors or rerun until green.
+
+Keep original70 protected hashes; only exact approved changes, not file-wide
+rebaselines. No assertion relaxation, extra native queries, hidden NULL rows,
+storage compensation, release or archive. Later domains/layout remain incomplete.
+
+### Earlier A5f Full Reads: NOT GO (Superseded By Reviewed GO)
 
 Research/a5f-notes-full-reads.md evaluates all three remaining SELECTs together:
 raw full-row projections, truthful nullable read versus string-ID create types,

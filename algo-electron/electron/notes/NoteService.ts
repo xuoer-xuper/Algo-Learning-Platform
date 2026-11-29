@@ -5,6 +5,13 @@ import { updateNoteContentRow } from '../db/repositories/notes/content'
 import { prepareCreateNoteInsert } from '../db/repositories/notes/create'
 import { deleteNoteRow } from '../db/repositories/notes/delete'
 import { findNoteFilePath } from '../db/repositories/notes/file-path'
+import {
+  findNoteRow,
+  listAllNoteRows,
+  listNoteRowsByProblem,
+  type NoteDatabaseRow,
+  type NoteRead,
+} from '../db/repositories/notes/reads'
 import { updateNoteTitleRow, updateNoteTypeRow } from '../db/repositories/notes/title-type'
 import { nowMillis } from '../shared/time'
 import {
@@ -33,9 +40,9 @@ export interface Note {
   updated_at: number
 }
 
-export type NoteListItem = Note
+export type NoteListItem = NoteRead
 
-export type NoteWithContent = Note
+export type NoteWithContent = NoteRead
 
 export interface CreateNoteInput {
   problem_id?: string | null
@@ -44,31 +51,13 @@ export interface CreateNoteInput {
   note_type?: NoteType
 }
 
-/**
- * `notes` 表的行形状，字段可空性照抄 `docs/DESIGN/DATABASE_SCHEMA.md` §7.1。
- *
- * `note_type` 在库里是裸 TEXT，没有 CHECK 约束，所以这里也不谎称它是 `NoteType`
- * ——收窄发生在 `rowToNote` 里，那是唯一有资格判断的地方。
- */
-interface NoteRow {
-  id: string
-  problem_id: string | null
-  title: string
-  file_path: string
-  note_type: string
-  content: string
-  word_count: number
-  created_at: number
-  updated_at: number
-}
-
-function rowToNote(row: NoteRow): Note {
+function rowToNote(row: NoteDatabaseRow): NoteRead {
   return {
     id: row.id,
     problem_id: row.problem_id,
     title: row.title,
     file_path: row.file_path,
-    note_type: row.note_type as NoteType,
+    note_type: row.note_type,
     // 不再 `?? ''`：migration 011 的 `NOT NULL DEFAULT ''` 会回填存量行，且全仓只有一条
     // INSERT 路径且必传 content，所以这两列不可能为 null。真正的存量情况是 content 为
     // 空串——那由 `getNoteWithContent` 里的回读文件分支处理。
@@ -118,35 +107,23 @@ export function createNote(input: CreateNoteInput): Note {
 }
 
 // 按题目获取笔记列表（含 DB 缓存内容，用于预览）
-export function getNotesByProblem(problemId: string): Note[] {
+export function getNotesByProblem(problemId: string): NoteListItem[] {
   const db = getDb()
-  const rows = db
-    .prepare(
-      `
-    SELECT * FROM notes WHERE problem_id = ? ORDER BY updated_at DESC
-  `,
-    )
-    .all(problemId) as NoteRow[]
+  const rows = listNoteRowsByProblem(db, problemId)
   return rows.map(rowToNote)
 }
 
 // 获取所有笔记
-export function getAllNotes(): Note[] {
+export function getAllNotes(): NoteListItem[] {
   const db = getDb()
-  const rows = db
-    .prepare(
-      `
-    SELECT * FROM notes ORDER BY updated_at DESC
-  `,
-    )
-    .all() as NoteRow[]
+  const rows = listAllNoteRows(db)
   return rows.map(rowToNote)
 }
 
 // 获取单条笔记（优先使用 DB 缓存内容；若缓存为空则回读文件）
 export function getNoteWithContent(noteId: string): NoteWithContent | null {
   const db = getDb()
-  const row = db.prepare(`SELECT * FROM notes WHERE id = ?`).get(noteId) as NoteRow | undefined
+  const row = findNoteRow(db, noteId)
   if (!row) return null
   const note = rowToNote(row)
 
@@ -216,9 +193,14 @@ export function updateNoteType(noteId: string, noteType: NoteType): boolean {
 
 // 删除笔记（DB 记录 + 文件）
 export function deleteNote(noteId: string): boolean {
+  return deleteStoredNote(noteId)
+}
+
+function deleteStoredNote(noteId: string | null): boolean {
   const db = getDb()
   const note = findNoteFilePath(db, noteId)
   if (!note) return false
+  if (noteId === null) throw new Error('Cannot delete a note without an identifier')
 
   deleteNoteFiles(note.file_path, noteId)
 
@@ -229,7 +211,7 @@ export function deleteNote(noteId: string): boolean {
 }
 
 // 删除题目时获取关联笔记列表（不自动删除，供 UI 确认）
-export function getNotesByProblemForDelete(problemId: string): Note[] {
+export function getNotesByProblemForDelete(problemId: string): NoteListItem[] {
   return getNotesByProblem(problemId)
 }
 
@@ -238,7 +220,7 @@ export function deleteNotesByProblem(problemId: string): number {
   const notes = getNotesByProblem(problemId)
   let count = 0
   for (const note of notes) {
-    if (deleteNote(note.id)) count++
+    if (deleteStoredNote(note.id)) count++
   }
   return count
 }

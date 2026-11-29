@@ -54,7 +54,7 @@ type Methods = Pick<
 type Scenario = {
   db: Database.Database
   methods: Methods
-  lookup: typeof findNoteFilePath
+  lookup: typeof oldFindNoteFilePath
   original: boolean
   trace: string[]
   files: Map<string, string>
@@ -215,6 +215,11 @@ function statementKind(query: string): StatementKind | undefined {
   const normalized = query.replaceAll('"', '').replace(/\s+/g, ' ').trim().toLowerCase()
   if (normalized.startsWith('select file_path from notes')) return 'lookup'
   if (normalized.startsWith('select * from notes where problem_id')) return 'list'
+  if (
+    normalized ===
+    'select id, problem_id, title, file_path, note_type, created_at, updated_at, content, word_count, deleted_at from notes where notes.problem_id = ? order by notes.updated_at desc'
+  )
+    return 'list'
   if (normalized.startsWith('update notes set content')) return 'update'
   if (
     normalized.startsWith(

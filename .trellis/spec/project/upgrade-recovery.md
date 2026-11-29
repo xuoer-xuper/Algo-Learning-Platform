@@ -101,6 +101,10 @@ IPC/window/lifecycle startup, then shows the outcome and exits. Restart is expli
 - `retry-source` requires exact source state and recorded recovery files, protects current
   data and records resolution without migrating. The next normal startup creates a fresh
   protected attempt. Correct the original failure first. Partial states remain blocked.
+- Successful expected-target reconstruction cleanup has a separately approved
+  bounded native retry policy in recovery-scratch-cleanup.md (2026-11-29).
+  Only verified/closed/contained success scratch is eligible; terminal failure
+  still prevents resolution. No failed evidence or user database is deleted.
 - Repeat resolution rechecks matching state, source/current/audit and backup evidence.
   An opposite resolution, wrong ID or completed ordinary attempt is refused.
 - Normal startup independently revalidates resolved checkpoints against the matching
