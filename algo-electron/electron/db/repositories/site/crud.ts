@@ -6,6 +6,7 @@ import type { SiteConfigData, SiteConfigRow } from './types'
 import { rowToSite } from './types'
 import { findSiteDetailRow } from './detail'
 import { toggleSiteRow, deleteCustomSiteRow } from './toggle-delete'
+import { prepareCreateSiteInsert } from './create'
 
 export function getAllSites(): SiteConfigData[] {
   const db = getDb()
@@ -37,27 +38,27 @@ export function createSite(data: Omit<SiteConfigData, 'isBuiltin'>): string {
   const now = nowMillis()
   const id = data.id || crypto.randomUUID()
 
-  db.prepare(
-    `
-    INSERT INTO site_configs (id, name, domains_json, home_url, enabled, problem_url_patterns_json, submit_url_patterns_json, login_url_patterns_json, login_username_selectors_json, login_password_selectors_json, cookie_policy, adapter, is_builtin, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
-  `,
-  ).run(
+  prepareCreateSiteInsert(db).run({
     id,
-    data.name,
-    JSON.stringify(data.domains),
-    data.homeUrl,
-    data.enabled ? 1 : 0,
-    data.problemUrlPatterns ? JSON.stringify(data.problemUrlPatterns) : null,
-    data.submitUrlPatterns ? JSON.stringify(data.submitUrlPatterns) : null,
-    data.loginUrlPatterns ? JSON.stringify(data.loginUrlPatterns) : null,
-    data.loginUsernameSelectors ? JSON.stringify(data.loginUsernameSelectors) : null,
-    data.loginPasswordSelectors ? JSON.stringify(data.loginPasswordSelectors) : null,
-    data.cookiePolicy ?? null,
-    data.adapter ?? null,
+    name: data.name,
+    domainsJson: JSON.stringify(data.domains),
+    homeUrl: data.homeUrl,
+    enabled: data.enabled ? 1 : 0,
+    problemUrlPatternsJson: data.problemUrlPatterns
+      ? JSON.stringify(data.problemUrlPatterns)
+      : null,
+    submitUrlPatternsJson: data.submitUrlPatterns ? JSON.stringify(data.submitUrlPatterns) : null,
+    loginUrlPatternsJson: data.loginUrlPatterns ? JSON.stringify(data.loginUrlPatterns) : null,
+    loginUsernameSelectorsJson: data.loginUsernameSelectors
+      ? JSON.stringify(data.loginUsernameSelectors)
+      : null,
+    loginPasswordSelectorsJson: data.loginPasswordSelectors
+      ? JSON.stringify(data.loginPasswordSelectors)
+      : null,
+    cookiePolicy: data.cookiePolicy ?? null,
+    adapter: data.adapter ?? null,
     now,
-    now,
-  )
+  })
 
   emitDataChanged(['sites'])
   return id

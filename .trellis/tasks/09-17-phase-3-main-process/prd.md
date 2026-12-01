@@ -44,6 +44,17 @@ read-only timeline submission ID output to allow already-returned null; keep
 request/problem IDs, metric outputs and LLM privacy allowlist unchanged. Empty
 first-AC batches must still acquire no database. Submission writes remain separate.
 
+### A6c Site Creation Acceptance Boundary (2026-12-01)
+
+Parent accepts bounded create-only implementation after both full strict
+programs, original Git provenance, actual native219/controlled56/unsafe11/DDL6
+and independent review. Preserve eager14raw bindings, every original getter/
+JSON/UUID/clock stage, wholly ignored result, unconditional sites event and
+captured return. ExplicitNULL equivalence is limited to frozen030; disclosed
+construction/trigger/internal-FK-plan overhead is accepted, not claimed equal.
+No public/schema/history/recovery/import/security/UI or existing-test changes.
+Permanent behavioral/native/IPC/full/hosted acceptance remains required.
+
 ### A6b Site Toggle/Delete Acceptance Boundary (2026-12-01)
 
 Parent accepts the exact two-mutation design after both full strict programs,
