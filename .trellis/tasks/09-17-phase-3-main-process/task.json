@@ -21,6 +21,6 @@
   "children": [],
   "parent": "09-17-spec-alignment",
   "relatedFiles": [],
-  "notes": "A6b local acceptance2026-12-01 on codex/drizzle-site-toggle-delete/base fc34a52: exact helper/crud, independent oracle, focused93/IPC57, actualnative15 first PASS. Independent full strict/lint/UTC289; serial actual pnpmDB51files1662/full242files3623 without skips/UI18/build PASS on859stable source hashes. Original854only3exact deltas, prior70,D62dirty,incident25,feasibility296/permanent247 retained unchanged. Hooks/immediate push/featureCI/squash/PR8CI pending. A6c create static research NOTGO, no implementation. Phase3 in_progress,PR8draft/base dev,no release/archive.",
+  "notes": "A6b integrated2026-12-01: work602d1bb normal hooks/immediatepush, PR44CI46585702241/squashb5307b3 exact testedtreea40871b5 and PR8CI46587063065 PASS. Independent both complete strict/full lint/UTC289; first actualnative15, pnpmDB51files1662/full242files3623 no skips/UI18/build PASS on859stable source hashes. Original854only3exact deltas/prior70,D62dirty/incident25/feasibility296/permanent247 retained unchanged. A6c create static research+independent precheck NOTGO: eager14rawbind prepare/getter/JSON/UUID/clock/ignored-result/event/id, explicitNULL frozen030, caller catch boundaries, fullcompiler/native/plan-cost and design gates required. Handoff codex/drizzle-site-create-plan; phase3in_progress,PR8draft/base dev,no release/archive.",
   "meta": {}
 }

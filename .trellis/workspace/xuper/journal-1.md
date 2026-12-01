@@ -975,3 +975,41 @@ A6a保留raw16、单原生绑定和存储ID，独立复核与全量验收通过�
 
 - A6b仍NOTGO：先冻结toggle3bind/delete1bind+literal0、clock-before-prepare和两次changes/event契约，做两完整strict及实际native差分，再独立设计GO。
 - 阶段3继续in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态仍未手测，Tooltip复发先取证。
+
+
+## Session 28: Drizzle站点启停删除验收与创建边界交接
+<!-- trellis-session: v=2 fp=0963c3dfffebfd69 -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点启停删除验收与创建边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6b精确保留原生写入语义，独立复核和首次全套验收通过，经PR44与PR8集成CI合入Drizzle；A6c创建完成静态预检与独立复核，尚未批准实施。
+
+### Main Changes
+
+- 只新增toggle-delete helper及crud两处查询替换；SQL内置保护、凭据级联、时钟和两次changes间的sites事件保持不变，旧测试全部保持原样。
+- 新增93focused、57IPC和15组真实原生回归；负控TS2322作者错误修正并保留失败记录，不改产品和旧断言。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `602d1bb` | refactor(db): 迁移站点启停删除并保留原生写入保护 |
+| `b5307b3` | refactor(db): 迁移站点启停删除并保留原生写入保护 |
+
+### Testing
+
+- [OK] 双完整strict/full lint/UTC289、DB1662、full3623无skip、原生93+10+15/真实应用48/UI18/build首次通过，859源码稳定。
+- [OK] 普通hooks与首次push成功；PR44CI46585702241/squashb5307b3与PR8CI46587063065全绿，受测树a40871b5一致；D62dirty与保留现场不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6c保持NOTGO：eager14bind方案须精确编译/真实原生/执行计划成本/独立设计评审；保留getter与JSON顺序、原UUID回退、catch外includes边界和显式NULL限定。
+- 阶段3仍in_progress、PR8draft/base dev，不发版不归档，并发最多3；真实OJ登录态手测仍未完成，Tooltip复发先取证。
