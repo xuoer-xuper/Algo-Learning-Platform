@@ -283,3 +283,70 @@ Parent precommit source/original/provenance checks pass. A task-context invocati
 initially supplies a cwd-relative task path to a repository-root-relative API;
 the guard rejects it before any mutation. Correct root-relative path validates
 118/110entries, and docs/whitespace gates pass. Both command results are retained.
+
+## Ordinary Hooks And Feature Integration
+
+Work4347ba279d519487f89c541f38d479c8452bf8be passes ordinary pre-commit and
+commit-msg, then immediate first push with the full unchanged pre-push test:ci.
+Unique tmp/drizzle-a6d-commit-first.log/.exit0 and push-first.log/.exit0 retain
+the execution. The automatic lint-staged backup is part of the normal hook;
+no manual stash/reset, bypass, amendment or hook/source repair occurs. All869
+source hashes and original/protected/forensic inventories remain unchanged.
+
+PR48 targets only refactor/drizzle. Required feature CI46655560818 passes both
+Fast core, packaging and docs guard and Electron and renderer smoke;
+gh run watch --exit-status exits0. Manual full/packaged/NSIS jobs are skipped
+by workflow design, not claimed as hosted installer acceptance. Before merge,
+base476444a/head4347ba2 and both exact required success checks are verified.
+Normal squash uses match-head-commit without admin override.
+
+PR48 merges as b64134ef1b9f1f0fdca249a3729c61dbfc4129d7. Complete tree
+315c33c2660fce631f6df6a9d3db5851db36402a exactly equals the locally tested work
+tree. Feature CI/PR/merge/fetch/tree evidence has unique logs. PR8 remains open/
+draft/base dev on b64134e; integration CI46657156617 is running at this checkpoint.
+Feature success alone does not imply that integration CI has passed.
+
+Parent creates codex/drizzle-site-update-handoff from the fetched integrated
+head, not the local refactor/drizzle branch held by original D. Product/config/
+tests remain frozen. Separate source-only A6e research inventories the remaining
+two native list and two seed constructors to recommend the next bounded slice;
+independent review is required. No executable feasibility, nullable-ID policy,
+new public/security contract or production change is approved by that research.
+
+## Accepted Integration
+
+PR8 integration CI46657156617 completes successfully on exact headb64134e;
+both required checks pass and gh run watch --exit-status exits0. Unique CI/PR
+records and watcher logs remain in tmp/drizzle-a6d-integration-* with exit0
+sidecars. Manual release jobs are not asserted. PR8 stays open/draft/base dev.
+
+Remote dev7d8da9caf815245d3f0c12c5a30a18a35ef970f7, master and v2.0.1 target
+de89ce4b58f240236a7aa249f0a08627df0a996e, annotated tag object
+6125f0ebfb7902ab76fd0575597447a0b485456c are unchanged. Original D and all retained
+proof remain untouched. Only A6d is accepted through local, hooks and hosted
+integration. The subsequent documentation/research/session handoff requires its
+own normal commit/push/required CI, not another claim of product changes.
+
+## A6e Static Decision And Session Handoff
+
+Static research and independent review recommend only a seed UPDATE binding-
+representability decision next. Preserve the first eager INSERT OR IGNORE and
+all private seed literals. Original native single-object binding differs from
+public Drizzle positional filling in own/inherited/unused-key checks, value
+binding and getter/first-error timing; no exact public path or narrow internal-
+payload qualification is approved. CTE ordering alone cannot settle this gate.
+Both lists separately need nullable-ID output/parser/script/credential/UI
+policy. Neither dropping rows nor null-to-undefined credential broadening is
+authorized. INSERT conflict semantics remain separately deferred as well.
+
+Author corrects only compiler-gate wording to both complete tsconfig.json and
+tsconfig.tests.json programs with inherited options/includes/references plus
+full lint. Independent finite precheck finds no other static defect, records
+NOTGO and confirms A6d Session30/acceptance/log/CI consistency. No A6e candidate,
+compiler/runtime/native/SQLite execution or product change occurs. Reports are
+research/a6e-site-remaining-precheck.md and its -review.md companion.
+
+Session30 records work4347ba2/integratedb64134e, exact test/CI outcomes, retained
+failure limitations and unresolved next decisions. Phase3 remains in_progress
+and is not archived. Parent final documentation/context/protection checks and
+normal handoff commit/push/required CI remain separate closure steps.

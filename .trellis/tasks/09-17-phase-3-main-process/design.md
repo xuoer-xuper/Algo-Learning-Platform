@@ -124,8 +124,26 @@ IPC suites. Parent owns one DB/native registration and exact Vitest exclusion,
 docs/spec/task/protection, actual native/serial gates and Git. All old tests and
 other sources stay exact. No lists/seeds/shared/types/import/security/recovery/
 schema/history/layout/version edits. Cap3total/no recursion. Local permanent/
-full/UI/build acceptance passes; normal hooks and hosted integration remain
-pending. PR8 stays draft/base dev.
+full4036/UI18/build acceptance passes; work4347ba2 normal hooks/immediatepush,
+PR48CI46655560818/squashb64134e with testedtree315c33c2 equality and integration
+PR8CI46657156617 all pass. Only A6d is accepted. PR8 stays draft/base dev.
+
+### A6e Remaining Site Decision: NOT GO
+
+Source-only research recommends considering just the second eager builtin-seed
+constructor, its seven-COALESCE UPDATE, while retaining INSERT OR IGNORE and
+both lists. Original single named-object binding and public Drizzle positional
+placeholder filling are not automatically equivalent: own/inherited/unused
+properties, values and getter/first-error timing differ. No exact public path
+or explicit diagnostic qualification is accepted yet. The actual private
+eight-own-data-value payload must be distinguished from controlled arbitrary
+binding-object seams rather than silently discarding either kind of evidence.
+
+Next action is an independently reviewed binding-contract decision, not an
+executable candidate or implementation. Preserve insert-prepare/update-prepare
+before iteration, repeated JSON, per-iteration partial success, delayed changes
+short-circuit and original events. INSERT conflict semantics and list nullable-ID
+output/security policies remain separate. See research/a6e-site-remaining-precheck.md.
 
 #### Earlier Exact Feasibility-Only Boundary (Superseded)
 

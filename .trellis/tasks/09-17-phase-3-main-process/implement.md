@@ -251,7 +251,7 @@ site/list/security/policy or main-layout work is part of this candidate.
 Only A6c is accepted. Both lists/update/two seed statements and other phase3
 work remain separate. No release or phase archive.
 
-### A6d Site Update: Bounded Implementation
+### A6d Site Update: Accepted Integration
 
 - [x] Source-only inventory proposes updateSite's one UPDATE next; public API,
   dual-handle acquisition, full spread/prepare order, raw13binding/result/events,
@@ -282,7 +282,8 @@ work remain separate. No release or phase archive.
   immutable869source snapshot verifies with only approved new-test assertion move.
 - [x] First actual full246files4036 without skips, native/app suites, UI18 and
   build:check pass;869source/original/protected/retained evidence is unchanged.
-- [ ] Ordinary hooks/immediate push and feature/integration hosted acceptance.
+- [x] Work4347ba2 passes ordinary hooks/immediatepush; PR48CI46655560818 passes,
+  squashb64134e matches testedtree315c33c2 exactly; PR8CI46657156617 passes.
 
 Only new site/update.ts and one import/prepare-run expression in crud.ts are
 approved now, plus new focused/oracle/native/IPC tests and exact registrations.
@@ -293,6 +294,27 @@ undefined and ignored-key/symbol effects stay; no patch-whitelist/no-op shortcut
 new builtin predicate or notification policy. Preserve every old test/fixture.
 The source-only stale shared comment is not permission to change runtime or
 protected source. Concurrency stays at most3total; no recursive delegation.
+
+### A6e Remaining Site Queries: Static Decision Gate
+
+- [x] Inventory the remaining two lists and two seed constructors; prefer the
+  seed COALESCE UPDATE alone for the next binding-representability decision.
+- [x] Independent static review confirms the UPDATE-only decision direction;
+  complete production/tests strict and full-lint gate wording is corrected.
+  No representation, qualification, executable candidate or product GO follows.
+- [ ] Before any executable candidate: resolve original one-named-object versus
+  public Drizzle positional binding. Either establish a supported exact path,
+  separately review an explicit bounded internal-payload qualification, or keep
+  native UPDATE. No option is approved by the inventory alone.
+- [ ] Only after that decision, authorize isolated exact compiler/native/DDL/
+  plan-cost proof and independent design review before product GO.
+
+Research is NOTGO for implementation. Preserve both eager prepares, untouched
+INSERT OR IGNORE and all seed data/iteration/short-circuit result/event behavior.
+ON CONFLICT DO NOTHING does not establish OR IGNORE parity. Lists require a
+separate truthful nullable-ID/read-output/parser/script/credential/UI decision;
+null-to-undefined must never broaden a scoped credential lookup. No public,
+security, schema, recovery or old-test exception is approved. Phase3 stays open.
 
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 

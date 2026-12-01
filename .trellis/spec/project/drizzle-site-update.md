@@ -16,8 +16,10 @@ independent strict2/full lint/UTC682, first DB1916/full246files4036 with no
 skips, original native93/10/15/15/app48, UI18 and build:check. The first permanent
 native15/16 failure is test readback contaminating its own call trace; retain
 448closed entries, the exact assertion-order correction and separate457-entry
-16/16 pass. No product/oracle/old-test change follows. Hosted integration remains
-a separate gate; phase3 and the remaining site queries are not complete.
+16/16 pass. No product/oracle/old-test change follows. Normal hooks/immediate
+push for work4347ba2 and PR48CI46655560818 pass; squashb64134e retains tested
+tree315c33c2 exactly, followed by PR8CI46657156617 PASS. This slice is accepted;
+phase3 and the remaining site queries are not complete.
 
 Approved product scope is new electron/db/repositories/site/update.ts and one
 import/prepare-run expression in crud.ts. Two lists, two seed constructors,
