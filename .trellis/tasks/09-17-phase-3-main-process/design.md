@@ -82,6 +82,18 @@ invariant text and frozen030 projection qualification. No schema/recovery edit.
 
 ## A6b Site Toggle/Delete Implementation GO (2026-12-01)
 
+### Integrated Work And Next Research Boundary
+
+Final independent UTC289/both complete strict/full lint and first native15,
+DB1662/full3623/UI18/build pass on859stable sources. Work602d1bb passes normal
+hooks/immediatepush; PR44CI46585702241 passes and squashb5307b3 preserves the
+testedtreea40871b5. PR8 integrationCI46587063065 passes, still draft/base dev.
+A6c static precheck/review proposes createSite only, NOTGO: eager14rawbind
+preparation, original getter/JSON/UUID/clock/event/return order and explicit
+deleted_atNULL/frozen030 qualification need exact typed/native/plan/cost proof.
+Preserve import's includes/id evaluation outside the create catch and old UUID
+fallback; no list/update/seed/import/policy conversion or release is approved.
+
 Parent accepts the exact frozen public helpers/service substitutions after both
 complete strict programs and first actual-native137differentials/21controlled
 seams/7negative controls/3qualifiedDDL pass. Independent design check has no

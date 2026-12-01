@@ -52,8 +52,11 @@ and independent review. Preserve three toggle bindings, one delete binding and
 SQL literal builtin0; original clocks, two changes reads and middle event stay.
 Deletion authorization remains SQL-only with native credential FK cascade, not
 the DTO's boolean interpretation. No other site/shared/security/UI/schema/history/
-recovery policy changes. Permanent regression/native/IPC, independent full review
-and serial full gates remain required before acceptance and integration.
+recovery policy changes. Permanent regression/native/IPC and independent UTC289
+pass; first native15/DB1662/full3623/UI18/build and normal hooks pass on859stable
+sources. PR44CI46585702241/squashb5307b3 retain the tested tree, followed by green
+PR8CI46587063065. Only A6b is accepted; A6c create research/precheck remains NOTGO
+until exact complete compiler/native/plan evidence and independent design review.
 
 ### A6a Site Detail Accepted Scope (2026-11-29)
 

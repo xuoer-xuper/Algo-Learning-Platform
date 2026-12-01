@@ -146,6 +146,29 @@ All859source/config/test hashes remain unchanged across serial native/DB/full/
 UI/build. Normal commit/hooks, immediate push, feature CI/squash and PR8
 integration CI remain pending. No release, dev/master merge or phase archive.
 
+## Git Integration Checkpoint
+
+Work602d1bb86cf9885b558753814143d6a208e64ded passes ordinary pre-commit and
+commit-message hooks, then immediate push with full mandatory pnpm test:ci.
+Both first exits0 are retained at tmp/drizzle-a6b-commit and drizzle-a6b-push.
+No amend/force/bypass, source/assertion changes or retry. Hook formatting leaves
+all859product/config/test hashes unchanged.
+
+PR44 targets refactor/drizzle. Required hosted CI46585702241 passes both fast
+guard and Electron/renderer smoke; gh run watch exits0. Manual hosted full/
+packaged/installer jobs are not requested, rather than claimed as passed.
+Squashb5307b38c75183b98677e0a12a97dc70644eebb0 merges2026-12-01 and its full
+treea40871b56bbe3a2cecc4840aac53a15055d59e5d exactly equals tested work602d1bb.
+PR8 integrationCI46587063065 passes both required jobs; gh run watch exits0.
+PR8 stays open/draft/base dev, with all hosted manual jobs unrequested.
+
+Only after this accepted work commit, a separate handoff branch starts at the
+same integrated tree. A6c creation static research/independent review remains
+NOTGO, proposing eager14rawbind INSERT with explicit frozen030 qualification.
+Parent incorporates three wording clarifications: import includes/id runs
+outside create catch, the old falsey-ID UUID fallback remains, and final full
+lint is mandatory. No A6c product/compiler/native proof or implementation GO.
+
 ## Preserved Evidence
 
 Original incident case-zPE4Iv25entries, rejected synchronous case-FgfxiG and

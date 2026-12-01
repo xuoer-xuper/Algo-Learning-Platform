@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 27
-- **Last Active**: 2026-11-29
+- **Total Sessions**: 28
+- **Last Active**: 2026-12-01
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~977 | Active |
+| `journal-1.md` | ~1015 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 28 | 2026-12-01 | Drizzle站点启停删除验收与创建边界交接 | `602d1bb`, `b5307b3` | `refactor/drizzle` |
 | 27 | 2026-11-29 | Drizzle站点详情迁移验收与启用删除边界交接 | `fe94a4d`, `881d809` | `refactor/drizzle` |
 | 26 | 2026-11-29 | Drizzle笔记完整读取与恢复清理验收及站点查询交接 | `9a61baf`, `50e3581` | `refactor/drizzle` |
 | 25 | 2026-11-28 | Drizzle笔记创建迁移集成验收与完整读取边界交接 | `8e02ad3`, `f27cb67` | `refactor/drizzle` |

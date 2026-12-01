@@ -187,7 +187,7 @@ hosted feature/integration checks pass; only this bounded slice is integrated.
 No list/nullability/security/credential/create/import policy change, no release,
 phase completion or archive. Actual parent native commands are serialized.
 
-### A6b Site Toggle/Delete: Implementation GO
+### A6b Site Toggle/Delete: Integrated Acceptance Passed
 
 Parent GO2026-12-01 follows exact compiled/actual-native/independent proof.
 Branch codex/drizzle-site-toggle-delete starts fc34a52; parent owns native/Git.
@@ -213,11 +213,27 @@ NOTGO remain historical checkpoints, superseded only for the exact two writes.
   full lint and UTC9files289regressions pass. First parent actual native15 passes.
 - [x] Parent first serial native15/DB51files1662/full242files3623/UI18/build
   pass on859stable source hashes. Original854/prior70/retained inventories pass.
-- [ ] Normal hooks/immediatepush/featureCI/squash/PR8integrationCI.
+- [x] Work602d1bb passes normal hooks/immediatepush; PR44CI46585702241 passes,
+  squashb5307b3 retains testedtreea40871b5 exactly.
+- [x] PR8integrationCI46587063065 passes; draft/base dev unchanged.
 
 Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
 topic, unchanged IPC true-only script refresh and all A6a/old tests. No broader
 site/list/security/policy or main-layout work is part of this candidate.
+
+### A6c Site Creation: Static Research Only, NOT GO
+
+- [x] Initial create-only inventory and independent source review; parent applies
+  precise catch/UUID/full-lint wording clarifications, without source changes.
+- [ ] Separately authorize exact isolated eager14bind candidate and independent
+  original oracle. Compile both complete strict programs before actual native.
+- [ ] Prove original getter/JSON/UUID/clock/preparation/ignored-result/sites/id
+  semantics, actual caller/COMMIT behavior and site-specific plans/cost. Retain
+  changed-default/damaged-DDL differences; explicitNULL is not universal omission.
+- [ ] Independent evidence review and persisted executable contract before GO.
+
+No A6c implementation or type/native success follows from these static reports.
+Both lists/update/two seed statements and other phase3 work remain separate.
 
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 
