@@ -6,8 +6,16 @@ A6c replaces only createSite's native INSERT constructor after integrated
 1d9b093. Parent accepts bounded implementation GO2026-12-01 following both
 complete strict programs, actual installed native219differentials/56controlled
 seams/11unsafe controls/6qualified DDL cases and independent design review.
-This accepts the exact candidate and disclosed cost/DDL qualifications, not
-permanent regression, full-product, hosted integration or release acceptance.
+That original design decision accepted the exact candidate and disclosed
+cost/DDL qualifications, not permanent/full-product/hosted/release acceptance.
+Subsequent integrated acceptance is recorded next.
+
+Integrated acceptance2026-12-01: permanent111focused/112IPC/native15,
+independent strict2/fullLint/UTC503, first DB1773/full3846without skips/app48/
+UI18/build and normal hooks pass on864stable sources. Work818ed99 passes
+PR46CI46621173352; squash458840c preserves testedtree80e80abe, followed by
+green PR8CI46623007913. This accepts only the bounded create conversion, not
+the remaining site queries, phase completion or a release.
 
 Approved product scope is new electron/db/repositories/site/create.ts and one
 prepare/run expression substitution/import in crud.ts. Both lists, update, two

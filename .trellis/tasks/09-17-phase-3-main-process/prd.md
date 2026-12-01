@@ -53,7 +53,12 @@ JSON/UUID/clock stage, wholly ignored result, unconditional sites event and
 captured return. ExplicitNULL equivalence is limited to frozen030; disclosed
 construction/trigger/internal-FK-plan overhead is accepted, not claimed equal.
 No public/schema/history/recovery/import/security/UI or existing-test changes.
-Permanent behavioral/native/IPC/full/hosted acceptance remains required.
+Permanent111focused/112IPC/native15, independent strict2/fullLint/UTC503 and
+first DB1773/full244files3846without skips/app48/UI18/build pass on864stable
+sources. Work818ed99 passes normal hooks/immediatepush; PR46CI46621173352 and
+squash458840c preserve testedtree80e80abe, then PR8CI46623007913 passes.
+Only A6c is accepted. A6d update-only static research remains NOTGO pending
+exact compiler/native/plan-cost evidence and independent design approval.
 
 ### A6b Site Toggle/Delete Acceptance Boundary (2026-12-01)
 
@@ -66,8 +71,9 @@ the DTO's boolean interpretation. No other site/shared/security/UI/schema/histor
 recovery policy changes. Permanent regression/native/IPC and independent UTC289
 pass; first native15/DB1662/full3623/UI18/build and normal hooks pass on859stable
 sources. PR44CI46585702241/squashb5307b3 retain the tested tree, followed by green
-PR8CI46587063065. Only A6b is accepted; A6c create research/precheck remains NOTGO
-until exact complete compiler/native/plan evidence and independent design review.
+PR8CI46587063065. At that earlier checkpoint only A6b was accepted; A6c create
+research/precheck was NOTGO until exact compiler/native/plan evidence and
+independent design review. The A6c acceptance above supersedes that earlier hold.
 
 ### A6a Site Detail Accepted Scope (2026-11-29)
 

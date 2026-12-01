@@ -88,12 +88,15 @@ actual installed native219differentials/56controlled/11unsafe/6qualifiedDDL.
 Governing seven-section contract: project/drizzle-site-create.md. Explicitly
 accept frozen030 deleted_atNULL qualification and measured construction/trigger
 spool/internal-FK-plan costs; no per-write DDL or performance-equivalence claim.
-This is implementation GO only, not permanent/full/hosted acceptance.
+That original decision was implementation GO only, not permanent/full/hosted
+acceptance. The subsequent accepted integration is recorded next.
 
 Local acceptance now passes111focused/112IPC/native15, independent strict2/full
 lint/UTC503, first actual DB1773/full244files3846(no skips)/app48/UI18/build on
 864stable sources. No old test or product contract changed during review.
-Normal hooks and feature/integration CI/squash are still pending.
+Work818ed99 passes normal hooks/immediatepush; PR46CI46621173352 passes and
+squash458840c preserves testedtree80e80abe. PR8 integrationCI46623007913 passes,
+still open/draft/base dev. Only this slice is accepted, not the site domain.
 
 Core worker owns new site/create.ts, one expression/import in crud.ts, independent
 original create/import oracle and focused behavioral suite. Separate worker owns
@@ -103,6 +106,25 @@ No existing test/observer or SQL-budget change. Only createSite is converted;
 both lists/update/two seed prepares and all other policies/layers stay exact.
 Maximum3agents including parent, no recursive delegation. Source proof remains
 immutable; all859original hashes were exact before approval.
+
+### A6d Update-Only Static Research Boundary
+
+The next proposed slice is updateSite's one native UPDATE, not lists or seeds.
+research/a6d-site-update-precheck.md and its independent precheck-review are
+source-only NOTGO: no exact candidate has been compiled or executed. Preserve
+outer write handle, clock, separately acquired detail read, missing return,
+complete native object spread, eager preparation, thirteen raw arguments,
+ignored result, unconditional sites event and true. Do not turn an empty patch
+into a no-op or skip explicitly undefined/ignored enumerable keys and symbols.
+The existing import builtin guard and its outside-create-catch overwrite path
+stay intact; sites:update remains absent. No public/nullability/security change.
+
+Installed Drizzle SET construction follows schema order, not object order.
+An eager explicit-handle public thirteen-binding scalar-CTE factory is only a
+proposal. Exact full compiler/native/oracle/trigger/COMMIT/DDL/plan-cost proof
+and independent design review must precede a governing spec or implementation.
+No old-test observer exception, dependency/ABI change or broad framework is
+approved. Five site native constructors remain; A6d would leave four.
 
 ### Earlier A6c Feasibility-Only Authorization (Superseded)
 
@@ -122,9 +144,10 @@ Final independent UTC289/both complete strict/full lint and first native15,
 DB1662/full3623/UI18/build pass on859stable sources. Work602d1bb passes normal
 hooks/immediatepush; PR44CI46585702241 passes and squashb5307b3 preserves the
 testedtreea40871b5. PR8 integrationCI46587063065 passes, still draft/base dev.
-A6c static precheck/review proposes createSite only, NOTGO: eager14rawbind
+At that earlier A6b checkpoint, A6c static precheck/review proposed createSite
+only, NOTGO (superseded by the A6c acceptance above): eager14rawbind
 preparation, original getter/JSON/UUID/clock/event/return order and explicit
-deleted_atNULL/frozen030 qualification need exact typed/native/plan/cost proof.
+deleted_atNULL/frozen030 qualification needed exact typed/native/plan/cost proof.
 Preserve import's includes/id evaluation outside the create catch and old UUID
 fallback; no list/update/seed/import/policy conversion or release is approved.
 
