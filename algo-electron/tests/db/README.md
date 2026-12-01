@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `site-toggle-delete-writes.test.ts` / `site-toggle-delete-oracle.ts`：启停／删除对照原 SQL 和完整旧函数，验证原生绑定、时钟／结果／通知顺序、内置标记 SQL 限制、级联、触发器和事务边界。
+- `site-toggle-delete-native.test.ts`：既有 DB/all runner 下的独立真实 Electron 套件，验证当前实现的原生写入与凭据级联；不替换既有站点或恢复测试。
 - `site-detail-reads.test.ts` / `site-detail-oracle.ts`：站点详情对照冻结原 SQL 与 mapper，验证十六列原生读取、十三键返回、单参数绑定、JSON 顺序、三个时间列不解码及事务/只读/异常边界；损坏投影列的差异明确限定，不冒充等价。
 - `site-detail-callers.test.ts`：更新的取库/时钟/详情/写入/通知顺序，以及导入预览和提交时按已存内置标记复查，保证失败不会变成缺失记录。
 - `site-detail-native.test.ts`：由既有 DB/all runner 独立串行执行的真实 Electron/SQLite 套件，不进入 Vitest；原 `repositories.test.ts` 的内置七站、重播种和恶意覆盖保护测试保持原样。

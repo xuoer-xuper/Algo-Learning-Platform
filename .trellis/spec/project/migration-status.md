@@ -7,7 +7,7 @@
 > Plan and evidence: `.trellis/tasks/archive/2026-09/00-bootstrap-guidelines/research/spec-alignment-plan.md`,
 > `spec-alignment-report.md`, `reinvented-wheels-audit.md`.
 
-Last reviewed: 2026-11-29. Released v2.0.1 at `de89ce4` has passed final validation and
+Last reviewed: 2026-12-01. Released v2.0.1 at `de89ce4` has passed final validation and
 publication. Phase 3 A0/A1/A2a-A2c remain on the Drizzle branch: schema/client, migration
 coordinator and bounded problem queries are implemented. The current synchronization
 slice combines released durable recovery with Drizzle adoption; independent review,
@@ -25,9 +25,16 @@ actual native10, full240files3473/native93+10/app48/UI18 and build:check, with
 854stable source hashes. One new source-text test was removed after the unchanged
 architecture guard rejected it; no runtime assertion or old test was weakened.
 Workfe94a4d passes normal hooks/immediate push; PR42CI46260979127 passes,
-squash881d809 retains testedtree469ab9ca and PR8CI46261969655 passes. A6b toggle/
-delete and independent precheck remain static research only, pending exact
-compiler/native/design evidence; no release or phase closure.
+squash881d809 retains testedtree469ab9ca and PR8CI46261969655 passes. Handoff
+PR43/fc34a52 and latest PR8CI46264275138 pass. A6b toggle/delete implementation
+GO2026-12-01 follows both complete strict programs and first actual native137/
+controlledseams21/negativecontrols7/qualifiedDDL3 plus independent design review.
+Only the two mutations and explicit-handle helper are approved; native3/1binds,
+SQL builtin0, clocks/results/events/FK stay exact. Permanent implementation and
+independent UTC289/both complete types/full lint pass. First actual native15,
+DB51files1662, full242files3623 without skips/UI18 and build:check pass on859
+stable source hashes. Hooks/feature/integration CI are pending; no release or
+phase closure.
 
 PR15 merge317cd9f preserves release ancestry; PR15 and PR8 CI passed. This
 unpublished build is not v2.0.1. A2d deletion passed local differential/native/full gates

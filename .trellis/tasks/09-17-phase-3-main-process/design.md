@@ -80,7 +80,28 @@ Compile the exact candidate, run actual-native differential and independently
 review before deciding implementation. The candidate records the exact proposed
 invariant text and frozen030 projection qualification. No schema/recovery edit.
 
-## A6b Site Toggle/Delete Research Boundary (2026-11-29)
+## A6b Site Toggle/Delete Implementation GO (2026-12-01)
+
+Parent accepts the exact frozen public helpers/service substitutions after both
+complete strict programs and first actual-native137differentials/21controlled
+seams/7negative controls/3qualifiedDDL pass. Independent design check has no
+blocker. Evidence is run-nRN5FZ/evidence.json, with unchanged source/runtime/
+bundle hashes. Governing executable contract: project/drizzle-site-toggle-delete.md.
+
+Only new site/toggle-delete.ts and crud.ts's two mutation expressions/import
+are approved production changes. Core implementer owns those plus independent
+oracle and focused writes test. Separate worker owns dedicated native and IPC
+test files; original native/A6a suites stay exact. Parent owns one focused DB
+registration, one native registration/exclusion, specs/docs/protected accounting,
+serial full/native gates and Git. No SQL-budget entry changes. Cap3total.
+
+### Earlier Feasibility-Only Boundary (Superseded)
+
+Continuation2026-12-01 authorizes isolated exact feasibility under
+research/a6b-site-toggle-delete-candidate.md, not production implementation.
+Start at integrated fc34a52 with clean C tree and854original source hashes.
+Compile exact public helpers in both complete programs, then parent-run actual
+native proof and independent design review. All previous exclusions remain.
 
 Static inventory and independent precheck recommend these two mutations as the
 next coherent candidate after A6a integration. This is NOT GO for implementation:

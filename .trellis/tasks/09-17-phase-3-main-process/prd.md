@@ -44,7 +44,18 @@ read-only timeline submission ID output to allow already-returned null; keep
 request/problem IDs, metric outputs and LLM privacy allowlist unchanged. Empty
 first-AC batches must still acquire no database. Submission writes remain separate.
 
-### A6a Site Detail Acceptance Boundary (2026-11-29)
+### A6b Site Toggle/Delete Acceptance Boundary (2026-12-01)
+
+Parent accepts the exact two-mutation design after both full strict programs,
+actual-native137differentals/21controlled seams/7negative controls/3qualifiedDDL
+and independent review. Preserve three toggle bindings, one delete binding and
+SQL literal builtin0; original clocks, two changes reads and middle event stay.
+Deletion authorization remains SQL-only with native credential FK cascade, not
+the DTO's boolean interpretation. No other site/shared/security/UI/schema/history/
+recovery policy changes. Permanent regression/native/IPC, independent full review
+and serial full gates remain required before acceptance and integration.
+
+### A6a Site Detail Accepted Scope (2026-11-29)
 
 Parent accepts the independently reviewed detail-only design after both full
 strict type programs and actual-native438differentals/9controls/3qualifiedDDL
