@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。
+
 - `sites-detail-ipc.test.ts`：站点详情的字符串输入校验、返回/错误透传，以及创建/导入严格形状和 `sites:update` 不可用边界；不扩大凭据或站点输入政策。
 
 - `insight-list-schemas.test.ts`：三种洞察输出ID的string/null边界、复访string约束、整数时间和原请求校验保持。

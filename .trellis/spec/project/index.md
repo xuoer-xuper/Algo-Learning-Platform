@@ -38,6 +38,7 @@ which today.
 | [drizzle-notes-create.md](./drizzle-notes-create.md) | A5e eager INSERT factory, original nine bindings, getter/file/event sequencing and frozen030 qualification | Before notes creation changes |
 | [drizzle-notes-reads.md](./drizzle-notes-reads.md) | A5f full raw reads, read/create types, bounded list actions and private nullable batch boundary | Before notes full reads or their consumers change |
 | [drizzle-site-detail.md](./drizzle-site-detail.md) | A6a raw16/one-bind detail, stored-ID narrowing and unchanged credential/import boundaries | Before site detail changes |
+| [drizzle-site-toggle-delete.md](./drizzle-site-toggle-delete.md) | A6b raw mutation bindings, native results and SQL-only builtin deletion protection | Before site toggle/delete changes |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |

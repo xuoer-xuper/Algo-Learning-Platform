@@ -5,6 +5,7 @@ import { nowMillis } from '../../../shared/time'
 import type { SiteConfigData, SiteConfigRow } from './types'
 import { rowToSite } from './types'
 import { findSiteDetailRow } from './detail'
+import { toggleSiteRow, deleteCustomSiteRow } from './toggle-delete'
 
 export function getAllSites(): SiteConfigData[] {
   const db = getDb()
@@ -102,16 +103,14 @@ export function updateSite(id: string, data: Partial<SiteConfigData>): boolean {
 export function toggleSite(id: string, enabled: boolean): boolean {
   const db = getDb()
   const now = nowMillis()
-  const result = db
-    .prepare('UPDATE site_configs SET enabled = ?, updated_at = ? WHERE id = ?')
-    .run(enabled ? 1 : 0, now, id)
+  const result = toggleSiteRow(db, id, enabled, now)
   if (result.changes > 0) emitDataChanged(['sites'])
   return result.changes > 0
 }
 
 export function deleteSite(id: string): boolean {
   const db = getDb()
-  const result = db.prepare('DELETE FROM site_configs WHERE id = ? AND is_builtin = 0').run(id)
+  const result = deleteCustomSiteRow(db, id)
   if (result.changes > 0) emitDataChanged(['sites'])
   return result.changes > 0
 }

@@ -187,17 +187,33 @@ hosted feature/integration checks pass; only this bounded slice is integrated.
 No list/nullability/security/credential/create/import policy change, no release,
 phase completion or archive. Actual parent native commands are serialized.
 
-### A6b Site Toggle/Delete: Research Only, NOT GO
+### A6b Site Toggle/Delete: Implementation GO
+
+Parent GO2026-12-01 follows exact compiled/actual-native/independent proof.
+Branch codex/drizzle-site-toggle-delete starts fc34a52; parent owns native/Git.
+Governing contract: project/drizzle-site-toggle-delete.md. Old reports marked
+NOTGO remain historical checkpoints, superseded only for the exact two writes.
 
 - [x] Static two-statement inventory and independent precheck: no concrete
   static incompatibility in the proposed public APIs; no execution evidence.
-- [ ] After A6a integration, freeze the exact candidate and independent original
+- [x] After A6a integration, freeze the exact candidate and independent original
   SQL/services. Keep toggle3bind/delete1bind+literal0, clock-before-prepare,
   truthiness-after-prepare, untouched RunResult and both changes reads.
-- [ ] Compile both complete strict programs and run fresh contained actual
+- [x] Compile both complete strict programs and run fresh contained actual
   Electron/native differential matrices/negative controls before design GO.
-- [ ] Independently review exact candidate/evidence, then persist approval and
+- [x] Independently review exact candidate/evidence, then persist approval and
   disjoint implementation/test ownership. Do not infer GO from this precheck.
+- [x] Core: exact helper/crud plus independent oracle and93focused regressions;
+  both complete strict programs/scoped lint/format and5files212regressions pass.
+- [x] Second worker: dedicated native15groups and strict IPC57 regressions,
+  no old edits. One negative-control TS2322 authoring failure retained/fixed.
+- [x] Parent: exact DB/native registrations and exclusion, docs/spec/protection;
+  original854only3exact deltas, prior70 and retained/D inventories pass.
+- [x] Independent implementation review has no blocker; both full strict programs,
+  full lint and UTC9files289regressions pass. First parent actual native15 passes.
+- [x] Parent first serial native15/DB51files1662/full242files3623/UI18/build
+  pass on859stable source hashes. Original854/prior70/retained inventories pass.
+- [ ] Normal hooks/immediatepush/featureCI/squash/PR8integrationCI.
 
 Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
 topic, unchanged IPC true-only script refresh and all A6a/old tests. No broader
