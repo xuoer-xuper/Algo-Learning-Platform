@@ -1013,3 +1013,41 @@ A6b精确保留原生写入语义，独立复核和首次全套验收通过，�
 
 - A6c保持NOTGO：eager14bind方案须精确编译/真实原生/执行计划成本/独立设计评审；保留getter与JSON顺序、原UUID回退、catch外includes边界和显式NULL限定。
 - 阶段3仍in_progress、PR8draft/base dev，不发版不归档，并发最多3；真实OJ登录态手测仍未完成，Tooltip复发先取证。
+
+
+## Session 29: Drizzle站点创建集成验收与更新边界交接
+<!-- trellis-session: v=2 fp=b2c79621b9ee8ba4 -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点创建集成验收与更新边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6c站点创建经完整本地验收、正常hooks和PR46/PR8必需CI合入Drizzle；A6d更新完成静态研究，精确编译和原生证明尚未开展。
+
+### Main Changes
+
+- 仅增加create helper与原创建表达式替换，保留14原生绑定、getter/JSON/UUID顺序、忽略结果和原事件/返回语义；新增111focused、112IPC、15组native。
+- 冻结030显式NULL与构造/触发器成本限定已明示；旧测试/公共接口/安全和恢复策略不变，作者错误日志及现场保留。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `818ed99` | refactor(db): 迁移站点创建并保留原生绑定与通知顺序 |
+| `458840c` | refactor(db): 迁移站点创建并保留原生绑定与通知顺序 (#46) |
+
+### Testing
+
+- [OK] 双完整strict/full lint/独立UTC503、首次DB1773/full244文件3846无skip、native93+10+15+15/真实应用48/UI18/build通过，864源码哈希稳定。
+- [OK] 普通hooks和首次推送通过；PR46CI46621173352/squash458840c与PR8CI46623007913全绿，受测树80e80abe一致；D62dirty和全部保留现场不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6d更新保持NOTGO：保留外层写句柄/内层详情读取、完整spread和13绑定顺序，先做精确compiler/native/plan-cost证明与独立设计评审。
+- 阶段3仍in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态/安装器验收未新增，Tooltip复发先取证。

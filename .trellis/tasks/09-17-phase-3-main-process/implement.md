@@ -221,7 +221,7 @@ Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
 topic, unchanged IPC true-only script refresh and all A6a/old tests. No broader
 site/list/security/policy or main-layout work is part of this candidate.
 
-### A6c Site Creation: Bounded Implementation GO
+### A6c Site Creation: Integrated Acceptance
 
 - [x] Initial create-only inventory and independent source review; parent applies
   precise catch/UUID/full-lint wording clarifications, without source changes.
@@ -244,11 +244,33 @@ site/list/security/policy or main-layout work is part of this candidate.
   actual native15/DB52files1773/app48 pass with864stable source hashes.
 - [x] First actual pnpm test:all244files3846/no skips/native93+10+15+15/app48/
   UI18 and build:check pass on864stable sources. Protected/D/evidence intact.
-- [ ] Ordinary hooks/immediatepush and accepted feature/integration CI/squash
-  with tested-tree equality; no PR8-to-dev/master or release authorization.
+- [x] Work818ed99 normal hooks/immediatepush, PR46CI46621173352 and squash
+  458840c with exact testedtree80e80abe; PR8CI46623007913 passes. PR8 remains
+  open/draft/base dev; no PR8-to-dev/master or release authorization.
 
-This authorizes implementation, not acceptance. Both lists/update/two seed
-statements and other phase3 work remain separate. No release or phase archive.
+Only A6c is accepted. Both lists/update/two seed statements and other phase3
+work remain separate. No release or phase archive.
+
+### A6d Site Update: Static Precheck Only
+
+- [x] Source-only inventory proposes updateSite's one UPDATE next; public API,
+  dual-handle acquisition, full spread/prepare order, raw13binding/result/events,
+  import and absent direct-update IPC boundaries are recorded in research.
+- [x] Independent static review finds no blocker in the proposed direction;
+  complete compiler-gate wording is corrected in research, no product change.
+  This is not exact-candidate or implementation GO.
+- [ ] Separately authorize/freeze exact eager public candidate and independent
+  original UPDATE/full-service/import oracles; compile both complete programs.
+- [ ] Parent executes isolated actual native/negative controls/DDL/trigger/COMMIT
+  and site-specific plan/cost evidence; independent design review before GO.
+- [ ] Only after explicit bounded GO: permanent focused/native/IPC implementation,
+  independent check, serial full/UI/build, ordinary hooks and hosted acceptance.
+
+No production edits or executable feasibility probe yet. Full-spread explicit
+undefined and ignored-key/symbol effects stay; no patch-whitelist/no-op shortcut,
+new builtin predicate or notification policy. Preserve every old test/fixture.
+The source-only stale shared comment is not permission to change runtime or
+protected source. Concurrency stays at most3total; no recursive delegation.
 
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 

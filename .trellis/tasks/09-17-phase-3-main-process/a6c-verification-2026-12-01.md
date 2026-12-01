@@ -231,3 +231,65 @@ OJ login or trusted-sender/transport acceptance. No installer acceptance is
 inferred. Existing A4b2 Tooltip incident remains unexplained: on recurrence,
 stop/capture trusted input/leave/focus/scroll and simultaneous tooltip/payload/
 label/hit geometry before retry, not sleeps/forcedfocus/repeatedhover/weakerchecks.
+
+## Ordinary Hooks And Feature Integration
+
+Work818ed99c85c9243701db6c45b78e99dc225f573d passes ordinary pre-commit and
+commit-msg checks, then immediate first push with the complete normal pre-push
+pnpm test:ci gate. Evidence is tmp/drizzle-a6c-commit-first.log/.exit0 and
+tmp/drizzle-a6c-push-first.log/.exit0. No bypass, source repair or hook retry.
+All864source hashes and every protected/original/forensic inventory still match.
+
+PR46 required CI46621173352 passes both Fast core, packaging and docs guard
+and Electron and renderer smoke. The manual full/packaged/NSIS jobs are skipped
+by workflow design, not claimed as hosted installer acceptance. Existing
+pnpm/action-setup Node20 deprecation annotation is retained; no workflow change.
+gh run watch --exit-status exits0. Remote head818ed99 and base refactor/drizzle
+are verified before the normal squash merge, without admin override.
+
+PR46 merges at2026-12-01T10:05:02Z as
+458840c320f05213c324975b8c4237a92f5950b8. Its complete Git tree
+80e80abefd75fead8935934c0d2a14652a87b1c4 exactly equals the locally tested work
+tree. Feature CI/PR and merge records are retained in uniquely named tmp logs.
+PR8 stays open/draft/base dev; integrationCI46623007913 is running at this
+checkpoint. No final integration result is inferred from feature CI.
+
+Parent creates codex/drizzle-site-create-handoff from the fetched integration,
+without switching the D-held local refactor/drizzle branch. Product/config/test
+sources remain unchanged. A6d update-only static research and independent
+precheck are authorized in separate owned research files, not executable
+feasibility or production implementation. Phase3 remains in_progress.
+
+## Accepted Integration And Next Research
+
+PR8 integrationCI46623007913 completes successfully on head458840c. Both
+required jobs pass and gh run watch --exit-status exits0; manual release jobs
+are not asserted. Exact CI/PR JSON and watcher output remain in
+tmp/drizzle-a6c-integration-ci-record.log,
+tmp/drizzle-a6c-integration-pr-record.log and
+tmp/drizzle-a6c-integration-watch-first.log, each with its exit0 sidecar.
+PR8 remains open/draft/base dev. Remote dev7d8da9caf815245d3f0c12c5a30a18a35ef970f7,
+master and v2.0.1 targetde89ce4b58f240236a7aa249f0a08627df0a996e remain unchanged;
+annotated tag object6125f0ebfb7902ab76fd0575597447a0b485456c is unchanged too.
+
+A6c is accepted through integrated hosted checks. All864product/config/test
+sources and protected evidence remain frozen; handoff edits are task/spec/
+journal/research only. A6d proposes updateSite's one UPDATE: preserve separate
+outer/inner handles, full native object spread, eager preparation, thirteen
+raw bindings, ignored result and existing import/notification boundaries.
+No typed/executed candidate exists yet. Static research and independent
+precheck are not production GO; later lists/seeds/domains/layout remain open.
+The independent static review finds no blocker in that tentative direction;
+the worker corrects the compiler-gate description to both complete production
+and tests programs, and retains the integrated A6a oracle baseline. Existing
+undefined-skipping source-comment drift is recorded, not used to change runtime.
+Session29 records accepted A6c commits818ed99/458840c and the next NOTGO gates.
+No phase is archived; the documentation-only handoff has its own normal
+commit/push/required-CI obligations, separate from accepted product evidence.
+
+Independent read-only handoff review confirms CI identities, Session29,
+in_progress/PR8draft status and A6d NOTGO. Parent labels older A6b/A6c design
+holds as historical to prevent stale-context ambiguity; no behavioral finding
+or product edit results. Context validation passes111implement/103check entries
+with only existing oversized-history warnings. Documentation gate and exact
+864source/original/protected/forensic checks pass before handoff commit.
