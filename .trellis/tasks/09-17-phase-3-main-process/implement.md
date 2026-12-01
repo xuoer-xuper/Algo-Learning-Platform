@@ -221,19 +221,34 @@ Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
 topic, unchanged IPC true-only script refresh and all A6a/old tests. No broader
 site/list/security/policy or main-layout work is part of this candidate.
 
-### A6c Site Creation: Static Research Only, NOT GO
+### A6c Site Creation: Bounded Implementation GO
 
 - [x] Initial create-only inventory and independent source review; parent applies
   precise catch/UUID/full-lint wording clarifications, without source changes.
-- [ ] Separately authorize exact isolated eager14bind candidate and independent
-  original oracle. Compile both complete strict programs before actual native.
-- [ ] Prove original getter/JSON/UUID/clock/preparation/ignored-result/sites/id
-  semantics, actual caller/COMMIT behavior and site-specific plans/cost. Retain
-  changed-default/damaged-DDL differences; explicitNULL is not universal omission.
-- [ ] Independent evidence review and persisted executable contract before GO.
+- [x] Continuation2026-12-01 authorizes research/a6c-site-create-candidate.md
+  for isolated exact proof only;859original files frozen at integrated1d9b093.
+- [x] Freeze exact eager14bind candidate and independent original oracle;
+  worker and independent reviewer pass both complete strict programs. Parent
+  verifies original Git1d9b093 snapshots and both full oracle bodies; nine typed
+  hashes remain exact. First authoring/missing-oracle compiler failure retained.
+- [x] First actual native219differentals/56controlled/11negative/6qualifiedDDL
+  proves original getter/JSON/UUID/clock/preparation/result/sites/id and actual
+  COMMIT behavior; copied IPC seam remains controlled. Retain site-specific
+  plans/cost and changed-DDL differences; explicitNULL is not universal omission.
+- [x] Independent evidence review recommends bounded GO; parent explicitly
+  accepts measured construction/trigger/internal-FK work and frozen030 omitted
+  column qualification in project/drizzle-site-create.md before production edits.
+- [x] Disjoint core111/oracle and native15/IPC112 implementation, parent exact
+  registrations/docs/protected accounting. No old tests/observer changes.
+- [x] Independent final review, both full types/lint and UTC503 pass; first
+  actual native15/DB52files1773/app48 pass with864stable source hashes.
+- [x] First actual pnpm test:all244files3846/no skips/native93+10+15+15/app48/
+  UI18 and build:check pass on864stable sources. Protected/D/evidence intact.
+- [ ] Ordinary hooks/immediatepush and accepted feature/integration CI/squash
+  with tested-tree equality; no PR8-to-dev/master or release authorization.
 
-No A6c implementation or type/native success follows from these static reports.
-Both lists/update/two seed statements and other phase3 work remain separate.
+This authorizes implementation, not acceptance. Both lists/update/two seed
+statements and other phase3 work remain separate. No release or phase archive.
 
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 

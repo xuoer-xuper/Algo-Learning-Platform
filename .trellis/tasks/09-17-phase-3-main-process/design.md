@@ -80,6 +80,40 @@ Compile the exact candidate, run actual-native differential and independently
 review before deciding implementation. The candidate records the exact proposed
 invariant text and frozen030 projection qualification. No schema/recovery edit.
 
+## A6c Site Creation Implementation GO (2026-12-01)
+
+Parent accepts the exact candidate after independent reviewer repeats both
+complete strict programs, parent Git oracle provenance verification and first
+actual installed native219differentials/56controlled/11unsafe/6qualifiedDDL.
+Governing seven-section contract: project/drizzle-site-create.md. Explicitly
+accept frozen030 deleted_atNULL qualification and measured construction/trigger
+spool/internal-FK-plan costs; no per-write DDL or performance-equivalence claim.
+This is implementation GO only, not permanent/full/hosted acceptance.
+
+Local acceptance now passes111focused/112IPC/native15, independent strict2/full
+lint/UTC503, first actual DB1773/full244files3846(no skips)/app48/UI18/build on
+864stable sources. No old test or product contract changed during review.
+Normal hooks and feature/integration CI/squash are still pending.
+
+Core worker owns new site/create.ts, one expression/import in crud.ts, independent
+original create/import oracle and focused behavioral suite. Separate worker owns
+new native and actual-registration IPC tests. Parent owns exact DB/native suite
+registration/Vitest exclusion, docs/spec/context/protection/serial gates/Git.
+No existing test/observer or SQL-budget change. Only createSite is converted;
+both lists/update/two seed prepares and all other policies/layers stay exact.
+Maximum3agents including parent, no recursive delegation. Source proof remains
+immutable; all859original hashes were exact before approval.
+
+### Earlier A6c Feasibility-Only Authorization (Superseded)
+
+Continuation authorizes isolated exact feasibility at integrated1d9b093 after
+PR45/latest PR8CI46593483535 pass. Governing research boundary is
+research/a6c-site-create-candidate.md. All859original product/config/test files
+are frozen. Public eager14bind CTE/helper plus exact original service-expression
+shape must pass both complete strict programs, actual native/caller differential,
+changed-DDL qualification and site-specific plans/cost, then independent review.
+No production GO yet, no old-test/observer exception, and no scope expansion.
+
 ## A6b Site Toggle/Delete Implementation GO (2026-12-01)
 
 ### Integrated Work And Next Research Boundary

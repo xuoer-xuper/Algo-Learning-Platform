@@ -6,6 +6,7 @@
 
 ## 2. 当前覆盖
 
+- `sites-create-ipc.test.ts`：112 项真实注册函数／preload 替身回归，验证严格字段与 Unicode 码点上限、成功返回后刷新、错误透传及导入刷新／通知顺序；不宣称真实 sender、传输、数据库或登录验收。
 - `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。
 
 - `sites-detail-ipc.test.ts`：站点详情的字符串输入校验、返回/错误透传，以及创建/导入严格形状和 `sites:update` 不可用边界；不扩大凭据或站点输入政策。

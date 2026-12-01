@@ -71,6 +71,12 @@ window.api.data.onChanged(handler: (payload: DataChangedPayload) => void): () =>
   and event. Caller rollback/actual COMMIT failure discards scoped topics, not
   previously written Markdown. No new transaction, compensation or general
   no-op rule is introduced; see drizzle-notes-create.md.
+- Site creation has a separate preservation-only exception: successful native
+  INSERT always emits sites and returns its captured ID, including diagnostic
+  IGNORE0. The result is entirely ignored. Existing import counts such a return
+  as imported, while create IPC refreshes scripts after successful return. Keep
+  actual caller COMMIT/rollback scopes and original partial autocommit behavior;
+  no new result gate or batch transaction. See drizzle-site-create.md.
 - Wrap the synchronous **transaction invocation**, including commit, in
   `withDataChangeTransaction`. Successful nested scopes merge into the parent;
   failed scopes discard their own changes and rethrow. The outermost successful

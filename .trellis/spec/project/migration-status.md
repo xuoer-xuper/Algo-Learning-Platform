@@ -35,9 +35,14 @@ independent UTC289/both complete types/full lint pass. First actual native15,
 DB51files1662, full242files3623 without skips/UI18 and build:check pass on859
 stable source hashes. Work602d1bb passes normal hooks/immediatepush;
 PR44CI46585702241/squashb5307b3 preserves testedtreea40871b5 and
-PR8CI46587063065 passes. A6c create static research/independent precheck remains
-NOTGO pending exact14bind eager compiler/native/plan-cost proof, explicitNULL
-frozen030 qualification and design approval. No release or phase closure.
+PR8CI46587063065 passes. HandoffPR45/squash1d9b093 and latestPR8CI46593483535
+pass. A6c create-only implementation GO2026-12-01 follows complete strict2,
+first actualnative219/controlled56/unsafe11/qualifiedDDL6 and independent review.
+Exact eager14bind factory/order/result/callers and frozen030 explicitNULL/cost
+qualifications are in drizzle-site-create.md. Permanent111focused/112IPC/native15
+and independent fulltypes/lint/UTC503 pass. First DB1773/full244files3846 without
+skips/native93+10+15+15/app48/UI18/build pass on864stable source hashes. Normal
+hooks and hosted integration remain pending; no release or phase closure.
 
 PR15 merge317cd9f preserves release ancestry; PR15 and PR8 CI passed. This
 unpublished build is not v2.0.1. A2d deletion passed local differential/native/full gates
