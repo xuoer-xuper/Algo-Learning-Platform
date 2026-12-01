@@ -251,7 +251,7 @@ site/list/security/policy or main-layout work is part of this candidate.
 Only A6c is accepted. Both lists/update/two seed statements and other phase3
 work remain separate. No release or phase archive.
 
-### A6d Site Update: Static Precheck Only
+### A6d Site Update: Bounded Implementation
 
 - [x] Source-only inventory proposes updateSite's one UPDATE next; public API,
   dual-handle acquisition, full spread/prepare order, raw13binding/result/events,
@@ -259,14 +259,36 @@ work remain separate. No release or phase archive.
 - [x] Independent static review finds no blocker in the proposed direction;
   complete compiler-gate wording is corrected in research, no product change.
   This is not exact-candidate or implementation GO.
-- [ ] Separately authorize/freeze exact eager public candidate and independent
-  original UPDATE/full-service/import oracles; compile both complete programs.
-- [ ] Parent executes isolated actual native/negative controls/DDL/trigger/COMMIT
-  and site-specific plan/cost evidence; independent design review before GO.
-- [ ] Only after explicit bounded GO: permanent focused/native/IPC implementation,
-  independent check, serial full/UI/build, ordinary hooks and hosted acceptance.
+- [x] Continuation2026-12-01 authorizes isolated exact feasibility at476444a;
+  research/a6d-site-update-candidate.md records ownership and mandatory gates.
+- [x] Freeze exact eager public candidate and independent original UPDATE/
+  current-service/import oracles; worker and independent reviewer pass both
+  complete strict programs first try. Parent Git476444a provenance and32typed
+  artifact hashes pass;864original sources stay unchanged.
+- [x] Independent pre-run review approves frozen probe4754dd after probe-only
+  control/trigger/savepoint proof fixes; typed16 remain exact. Parent first
+  bundle/syntax pass and freeze224bundle/14pre-run artifacts. Timing is bounded
+  to none/AFTER, with all4trigger-state plans, not all-trigger latency proof.
+- [x] Parent executes actual-native255/controlled36/unsafe17/DDL6 plus4plans and
+  12cost configurations. First harness expectation FAIL554fixtures retained;
+  independently approved new probe passes with614closed fixtures. Typed16 exact.
+- [x] Independent final review recommends bounded GO; parent explicitly accepts
+  construction/import regressions and frozen030 limits in seven-section spec.
+- [x] Permanent143focused/47IPC/native16 implemented with original oracle and
+  unchanged old tests. Independent strict2/fullLint/UTC682 and final review pass.
+  First native15/16FAIL from test readback observation is retained448closed;
+  exact assertion-order correction independently reviewed, second16/16PASS457closed.
+- [x] First actual DB53files1916 plus prior native93/10/15/15, new16 and app48 pass;
+  immutable869source snapshot verifies with only approved new-test assertion move.
+- [x] First actual full246files4036 without skips, native/app suites, UI18 and
+  build:check pass;869source/original/protected/retained evidence is unchanged.
+- [ ] Ordinary hooks/immediate push and feature/integration hosted acceptance.
 
-No production edits or executable feasibility probe yet. Full-spread explicit
+Only new site/update.ts and one import/prepare-run expression in crud.ts are
+approved now, plus new focused/oracle/native/IPC tests and exact registrations.
+Core owns helper/crud/site-update-oracle.ts/site-update-writes.test.ts; native
+worker owns site-update-native.test.ts/sites-update-ipc.test.ts. Parent owns
+registrations, docs/spec/protection and actual serial gates/Git. Full-spread explicit
 undefined and ignored-key/symbol effects stay; no patch-whitelist/no-op shortcut,
 new builtin predicate or notification policy. Preserve every old test/fixture.
 The source-only stale shared comment is not permission to change runtime or
