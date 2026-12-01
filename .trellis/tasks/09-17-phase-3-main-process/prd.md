@@ -60,7 +60,9 @@ recovery/UI or old-test changes. Subsequent permanent143focused/47IPC/native16,
 independent strict2/lint/UTC682, first DB1916/full246files4036 without skips,
 app48/UI18/build pass. First native test-readback contamination failure and the
 exact assertion-order correction remain retained; no product repair or weaker
-assertion. Normal hooks/hosted integration remain separate acceptance gates.
+assertion. Work4347ba2 passes normal hooks/immediatepush; PR48CI46655560818
+passes, squashb64134e matches testedtree315c33c2, then PR8CI46657156617 passes.
+Only this bounded slice is accepted; remaining lists/seeds/phase3 stay open.
 
 ### A6c Site Creation Acceptance Boundary (2026-12-01)
 

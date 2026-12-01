@@ -1051,3 +1051,41 @@ A6c站点创建经完整本地验收、正常hooks和PR46/PR8必需CI合入Drizz
 
 - A6d更新保持NOTGO：保留外层写句柄/内层详情读取、完整spread和13绑定顺序，先做精确compiler/native/plan-cost证明与独立设计评审。
 - 阶段3仍in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态/安装器验收未新增，Tooltip复发先取证。
+
+
+## Session 30: Drizzle站点更新集成验收与剩余站点边界交接
+<!-- trellis-session: v=2 fp=1550a18ad11459cd -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点更新集成验收与剩余站点边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6d站点更新完成独立与完整本地验收、正常hooks和PR48/PR8集成CI；剩余两条列表和两处seed进入静态研究，未授权实现。
+
+### Main Changes
+
+- 只增加update helper并替换原UPDATE表达式，保留13原生绑定、12目标、完整展开、双连接、准备与JSON顺序、忽略结果和导入事件语义。
+- 首次永久native15/16因测试自身读回污染调用次数失败，精确移动原断言后第二次16/16通过；448/457现场和此前可行性失败554/成功614均保留，业务代码和旧测试不变。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `4347ba279d519487f89c541f38d479c8452bf8be` | refactor(db): 迁移站点更新并保留原生绑定与导入语义 |
+| `b64134ef1b9f1f0fdca249a3729c61dbfc4129d7` | refactor(db): 迁移站点更新并保留原生绑定与导入语义 (#48) |
+
+### Testing
+
+- [OK] 双完整strict/full lint/独立UTC682、首次DB1916/full246文件4036无skip、native93/10/15/15/16和真实应用48/UI18/build通过，869源码保持受测哈希。
+- [OK] 工作4347ba2普通hooks/首次push通过；PR48CI46655560818、squashb64134e树315c33c2一致和PR8CI46657156617全绿；原D62dirty/所有取证及dev/master/v2.0.1不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 完成A6e剩余站点静态预检与独立复核；列表nullableID/安全消费者和seed命名对象绑定、OR IGNORE冲突差异需单独设计与精确compiler/native证明，尚未GO。
+- 阶段3仍in_progress、PR8draft/base dev，不发布不归档，并发最多3；真实OJ/安装器未新增验收，Tooltip复发先取证。
