@@ -107,11 +107,41 @@ both lists/update/two seed prepares and all other policies/layers stay exact.
 Maximum3agents including parent, no recursive delegation. Source proof remains
 immutable; all859original hashes were exact before approval.
 
-### A6d Update-Only Static Research Boundary
+### A6d Site Update Implementation GO
+
+Parent accepts research/a6d-site-update-feasibility.md and independent exact
+design review after both complete strict programs, Git476444a provenance and
+actual-native255/controlled36/unsafe17/qualifiedDDL6. Governing seven-section
+contract is project/drizzle-site-update.md. Retain first harness FAIL and its
+separate two-delta repair/PASS evidence; all16typed sources remain unchanged.
+Explicitly accept frozen030/A6a projection limits, thirteen-scalar internal
+work and bounded construction/max50import regressions. No equal-performance,
+WAL/peak-memory/all-trigger-timing or actual IPC transport claim follows.
+
+Core owns new site/update.ts, one import/expression in crud.ts and new original
+oracle/focused suite. Separate worker owns new dedicated native/actual-registration
+IPC suites. Parent owns one DB/native registration and exact Vitest exclusion,
+docs/spec/task/protection, actual native/serial gates and Git. All old tests and
+other sources stay exact. No lists/seeds/shared/types/import/security/recovery/
+schema/history/layout/version edits. Cap3total/no recursion. Local permanent/
+full/UI/build acceptance passes; normal hooks and hosted integration remain
+pending. PR8 stays draft/base dev.
+
+#### Earlier Exact Feasibility-Only Boundary (Superseded)
+
+Continuation2026-12-01 authorizes research/a6d-site-update-candidate.md for
+isolated exact proof at integrated476444a after PR47/latestPR8CI46630608057.
+All864original product/config/test files are frozen. Compile the public eager
+thirteen-binding scalar-CTE helper and exact service expression in both complete
+strict programs, then parent-run actual native/oracle/DDL/plan-cost evidence
+and independent design review. No product GO, old-test exception or scope
+expansion. Parent owns actual native/Git; at most3agents with disjoint ownership.
+
+#### Earlier Static Checkpoint
 
 The next proposed slice is updateSite's one native UPDATE, not lists or seeds.
-research/a6d-site-update-precheck.md and its independent precheck-review are
-source-only NOTGO: no exact candidate has been compiled or executed. Preserve
+research/a6d-site-update-precheck.md and its independent precheck-review record
+source-only NOTGO before this feasibility authorization. Preserve
 outer write handle, clock, separately acquired detail read, missing return,
 complete native object spread, eager preparation, thirteen raw arguments,
 ignored result, unconditional sites event and true. Do not turn an empty patch

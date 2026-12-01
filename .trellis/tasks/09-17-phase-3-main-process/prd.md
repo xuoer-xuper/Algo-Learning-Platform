@@ -44,6 +44,24 @@ read-only timeline submission ID output to allow already-returned null; keep
 request/problem IDs, metric outputs and LLM privacy allowlist unchanged. Empty
 first-AC batches must still acquire no database. Submission writes remain separate.
 
+### A6d Site Update Implementation Boundary (2026-12-01)
+
+Parent accepts the exact update-only implementation after complete strict2,
+Git provenance, actual-native255/controlled36/unsafe17/qualifiedDDL6 and final
+independent design review. Preserve raw13/twelve targets, full spread with
+explicit undefined/ignored getters, separate read/write handles, original id,
+eager prepare before JSON, completely ignored result and sites event/true tail.
+Keep original import builtin/catch/count and absent direct-update IPC policy.
+Frozen030/A6a projection prerequisites and measured construction/maximum-import
+regressions are explicitly accepted in project/drizzle-site-update.md. Retain
+the first failed harness expectation and separately passing corrected probe;
+no candidate repair was needed. No other site/public/security/schema/history/
+recovery/UI or old-test changes. Subsequent permanent143focused/47IPC/native16,
+independent strict2/lint/UTC682, first DB1916/full246files4036 without skips,
+app48/UI18/build pass. First native test-readback contamination failure and the
+exact assertion-order correction remain retained; no product repair or weaker
+assertion. Normal hooks/hosted integration remain separate acceptance gates.
+
 ### A6c Site Creation Acceptance Boundary (2026-12-01)
 
 Parent accepts bounded create-only implementation after both full strict
@@ -57,8 +75,9 @@ Permanent111focused/112IPC/native15, independent strict2/fullLint/UTC503 and
 first DB1773/full244files3846without skips/app48/UI18/build pass on864stable
 sources. Work818ed99 passes normal hooks/immediatepush; PR46CI46621173352 and
 squash458840c preserve testedtree80e80abe, then PR8CI46623007913 passes.
-Only A6c is accepted. A6d update-only static research remains NOTGO pending
-exact compiler/native/plan-cost evidence and independent design approval.
+At that handoff only A6c was accepted; A6d update-only static research was NOTGO
+pending exact compiler/native/plan-cost evidence and independent approval.
+The later A6d implementation boundary above supersedes that historical hold.
 
 ### A6b Site Toggle/Delete Acceptance Boundary (2026-12-01)
 

@@ -7,6 +7,7 @@ import { rowToSite } from './types'
 import { findSiteDetailRow } from './detail'
 import { toggleSiteRow, deleteCustomSiteRow } from './toggle-delete'
 import { prepareCreateSiteInsert } from './create'
+import { prepareSiteUpdate } from './update'
 
 export function getAllSites(): SiteConfigData[] {
   const db = getDb()
@@ -72,30 +73,29 @@ export function updateSite(id: string, data: Partial<SiteConfigData>): boolean {
 
   const merged = { ...existing, ...data }
 
-  db.prepare(
-    `
-    UPDATE site_configs SET
-      name = ?, domains_json = ?, home_url = ?, enabled = ?,
-      problem_url_patterns_json = ?, submit_url_patterns_json = ?,
-      login_url_patterns_json = ?, login_username_selectors_json = ?, login_password_selectors_json = ?,
-      cookie_policy = ?, adapter = ?, updated_at = ?
-    WHERE id = ?
-  `,
-  ).run(
-    merged.name,
-    JSON.stringify(merged.domains),
-    merged.homeUrl,
-    merged.enabled ? 1 : 0,
-    merged.problemUrlPatterns ? JSON.stringify(merged.problemUrlPatterns) : null,
-    merged.submitUrlPatterns ? JSON.stringify(merged.submitUrlPatterns) : null,
-    merged.loginUrlPatterns ? JSON.stringify(merged.loginUrlPatterns) : null,
-    merged.loginUsernameSelectors ? JSON.stringify(merged.loginUsernameSelectors) : null,
-    merged.loginPasswordSelectors ? JSON.stringify(merged.loginPasswordSelectors) : null,
-    merged.cookiePolicy ?? null,
-    merged.adapter ?? null,
+  prepareSiteUpdate(db).run({
+    name: merged.name,
+    domainsJson: JSON.stringify(merged.domains),
+    homeUrl: merged.homeUrl,
+    enabled: merged.enabled ? 1 : 0,
+    problemUrlPatternsJson: merged.problemUrlPatterns
+      ? JSON.stringify(merged.problemUrlPatterns)
+      : null,
+    submitUrlPatternsJson: merged.submitUrlPatterns
+      ? JSON.stringify(merged.submitUrlPatterns)
+      : null,
+    loginUrlPatternsJson: merged.loginUrlPatterns ? JSON.stringify(merged.loginUrlPatterns) : null,
+    loginUsernameSelectorsJson: merged.loginUsernameSelectors
+      ? JSON.stringify(merged.loginUsernameSelectors)
+      : null,
+    loginPasswordSelectorsJson: merged.loginPasswordSelectors
+      ? JSON.stringify(merged.loginPasswordSelectors)
+      : null,
+    cookiePolicy: merged.cookiePolicy ?? null,
+    adapter: merged.adapter ?? null,
     now,
     id,
-  )
+  })
 
   emitDataChanged(['sites'])
   return true

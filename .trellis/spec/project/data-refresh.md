@@ -77,6 +77,13 @@ window.api.data.onChanged(handler: (payload: DataChangedPayload) => void): () =>
   as imported, while create IPC refreshes scripts after successful return. Keep
   actual caller COMMIT/rollback scopes and original partial autocommit behavior;
   no new result gate or batch transaction. See drizzle-site-create.md.
+- Site update has its own preservation-only exception: after a found/mapped
+  detail, successful native UPDATE always emits sites and returns true, even
+  for IGNORE0 or post-lookup disappearance. The entire result is ignored. Empty
+  patches still rewrite all targets; import counts successful overwrite returns
+  and retains earlier autocommit effects on later failure. Keep actual caller
+  COMMIT/savepoint scopes, not a new result gate or batch transaction. See
+  drizzle-site-update.md for full-spread/prepare/dual-handle ordering.
 - Wrap the synchronous **transaction invocation**, including commit, in
   `withDataChangeTransaction`. Successful nested scopes merge into the parent;
   failed scopes discard their own changes and rethrow. The outermost successful

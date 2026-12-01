@@ -6,6 +6,7 @@
 
 ## 2. 当前覆盖
 
+- `sites-update-ipc.test.ts`：47 项真实注册函数下的导入覆盖转发、严格字段／数量上限、刷新／通知／错误 envelope 和缺失直接更新通道；仓库与 sender 替身不冒充真实数据库、传输或登录验收。
 - `sites-create-ipc.test.ts`：112 项真实注册函数／preload 替身回归，验证严格字段与 Unicode 码点上限、成功返回后刷新、错误透传及导入刷新／通知顺序；不宣称真实 sender、传输、数据库或登录验收。
 - `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。
 

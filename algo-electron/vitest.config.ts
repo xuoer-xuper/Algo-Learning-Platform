@@ -30,6 +30,7 @@ export default defineConfig({
       'tests/db/site-detail-native.test.ts',
       'tests/db/site-toggle-delete-native.test.ts',
       'tests/db/site-create-native.test.ts',
+      'tests/db/site-update-native.test.ts',
       'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',

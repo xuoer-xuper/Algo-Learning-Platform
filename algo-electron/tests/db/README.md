@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `site-update-writes.test.ts` / `site-update-oracle.ts`：143 项更新与独立原 SQL／完整当前旧服务对照，验证十三参数、完整展开、双连接、准备／JSON 顺序、忽略结果与导入覆盖边界；旧详情的显式投影和 mapper 保持。
+- `site-update-native.test.ts`：16 组由既有 DB/all runner 串行执行的真实 Electron 专项，覆盖原生绑定、全部 SET 目标／OLD-NEW 值、触发器、实际 COMMIT、连接生命周期、11 项负控和六类损坏 DDL 限定；不替代安全启动、真实 IPC 或安装验收。
 - `site-create-writes.test.ts` / `site-create-oracle.ts`：111 项创建行为回归，以独立原 SQL／完整旧函数验证十四个参数、提前准备、getter／JSON／UUID 顺序、忽略结果、导入计数及异常边界。
 - `site-create-native.test.ts`：15 组真实 Electron 原生测试，使用未修改的 legacy-only 临时初始化入口，覆盖约束／触发器／实际 COMMIT／连接生命周期及六类 DDL 限定；不替代默认安全启动、真实凭据或安装验收。
 - `site-toggle-delete-writes.test.ts` / `site-toggle-delete-oracle.ts`：启停／删除对照原 SQL 和完整旧函数，验证原生绑定、时钟／结果／通知顺序、内置标记 SQL 限制、级联、触发器和事务边界。

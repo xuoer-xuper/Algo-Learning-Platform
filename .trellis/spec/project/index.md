@@ -40,6 +40,7 @@ which today.
 | [drizzle-site-detail.md](./drizzle-site-detail.md) | A6a raw16/one-bind detail, stored-ID narrowing and unchanged credential/import boundaries | Before site detail changes |
 | [drizzle-site-toggle-delete.md](./drizzle-site-toggle-delete.md) | A6b raw mutation bindings, native results and SQL-only builtin deletion protection | Before site toggle/delete changes |
 | [drizzle-site-create.md](./drizzle-site-create.md) | A6c eager fourteen-bind creation, ignored result/getter/import ordering and frozen030/cost qualification | Before site creation changes |
+| [drizzle-site-update.md](./drizzle-site-update.md) | A6d thirteen-bind update, full spread/dual handles, ignored results and bounded native/cost proof | Before site update changes |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |
