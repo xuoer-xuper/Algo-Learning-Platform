@@ -118,3 +118,7 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6d-site-update-implementation-review.md", "reason": "Independent fullscope implementation review strict2/lint/UTC682 and hash-bound native approval; serial global/hosted gates remain parent-owned"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-site-remaining-precheck.md", "reason": "Static NOTGO: prefer seed UPDATE binding-contract decision; native named object versus public positional placeholders unresolved; INSERT/lists deferred"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-site-remaining-precheck-review.md", "reason": "Independent source-only NOTGO: exact seed UPDATE binding decision first, no public path/diagnostic qualification/probe authority; A6d handoff consistent"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-binding-options.md", "reason": "Pinned adapter API trace; distinguish private startup behavior from native object-binding semantics. Research only."}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-binding-contract-review.md", "reason": "实验前的独立静态复核：界定私有参数与通用绑定能力的区别；最终决定见后续实验报告。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment.md", "reason": "七站行为、异常绑定与耗时的临时库对照；维护者已决定保留正式代码的原生 UPDATE。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment-review.md", "reason": "对实验的独立复核；已采纳保留原生实现的建议，不放宽绑定约定。"}

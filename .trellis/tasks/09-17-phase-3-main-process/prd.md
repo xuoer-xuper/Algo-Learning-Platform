@@ -64,6 +64,12 @@ assertion. Work4347ba2 passes normal hooks/immediatepush; PR48CI46655560818
 passes, squashb64134e matches testedtree315c33c2, then PR8CI46657156617 passes.
 Only this bounded slice is accepted; remaining lists/seeds/phase3 stay open.
 
+### A6e：保留内置站点的原生 UPDATE（2026-12-02 已决定）
+
+启动时只补齐七个内置站点缺失的元数据，不改变已有站点的启停状态、自定义站点、触发器、故障处理或通知顺序。服务无输入参数，每次 INSERT 后自行构造八字段对象，不接受来自 IPC、导入、设置或数据库行的绑定对象。
+
+临时库对照和独立复核完成后，维护者决定保留原生 SQLite UPDATE，不迁移这条语句，也不放宽命名绑定约定。该决定不涉及 INSERT、两个站点列表或任何公共 API。
+
 ### A6c Site Creation Acceptance Boundary (2026-12-01)
 
 Parent accepts bounded create-only implementation after both full strict

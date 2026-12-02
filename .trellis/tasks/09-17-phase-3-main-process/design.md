@@ -128,22 +128,13 @@ full4036/UI18/build acceptance passes; work4347ba2 normal hooks/immediatepush,
 PR48CI46655560818/squashb64134e with testedtree315c33c2 equality and integration
 PR8CI46657156617 all pass. Only A6d is accepted. PR8 stays draft/base dev.
 
-### A6e Remaining Site Decision: NOT GO
+### A6e：启动初始化沿用原生 SQLite UPDATE
 
-Source-only research recommends considering just the second eager builtin-seed
-constructor, its seven-COALESCE UPDATE, while retaining INSERT OR IGNORE and
-both lists. Original single named-object binding and public Drizzle positional
-placeholder filling are not automatically equivalent: own/inherited/unused
-properties, values and getter/first-error timing differ. No exact public path
-or explicit diagnostic qualification is accepted yet. The actual private
-eight-own-data-value payload must be distinguished from controlled arbitrary
-binding-object seams rather than silently discarding either kind of evidence.
+**已采纳（2026-12-02）**：保留 `seedBuiltinSites()` 在循环前准备的原生 UPDATE 和 `update.run(对象)` 调用。继续先准备 INSERT 再准备 UPDATE；逐站先插入，再单独序列化并补齐七个空值，两次写入后才读取 `changes` 决定是否通知。不新增事务、捕错或参数转换。
 
-Next action is an independently reviewed binding-contract decision, not an
-executable candidate or implementation. Preserve insert-prepare/update-prepare
-before iteration, repeated JSON, per-iteration partial success, delayed changes
-short-circuit and original events. INSERT conflict semantics and list nullable-ID
-output/security policies remain separate. See research/a6e-site-remaining-precheck.md.
+Drizzle 0.45.4 的适配器先读取占位符，再以 `run(...params)` 调用驱动。直接 `.set()` 还会改变参数顺序；实验中的单行 CTE 保住了值顺序，但没有保住命名对象与位置参数的区别。候选在实际七站场景中的写入和通知与原生一致，却能将原生拒绝的单元素数组写入数据库，并增加了每次启动准备语句的成本。因此候选仅留作实验证据，不进入产品。
+
+参见[实验报告](./research/a6e-seed-experiment.md)和[独立复核](./research/a6e-seed-experiment-review.md)。早期[绑定方案调查](./research/a6e-seed-binding-options.md)和[静态复核](./research/a6e-seed-binding-contract-review.md)记录的是实验前的判断。本决定不改变种子 INSERT、列表读取或凭据策略。
 
 #### Earlier Exact Feasibility-Only Boundary (Superseded)
 
