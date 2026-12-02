@@ -295,19 +295,28 @@ new builtin predicate or notification policy. Preserve every old test/fixture.
 The source-only stale shared comment is not permission to change runtime or
 protected source. Concurrency stays at most3total; no recursive delegation.
 
-### A6e Remaining Site Queries: Static Decision Gate
+### A6e：临时库对照完成，已决定保留原生 UPDATE
 
 - [x] Inventory the remaining two lists and two seed constructors; prefer the
   seed COALESCE UPDATE alone for the next binding-representability decision.
 - [x] Independent static review confirms the UPDATE-only decision direction;
   complete production/tests strict and full-lint gate wording is corrected.
   No representation, qualification, executable candidate or product GO follows.
-- [ ] Before any executable candidate: resolve original one-named-object versus
-  public Drizzle positional binding. Either establish a supported exact path,
-  separately review an explicit bounded internal-payload qualification, or keep
-  native UPDATE. No option is approved by the inventory alone.
-- [ ] Only after that decision, authorize isolated exact compiler/native/DDL/
-  plan-cost proof and independent design review before product GO.
+- [x] Trace the pinned public UPDATE builder through placeholder filling to
+  native execution. No supported way to pass through the original binding
+  object was identified. Both ordinary paths ignore unused properties; the
+  distinguishing cases are ownership, value binding and which error occurs
+  first. The current caller creates the object itself, after the INSERT.
+- [x] Continue the reviewed private-payload option **for an isolated experiment
+  only** at `5fa1dd7`. Preserve and distinguish the one-object/eight-argument
+  outcomes; do not claim arbitrary-object parity or approve a product change.
+- [x] Freeze a Git-derived native oracle, ordered candidate and service, run
+  both complete strict programs and full lint; compare on fresh native DBs.
+  Record differential state/errors/events, DDL, plan and separate prepare,
+  reuse and seven-site startup costs. Independently review before any decision
+  on the product. Do not commit, merge, release or archive this slice.
+
+- [x] 维护者于 2026-12-02 采纳独立复核建议：正式代码保留原生 SQLite UPDATE，不实施候选，不再把这条语句列为待迁移项。见[中文实验报告](./research/a6e-seed-experiment.md)和[中文独立复核](./research/a6e-seed-experiment-review.md)。
 
 Research is NOTGO for implementation. Preserve both eager prepares, untouched
 INSERT OR IGNORE and all seed data/iteration/short-circuit result/event behavior.
