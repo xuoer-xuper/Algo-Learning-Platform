@@ -114,3 +114,5 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-binding-contract-review.md", "reason": "实验前对命名绑定差异的独立复核；保留原生实现的最终决定见后续实验报告。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment.md", "reason": "临时库证据与复现边界：七站行为一致不是任意对象等价，七站初始化耗时不是整机启动耗时。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment-review.md", "reason": "独立复核确认对照来源、证据、完整类型与项目 lint 检查、配对样本；已决定保留原生 UPDATE。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/ci-native-input-recovery.md", "reason": "User-authorized CI/native input recovery; bounded ownership, evidence and acceptance"}
+{"file": ".trellis/spec/project/ci-dependency-install.md", "reason": "Exact bounded postinstall timeout classification and final failure contract"}

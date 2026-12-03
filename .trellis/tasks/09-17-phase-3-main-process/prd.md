@@ -366,3 +366,14 @@ separate. This scope is explicitly accepted after independent design review.
 - 顺序：R1（Drizzle，在旧目录内完成，先 problem/submission/stats 三域验证模式，再推全）→ R2 + R5（一起，单独大 PR）→ R3 → R4 → R6。
 - 这是最长的阶段（10 天），R1 与 R2 分别一个 PR；R2 的 PR 只做移动与 import 修正，不改逻辑（reviewer 可用 `git diff -M` 看到零逻辑变更）。
 - 风险：Drizzle 对 SQLite 的 `INSERT … ON CONFLICT` 与部分原生 SQL（`COALESCE`、`CASE WHEN`）需用 `sql` 模板；`BARE_SQL_BUDGET` 守卫改为允许 `sql\`\`` 只在 `db/` 与 `lib/queries/` 中出现。
+
+### CI/native input recovery (2026-12-03 authorized)
+
+The maintainer requests repair of the dependency-install timeout, daily Tooltip
+empty-label failure and interrupted tab drag discussed after PR51. Preserve full
+checks and UI behavior; acceptance requires discriminating failure evidence and
+meaningful regressions, not reruns alone. See [bounded plan](./research/ci-native-input-recovery.md).
+
+Maintainer clarification: native UI was disturbed by manual mouse/window movement.
+Reset ordinary fixture startup to center; preserve chart behavior and assertions.
+Keep the independently proven install recovery and interrupted-drag cleanup.

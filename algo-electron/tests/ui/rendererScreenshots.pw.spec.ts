@@ -888,6 +888,88 @@ test('native tab strip overflows horizontally and reorders with a pointer drag',
   }
 })
 
+test('native tab drag cancels on capture loss and accepts the next gesture', async () => {
+  const electronApp = await launchScenario({ width: 800, height: 600 })
+  let diagnosticPage: Page | undefined
+  try {
+    const page = await electronApp.firstWindow()
+    diagnosticPage = page
+    await page.waitForFunction(() => 'api' in window)
+    await assertNativeViewport(electronApp, page)
+    await page.evaluate(async () => {
+      for (let index = 0; index < 12; index += 1) {
+        await window.api.tab.openInternal({ type: 'notes', problemId: `capture-${index}` })
+      }
+    })
+    const strip = page.locator('.tab-strip-tabs')
+    const tabs = page.locator('.tab-item')
+    const order = () =>
+      tabs.evaluateAll((items) => items.map((item) => item.getAttribute('data-tab-id')))
+    await expect(tabs).toHaveCount(13)
+    const before = await order()
+    await strip.evaluate((element) => {
+      element.scrollLeft = 0
+    })
+    const first = tabs.nth(0).locator('.tab-item-main')
+    await first.hover()
+    const firstBox = await first.boundingBox()
+    const stripBox = await strip.boundingBox()
+    if (!firstBox || !stripBox) throw new Error('Missing tab drag bounds')
+    const startX = firstBox.x + firstBox.width / 2
+    const y = firstBox.y + firstBox.height / 2
+    const edgeX = stripBox.x + stripBox.width - 3
+    await page.mouse.move(startX, y)
+    await page.mouse.down()
+    await page.mouse.move(edgeX, y, { steps: 8 })
+    await expect(page.locator('.tab-item-dragging')).toHaveCount(1)
+    await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+    // Release the actual browser capture, without fabricating a DOM lost event.
+    // The document recorder identifies the pointer used by the preceding CDP down.
+    const pointerId = (await page.evaluate(readNativeInputDiagnostics)).recorder?.events
+      .filter((entry) => entry.type === 'pointerdown')
+      .at(-1)?.pointerId
+    if (typeof pointerId !== 'number') throw new Error('Missing captured pointer')
+    await first.evaluate((element, id) => element.releasePointerCapture(id), pointerId)
+    await page.mouse.move(edgeX - 1, y)
+    await expect(page.locator('.tab-item-dragging')).toHaveCount(0)
+    const stoppedAt = await strip.evaluate((element) => element.scrollLeft)
+    await page.mouse.up()
+    await page.mouse.move(edgeX - 2, y)
+    expect(await strip.evaluate((element) => element.scrollLeft)).toBe(stoppedAt)
+    expect(await order()).toEqual(before)
+    const cancelled = await page.evaluate(readNativeInputDiagnostics)
+    expect(cancelled.recorder?.events.some((entry) => entry.type === 'lostpointercapture')).toBe(
+      true,
+    )
+    expect(
+      cancelled.recorder?.events.filter((entry) => entry.type === 'finishDrag:call'),
+    ).toHaveLength(0)
+
+    await strip.evaluate((element) => {
+      element.scrollLeft = 0
+    })
+    await first.hover()
+    await page.mouse.move(startX, y)
+    await page.mouse.down()
+    await page.mouse.move(edgeX, y, { steps: 8 })
+    await expect(page.locator('.tab-item-dragging')).toHaveCount(1)
+    await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(250)
+    await page.mouse.up()
+    await expect.poll(async () => (await order()).indexOf(before[0])).toBeGreaterThan(3)
+    await expect(page.locator('.tab-item-dragging')).toHaveCount(0)
+    const completed = await page.evaluate(readNativeInputDiagnostics)
+    expect(
+      completed.recorder?.events.filter((entry) => entry.type === 'finishDrag:call'),
+    ).toHaveLength(1)
+  } catch (error) {
+    if (diagnosticPage)
+      await attachNativeInputFailure(error, electronApp, diagnosticPage, 'native-capture-loss')
+    throw error
+  } finally {
+    await electronApp.close()
+  }
+})
+
 /*
  * 过渡进行中整个窗口必须保持可点。这条守的是三个缺一不可的条件，
  * 任何一条回退，命中测试都会掉回 `<html>`，界面在动画期间点不动、标签拖不动：
