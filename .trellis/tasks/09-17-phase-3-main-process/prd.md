@@ -23,7 +23,7 @@
 ### R1 Drizzle ORM + drizzle-kit（D12，A3）
 - `src/main/db/client.ts`（`drizzle(sqlite, { schema })`，pragma WAL/foreign_keys/busy_timeout 保留）、`schema.ts`（实测25张表，时间列 `integer({ mode: 'timestamp_ms' })`，与阶段2毫秒列一致）、`migrate.ts`（安全装配后使用Drizzle migrator）。
 - 历史 001–030 作为**基线**：`drizzle/0000_baseline.sql` = 030 之后的完整 schema；已有库必须验证可信资源、连续版本/名称台账及完整物理结构，安全备份后才登记Drizzle基线，不能只检查version最大值。旧迁移保持冻结，目录迁移时移到 `src/main/db/legacy-migrations/`，供新库及未到030的旧库升级，再交给Drizzle。
-- 249 处 `prepare()` 改 Drizzle query builder；114 处 `as Row` 由 `$inferSelect` 消除；`userScript/mutations.ts` 动态 SET 用 `.set(partial)`。
+- 以原估计 249 处 `prepare()` 为调查起点，逐域改 Drizzle query builder；验收清单明确的原生例外保留，包括 A6e/A6f 的两条初始化语句。114 处 `as Row` 由 `$inferSelect` 消除；`userScript/mutations.ts` 动态 SET 用 `.set(partial)`。
 - `initDbAtPathWithMigrationSafety` 的备份 + failure marker 包住 `migrate()`。
 - `drizzle.config.ts`；`pnpm db:generate` / `db:migrate` 脚本；`DATABASE_SCHEMA.md` 改为"schema.ts 为准 + 表说明"。
 
@@ -69,6 +69,10 @@ Only this bounded slice is accepted; remaining lists/seeds/phase3 stay open.
 启动时只补齐七个内置站点缺失的元数据，不改变已有站点的启停状态、自定义站点、触发器、故障处理或通知顺序。服务无输入参数，每次 INSERT 后自行构造八字段对象，不接受来自 IPC、导入、设置或数据库行的绑定对象。
 
 临时库对照和独立复核完成后，维护者决定保留原生 SQLite UPDATE，不迁移这条语句，也不放宽命名绑定约定。该决定不涉及 INSERT、两个站点列表或任何公共 API。
+
+### A6f：保留内置站点的原生 INSERT OR IGNORE（2026-12-02 已采纳）
+
+维护者采纳独立复核建议，保留 `seedBuiltinSites()` 的原生 `INSERT OR IGNORE`，从待迁移项中移除。延续现有七站初始化、冲突处理及通知行为，采用 [内置站点初始化规范](../../spec/project/drizzle-site-seeding.md) 记录的明确例外。A6e 的原生 UPDATE 决定继续有效；两个站点列表和阶段 3 的其余工作仍待完成。
 
 ### A6c Site Creation Acceptance Boundary (2026-12-01)
 
@@ -347,7 +351,7 @@ separate. This scope is explicitly accepted after independent design review.
 ## Acceptance Criteria
 
 - [ ] `algo-electron/electron/` 目录不存在；`src/main/` 结构与 `backend/directory-structure.md` 一致（每个域有 `types.ts` + `procedures/`）。
-- [ ] 应用查询不再使用裸`prepare`或手抄`as Row`；冻结legacy migration、schema校验、pragma和迁移恢复基础设施为明确且测试覆盖的例外，不用全局grep=0迫使改写历史迁移。
+- [ ] 应用查询不再使用裸`prepare`或手抄`as Row`；冻结legacy migration、schema校验、pragma和迁移恢复基础设施为明确且测试覆盖的例外。A6e/A6f 已明确保留的内置站点 UPDATE 和 INSERT OR IGNORE 也是有原生对照证据的例外，不用全局grep=0迫使不等价改写。
 - [ ] 新库从零启动：legacy 001–030 → drizzle 基线 → 后续 drizzle 迁移；旧库（rc.1 + 030）启动：直接识别基线；两条路径各有测试。
 - [ ] `src/main/index.ts` < 150 行；`tab-manager.ts` < 600；`coach-orchestrator.ts` < 400；全项目无 > 700 行的非注入脚本 TS 文件（注入脚本模板与 `.d.ts` 例外清单写在守卫）。
 - [ ] 每个 `ipc/*.handler.ts` 的 handler 体 ≤ 5 行（守卫统计）。

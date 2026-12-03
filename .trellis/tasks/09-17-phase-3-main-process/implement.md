@@ -325,6 +325,18 @@ separate truthful nullable-ID/read-output/parser/script/credential/UI decision;
 null-to-undefined must never broaden a scoped credential lookup. No public,
 security, schema, recovery or old-test exception is approved. Phase3 stays open.
 
+### A6f：临时库对照完成，已决定保留原生 INSERT OR IGNORE
+
+- [x] 在集成提交 `b4bb730` 上冻结原生 INSERT、仅更换冲突子句的对照和实际 Drizzle builder；服务只替换 INSERT 准备入口，原生 UPDATE 和七站编排保持原文。
+- [x] 包含临时候选的完整生产/测试 TypeScript 检查及项目 lint 通过；项目 lint 默认排除临时目录，不宣称覆盖临时脚本。
+- [x] 两轮相同冻结包、全新 Electron 原生数据库验证通过。两轮之间相应的 30 条行为观察和 6 条 SQL/default 观察分别逐项相等，单轮关闭全部 288 个连接；完整七站计时单独记录。
+- [x] 保留首次观察查询按类型别名排序导致的失败；只限定源表 ID 排序，候选与严格期望未改。分开记录正常七站、人工 NULL 参数、诊断 CHECK/UNIQUE/触发器/默认列及调用方事务。
+- [x] [独立复核](./research/a6f-seed-insert-experiment-review.md)通过：源码/执行来源、142 个冻结输入、两轮原始证据与统计均核对一致；独立完整生产/测试 TypeScript 和项目 lint 通过。复核建议保留原生 INSERT，维护者决定单独记录如下。
+- [x] 维护者于 2026-12-02 明确回复“采纳”：保留原生 `INSERT OR IGNORE`，从待迁移项中移除，不把 `ON CONFLICT DO NOTHING` 视为全等替换。2026-12-03 同步 PRD、设计、迁移状态、上下文及[初始化规范](../../spec/project/drizzle-site-seeding.md)。
+- [x] 2026-12-03 独立复核本次 12 个文档/任务文件，无新增问题；固定 Node 22.23.2 下两套完整 TypeScript、项目 ESLint 和文档检查通过。127/119 条上下文清单、61 个本地链接及 `git diff --check` 通过；保留三条既有历史清单超长警告。产品 diff 为空，原生初始化源码与基线 SQL 等同 HEAD；本次未重跑数据库实验、UI 或构建。
+
+见 [A6f 中文实验报告](./research/a6f-seed-insert-experiment.md)。实验阶段只做临时对照与记录；本次续办落实已采纳的保留决定。产品差异为空，两个列表仍待单独设计；A6e 已采纳的原生 UPDATE 决定继续有效，阶段 3 保持 `in_progress`。
+
 ### Earlier A6a Site Detail Candidate: NOT GO (Superseded)
 
 Continuation2026-11-29 accepts **isolated feasibility only**, as specified in
@@ -790,7 +802,7 @@ No active phase is complete merely because this slice is accepted.
 ## PR A：Drizzle（`refactor/drizzle`，约 4 天）
 - [x] Drizzle依赖、`drizzle.config.ts`、`src/main/db/client.ts`、`schema.ts`（25表，A0先验证）。
 - [x] schema代码经`drizzle-kit generate`生成基线，与030结构验证后固定；A1安全`migrate.ts`三路径引导及Drizzle-only pending备份 + 测试。
-- [ ] 逐域改写查询（顺序：problem → submission → stats → notes → site → user-script → credential → cookie → coach → rating → ai → backup）；每域改完跑 `pnpm vitest run tests/db tests/<域>`。
+- [ ] 逐域改写查询（顺序：problem → submission → stats → notes → site → user-script → credential → cookie → coach → rating → ai → backup），保留 A6e/A6f 两条初始化语句及其他已明确的原生例外；每域改完跑 `pnpm vitest run tests/db tests/<域>`。
 - [ ] `BARE_SQL_BUDGET` 守卫改规则；`learningDataExport.ts` 35 处裸 SQL 改 Drizzle 批量。
 - [x] `electron-builder.json5` `extraResources: drizzle/`；`tests/packaging` 白名单；`test:packaged-app` 验证打包后迁移可运行。
 - [x] `DATABASE_SCHEMA.md` 标明schema映射及Drizzle台账；`DATABASE_MIGRATION_ROLLBACK.md` 加Drizzle流程，域查询变化时继续同步。

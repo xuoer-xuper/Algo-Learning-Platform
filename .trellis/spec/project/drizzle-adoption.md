@@ -6,6 +6,10 @@ Phase 3 adopts Drizzle over the already-migrated SQLite database. ORM introducti
 must not silently change migration 030's storage semantics, public IPC shapes,
 connection ownership or transaction notifications.
 
+The maintainer-approved native seed UPDATE and INSERT OR IGNORE exceptions are
+defined in [Native Builtin Site Seeding](./drizzle-site-seeding.md). Preserve both
+statements during later directory moves; they are no longer pending conversions.
+
 ## 2. Signatures
 
 ```ts

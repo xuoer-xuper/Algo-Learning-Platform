@@ -136,6 +136,14 @@ Drizzle 0.45.4 的适配器先读取占位符，再以 `run(...params)` 调用�
 
 参见[实验报告](./research/a6e-seed-experiment.md)和[独立复核](./research/a6e-seed-experiment-review.md)。早期[绑定方案调查](./research/a6e-seed-binding-options.md)和[静态复核](./research/a6e-seed-binding-contract-review.md)记录的是实验前的判断。本决定不改变种子 INSERT、列表读取或凭据策略。
 
+### A6f：启动初始化沿用原生 INSERT OR IGNORE
+
+**已采纳（2026-12-02；2026-12-03 落盘）**：维护者同意保留原生 INSERT，维持十五个目标列、十三个位置绑定、两个字面量 1 和省略 `deleted_at`，并保留原生 UPDATE 及整个七站编排。两条语句均为已决定的迁移例外。
+
+正常七站数据一致不代表冲突语义全等。仅更换冲突子句就能重现人工 NULL 参数及诊断 CHECK/触发器下的错误、部分写入和通知差异；实际 builder 另将省略列改为显式 NULL。额外约束、触发器和默认值只用于诊断，不是冻结基线或正常用户输入。完整七站计时没有显示稳定收益，也不代表应用冷启动性能。
+
+依据为 [A6f 实验](./research/a6f-seed-insert-experiment.md)及[独立复核](./research/a6f-seed-insert-experiment-review.md)；约束固化于[内置站点初始化规范](../../spec/project/drizzle-site-seeding.md)。后续目录移动须保留两条原生语句，两个列表另行设计。
+
 #### Earlier Exact Feasibility-Only Boundary (Superseded)
 
 Continuation2026-12-01 authorizes research/a6d-site-update-candidate.md for

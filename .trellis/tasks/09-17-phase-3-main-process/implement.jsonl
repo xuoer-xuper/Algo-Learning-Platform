@@ -122,3 +122,6 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-binding-contract-review.md", "reason": "实验前的独立静态复核：界定私有参数与通用绑定能力的区别；最终决定见后续实验报告。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment.md", "reason": "七站行为、异常绑定与耗时的临时库对照；维护者已决定保留正式代码的原生 UPDATE。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6e-seed-experiment-review.md", "reason": "对实验的独立复核；已采纳保留原生实现的建议，不放宽绑定约定。"}
+{"file": ".trellis/spec/project/drizzle-site-seeding.md", "reason": "维护者已采纳 A6e/A6f：保留原生种子 UPDATE 和 INSERT OR IGNORE；目录迁移须保留绑定、冲突、列省略及通知契约。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6f-seed-insert-experiment.md", "reason": "三组原生临时库对照与耗时；区分正常七站、人工参数和诊断 DDL，维护者已采纳保留 INSERT。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6f-seed-insert-experiment-review.md", "reason": "独立复核原始证据、两轮观察与差异；保留决定已由维护者确认，不再作为待迁移项。"}
