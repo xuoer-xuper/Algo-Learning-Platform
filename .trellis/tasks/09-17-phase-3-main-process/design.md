@@ -1,5 +1,9 @@
 # 阶段 3 技术设计
 
+## A6g 站点列表设计（2026-12-04）
+
+具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。
+
 ## 0a. 发行加固同步优先契约（2026-11-17）
 
 在A2d之前，先组合已发布2.0.1恢复协议与A1迁移协调器。完整评审见

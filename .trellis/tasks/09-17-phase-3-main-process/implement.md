@@ -1,5 +1,19 @@
 # 阶段 3 执行计划
 
+## A6g 站点列表执行边界（2026-12-04）
+
+- [x] 研究两条列表的原始查询与全部消费者，包含此前遗漏的脚本编辑界面。
+- [x] 独立设计复核支持一致迁移与有界 NULL 行为修正；持续推进授权已记录。
+- [x] 后端负责 lists/query/types/shared/preload、凭据/parser/script 适配及独立 oracle/focused/native/IPC 回归；前端负责两类 ID/key helper、三个界面与组件/真实 UI 回归。
+- [x] 主代理负责精确 runner 注册、规范/文档/任务清单、旧代码保护及串行全量验证；两个完整类型程序、lint、独立全范围复核、test:all、build:check。全量254文件4147项、原生10及UI21通过，1037源文件稳定；新测试准备错误和修正分别保留。
+- [ ] 正常提交钩子与推送、特性 PR CI、squash 后测试树一致及主 PR8 集成 CI；通过后继续下一领域。
+
+规范为 `project/drizzle-site-lists.md`。不改 schema、历史迁移、种子、公共输入、凭据存储或格式版本；保留原 D 工作区和全部诊断证据。最多三个代理，无递归派发。
+
+本地验收及已知范围见 [A6g 验收记录](./a6g-verification-2026-12-04.md)。正常 hooks／推送／特性及集成 CI 仍是完成门，不因本地通过而跳过。
+
+前序集成已核验：PR51 在特性 CI `47281108495` 通过后 squash 为 `fe63cc4`，与受测树 `de9ed096` 一致；主 PR8 在精确合并提交上的 CI `47282850773` 两项自动门通过（core 7m13s、renderer 2m36s）。原生输入修复 PR52 的合并提交 `5c8b548` 及集成 CI `47277672200` 也已通过。阶段 3 继续进行，PR8 仍为指向 dev 的草稿。
+
 前置：阶段 2 合入 dev。三个 PR：`refactor/drizzle`、`refactor/main-layout`（含 kebab-case）、`refactor/main-split`。
 
 ## 已验收切片：2.0.1 加固同步（2026-11-17）

@@ -42,6 +42,7 @@ which today.
 | [drizzle-site-toggle-delete.md](./drizzle-site-toggle-delete.md) | A6b raw mutation bindings, native results and SQL-only builtin deletion protection | Before site toggle/delete changes |
 | [drizzle-site-create.md](./drizzle-site-create.md) | A6c eager fourteen-bind creation, ignored result/getter/import ordering and frozen030/cost qualification | Before site creation changes |
 | [drizzle-site-update.md](./drizzle-site-update.md) | A6d thirteen-bind update, full spread/dual handles, ignored results and bounded native/cost proof | Before site update changes |
+| [drizzle-site-lists.md](./drizzle-site-lists.md) | A6g raw lists, nullable read IDs and bounded credential/parser/script/UI contracts | Before site list or nullable consumer changes |
 | [drizzle-site-seeding.md](./drizzle-site-seeding.md) | Accepted A6e/A6f native seed UPDATE and INSERT OR IGNORE exceptions, with conflict/binding evidence | Before seed changes or moving its native statements |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |

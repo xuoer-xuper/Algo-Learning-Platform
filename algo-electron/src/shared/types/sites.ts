@@ -26,8 +26,15 @@ export const siteConfigRecordSchema = z.object({
   isBuiltin: z.boolean(),
 })
 
-/** sites 表行的 IPC 投影（sites:getAll / getSiteById / confirmImport 载荷）。 */
+/** 有字符串 ID 的站点投影（getSiteById / confirmImport 载荷）。 */
 export type SiteConfigRecord = z.infer<typeof siteConfigRecordSchema>
+
+export const siteConfigReadRecordSchema = siteConfigRecordSchema.extend({
+  id: z.string().nullable(),
+})
+
+/** 列表和导出保留数据库中已有的空 ID；输入契约仍只接受字符串。 */
+export type SiteConfigReadRecord = z.infer<typeof siteConfigReadRecordSchema>
 
 /** sites:create 的载荷：新建站点一定是自定义站点，isBuiltin 由 main 定为 false。 */
 export type SiteConfigCreateInput = Omit<SiteConfigRecord, 'isBuiltin'>

@@ -29,6 +29,7 @@
 - `db/`
   - 数据迁移辅助逻辑和 repository 临时数据库读写测试。
   - 笔记路径查询、标题/类型/正文更新、删除及创建以独立旧 SQL 差分验证；原生 repository 门补充实际绑定、触发器和事务行为。
+  - 站点列表以独立旧 SQL／mapper 对照十六列原始值、零参数、排序和可空 ID；真实 Electron 原生套件与凭据、parser、脚本、三个界面的回归分别验证查询等价和有界无效 ID 操作。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`

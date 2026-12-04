@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import { getEnabledScripts, type UserScript } from '../db/repositories/userScriptRepository'
-import { getEnabledSites, type SiteConfigData } from '../db/repositories/siteRepository'
+import { getEnabledSites, type SiteConfigReadData } from '../db/repositories/siteRepository'
 import {
   isUserScriptUrlExcluded,
   matchesUserScriptUrl,
@@ -13,7 +13,7 @@ const log = logger.scope('userscript')
 
 interface UserScriptServiceDependencies {
   getEnabledScripts: () => UserScript[]
-  getEnabledSites: () => SiteConfigData[]
+  getEnabledSites: () => SiteConfigReadData[]
   fileExists: (filePath: string) => boolean
   readFile: (filePath: string) => string
 }
@@ -43,7 +43,7 @@ const defaultDependencies: UserScriptServiceDependencies = {
 export class UserScriptService {
   private readonly dependencies: UserScriptServiceDependencies
   private cachedDefinitions: CachedUserScriptDefinition[] | null = null
-  private cachedEnabledSites: SiteConfigData[] = []
+  private cachedEnabledSites: SiteConfigReadData[] = []
 
   public constructor(dependencies: Partial<UserScriptServiceDependencies> = {}) {
     this.dependencies = { ...defaultDependencies, ...dependencies }
@@ -193,7 +193,7 @@ function parseStringArray(value: string): string[] | null {
 function matchesExplicitSiteBinding(
   domain: string,
   siteIds: readonly string[],
-  enabledSites: readonly SiteConfigData[],
+  enabledSites: readonly SiteConfigReadData[],
 ): boolean {
   return siteIds.some((siteId) => {
     const site = enabledSites.find((candidate) => candidate.id === siteId)

@@ -127,3 +127,10 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6f-seed-insert-experiment-review.md", "reason": "独立复核原始证据、两轮观察与差异；保留决定已由维护者确认，不再作为待迁移项。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/ci-native-input-recovery.md", "reason": "User-authorized CI/native input recovery; bounded ownership, evidence and acceptance"}
 {"file": ".trellis/spec/project/ci-dependency-install.md", "reason": "Exact bounded postinstall timeout classification and final failure contract"}
+{"file": ".trellis/spec/project/drizzle-site-lists.md", "reason": "A6g accepted combined list scope: raw16/zero binds, truthful read IDs and bounded credential/parser/script/UI safety"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-design.md", "reason": "Full list consumer tracing, exact action-specific ID policies and implementation/test ownership"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-design-review.md", "reason": "Independent design GO; permanent native proof and checked-but-disabled legacy empty script binding clarification"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-backend-implementation.md", "reason": "Implemented read contracts, focused433 and original IPC/native fixture failures plus corrected parent-native10 evidence"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-frontend-implementation.md", "reason": "All three nullable renderer consumers, action-specific predicates and real UI fixture ownership"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-implementation-review.md", "reason": "Independent whole-slice review: both full types, lint and UTC89 pass; no code findings or old-test changes"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a6g-verification-2026-12-04.md", "reason": "A6g local acceptance, source preservation, original fixture failures and remaining normal Git/CI gates"}

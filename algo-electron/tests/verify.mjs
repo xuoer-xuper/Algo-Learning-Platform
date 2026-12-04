@@ -47,6 +47,7 @@ const dbVitestFiles = [
   'tests/db/site-toggle-delete-writes.test.ts',
   'tests/db/site-create-writes.test.ts',
   'tests/db/site-update-writes.test.ts',
+  'tests/db/site-list-reads.test.ts',
   'tests/db/omniboxSuggestions.test.ts',
   'tests/db/problemContextMigration.test.ts',
   'tests/db/problemLookup.test.ts',
@@ -262,6 +263,7 @@ function runDbElectronTests() {
   )
   runElectronNodeTest(path.join('tests', 'db', 'site-create-native.test.ts'), 'db-site-create')
   runElectronNodeTest(path.join('tests', 'db', 'site-update-native.test.ts'), 'db-site-update')
+  runElectronNodeTest(path.join('tests', 'db', 'site-list-native.test.ts'), 'db-site-list')
   runNotesStorageTest()
 }
 

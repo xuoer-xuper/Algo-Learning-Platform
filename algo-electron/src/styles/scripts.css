@@ -325,6 +325,16 @@
   background: var(--color-accent-soft);
 }
 
+.scripts-site-item-unavailable {
+  cursor: default;
+}
+
+.scripts-site-reason {
+  color: var(--text-secondary);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
 .scripts-site-item .scripts-check {
   margin-top: 2px;
 }

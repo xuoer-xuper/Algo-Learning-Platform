@@ -7,7 +7,7 @@
 > Plan and evidence: `.trellis/tasks/archive/2026-09/00-bootstrap-guidelines/research/spec-alignment-plan.md`,
 > `spec-alignment-report.md`, `reinvented-wheels-audit.md`.
 
-Last reviewed: 2026-12-03 (A6f seed INSERT retention recorded). Released v2.0.1 at `de89ce4` has passed final validation and
+Last reviewed: 2026-12-04 (PR51 integration verified; A6g implementation in progress). Released v2.0.1 at `de89ce4` has passed final validation and
 publication. Phase 3 A0/A1/A2a-A2c remain on the Drizzle branch: schema/client, migration
 coordinator and bounded problem queries are implemented. The current synchronization
 slice combines released durable recovery with Drizzle adoption; independent review,
@@ -76,6 +76,25 @@ column omission. These experiments do not imply failures with normal seed data.
 See [Native Builtin Site Seeding](./drizzle-site-seeding.md) for the exact retained
 contract and evidence links. No product change is required; both site lists and
 the remaining phase 3 work stay open.
+
+**2026-12-04 integration checkpoint:** CI/native input recovery PR52 merged as
+`5c8b548` after feature CI47129128148, followed by passing PR8 CI47277672200.
+A6f retention record PR51 merged as `fe63cc4` after feature CI47281108495;
+the exact merged head passed PR8 CI47282850773 (core7m13s, renderer2m36s).
+Both squash trees equal their reviewed, tested feature trees. The two automatic
+jobs passed; manual packaging/full/isolated-upgrade jobs were not requested.
+
+**A6g local acceptance passed; Git integration is pending:** both list queries share a nullable read DTO and bounded
+consumer corrections across credentials, parser, script runtime and three
+renderer views. The independent design review supports implementation under the
+maintainer's standing progression authorization. See
+[Drizzle Site Lists](./drizzle-site-lists.md). Original query order, raw16/mapped13
+shape, literal enabled predicate and zero native bindings remain requirements.
+Independent full types/lint and UTC89 pass. Parent actual native10, full254files/
+4147tests, UI21 and build:check pass, with1037 stable source hashes and original
+D workspace preservation. First new-test fixture failures remain recorded in
+the [acceptance record](../../tasks/09-17-phase-3-main-process/a6g-verification-2026-12-04.md).
+Normal hooks/push, feature and integration CI remain pending; phase3 stays open.
 
 PR15 merge317cd9f preserves release ancestry; PR15 and PR8 CI passed. This
 unpublished build is not v2.0.1. A2d deletion passed local differential/native/full gates
