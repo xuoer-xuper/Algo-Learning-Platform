@@ -2,26 +2,23 @@ import { emitDataChanged } from '../../../shared/dataEvents'
 import crypto from 'node:crypto'
 import { getDb } from '../../connection'
 import { nowMillis } from '../../../shared/time'
-import type { SiteConfigData, SiteConfigRow } from './types'
+import type { SiteConfigData, SiteConfigReadData } from './types'
 import { rowToSite } from './types'
 import { findSiteDetailRow } from './detail'
+import { listAllSiteRows, listEnabledSiteRows } from './lists'
 import { toggleSiteRow, deleteCustomSiteRow } from './toggle-delete'
 import { prepareCreateSiteInsert } from './create'
 import { prepareSiteUpdate } from './update'
 
-export function getAllSites(): SiteConfigData[] {
+export function getAllSites(): SiteConfigReadData[] {
   const db = getDb()
-  const rows = db
-    .prepare('SELECT * FROM site_configs ORDER BY is_builtin DESC, name ASC')
-    .all() as SiteConfigRow[]
+  const rows = listAllSiteRows(db)
   return rows.map(rowToSite)
 }
 
-export function getEnabledSites(): SiteConfigData[] {
+export function getEnabledSites(): SiteConfigReadData[] {
   const db = getDb()
-  const rows = db
-    .prepare('SELECT * FROM site_configs WHERE enabled = 1 ORDER BY name ASC')
-    .all() as SiteConfigRow[]
+  const rows = listEnabledSiteRows(db)
   return rows.map(rowToSite)
 }
 

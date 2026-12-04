@@ -476,6 +476,10 @@ type SiteConfig = {
 
 用户仍可通过站点管理新增自定义站点。自定义站点优先使用配置化 URL pattern；需要提交监测、特殊标题抓取或站点上下文关联时再新增 adapter。
 
+列表读取使用独立的 `SiteConfigReadRecord`：`id` 为 `string | null`，从 Drizzle 的原始十六列投影，经原十三字段 mapper、`sites:getAll` 和 preload 传到界面；详情及写入 DTO 仍为字符串 ID。三个列表消费者保留所有行，按各自 IPC／脚本规则校验动作，匿名行仅使用本次渲染的位置 key。Cookie 摘要按行关联，无效 ID 显示不可查询；账户中心保留一次有意的全局脱敏凭据摘要读取。
+
+自动填充和捕获在首个站点匹配之后、Vault 调用之前拒绝 NULL ID，保留原生命周期效果。NULL 不会变成 undefined 或触发后续站点匹配；外发选择、捕获与填充载荷的 ID 保持字符串。
+
 ### 8.2 Parser 输出
 
 统一题目身份：
@@ -502,6 +506,7 @@ type ProblemIdentity = {
 - 代码级站点能力主线在 `electron/adapters/sites/{site}/`，按站点目录拆分题目身份解析、提交解析、实时 hook、表格解析和 URL helper。
 - `electron/adapters/registry.ts` 只负责注册和查找 adapter，不承载站点细节。
 - `electron/parsers/registry.ts` 保留 URL 识别和配置 pattern 兼容层；新增提交监测能力必须优先放到 adapters 主线。
+- 首个匹配站点的 ID 为 NULL 时仍可使用显式 adapter 或 URL adapter 兜底；仅配置 pattern 分支不产生 NULL `platform`，避免向 Coach／session 传递无效题目身份。
 - Nowcoder、VJudge 等高风险站点的实时入库必须依赖官方提交/状态接口或强身份关联，不能重新使用通用 DOM 文本 verdict observer 作为写入来源。
 
 ## 9. 数据库访问层

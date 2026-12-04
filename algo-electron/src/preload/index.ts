@@ -119,6 +119,7 @@ import type {
 import type {
   SiteConfigCreateInput,
   SiteConfigRecord,
+  SiteConfigReadRecord,
   SiteConfirmImportResult,
   SiteExportResult,
   SiteImportResult,
@@ -364,7 +365,7 @@ const api = {
   },
 
   sites: {
-    getAll: () => ipcRenderer.invoke(IPC_CHANNELS.SITES.GET_ALL) as Promise<SiteConfigRecord[]>,
+    getAll: () => ipcRenderer.invoke(IPC_CHANNELS.SITES.GET_ALL) as Promise<SiteConfigReadRecord[]>,
     getById: (id: string) =>
       ipcRenderer.invoke(IPC_CHANNELS.SITES.GET_BY_ID, id) as Promise<SiteConfigRecord | null>,
     create: (data: SiteConfigCreateInput) =>
