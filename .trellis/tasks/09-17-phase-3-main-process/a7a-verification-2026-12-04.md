@@ -37,3 +37,5 @@
 [独立完整复核](./research/a7a-user-script-detail-check.md)已通过，14 个复核文件哈希已记录。串行全量／构建均已通过。全量门包含两套类型、lint、架构、敏感文件、重复率、覆盖率、文档、打包、性能、全部 DB 原生、Electron 与 UI；未重复执行相同 DB 子集。全量新原生样本为 `case-6ekQDp`，12/12 再次通过。正常提交钩子、立即推送、特性 CI、squash 树一致及精确合并提交的集成 CI 尚待完成，后续在此记录具体结果。DB 定向入口已补齐两套新 focused、一个 native，以及此前未列入的两套既有 identity 测试；原生入口精确排除于 Vitest。
 
 显式投影的保证限定 frozen030 的二十七列形状和顺序，任意改动 DDL 可能改变属性或准备阶段错误。真实查询均排除非 NULL deleted_at；第三列 decoder 和按 ID 不可能 NULL 的证明使用独立标识的控制接缝，不冒充可达查询结果。列表与运行时／导入／更新的可空处理留待 A7b。PR8 仍为指向 dev 的草稿；本批不发版、不归档阶段 3。
+
+2026-12-04 集成续记：工作提交 `fdc7149` 通过正常 hooks 与立即推送的 test:ci。首次 SSH 远端关闭返回141，确认远端分支未建立；同一提交采用单命令 SSH 保活重试，完整钩子再次通过并上传成功。PR54 特性 CI `47300927609` 通过（core10m5s、renderer2m58s），随后 squash `82d44df`，受测树 `9378f5b43ebcf00acd4ac50638baf6f7cce22b2b` 完全一致。精确合并提交的 PR8 集成 CI `47302591057` 两项通过（core10m13s、renderer3m7s）。A7a 验收完成，创建 `codex/drizzle-user-script-lists` 自动激活 A7b；PR8 保持 OPEN/draft/base dev，阶段3未归档。

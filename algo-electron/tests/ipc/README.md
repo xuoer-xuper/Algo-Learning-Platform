@@ -6,6 +6,7 @@
 
 ## 2. 当前覆盖
 
+- `user-script-list-consumers.test.ts`：验证安全列表摘要保留空 ID、本地副本／取消映射、远程 stale 检查先于空 ID 拒绝、stage 保留与后续副本／取消、正常 create/null，以及共享文件保护和输入／成功输出仍为字符串的契约。
 - `sites-update-ipc.test.ts`：47 项真实注册函数下的导入覆盖转发、严格字段／数量上限、刷新／通知／错误 envelope 和缺失直接更新通道；仓库与 sender 替身不冒充真实数据库、传输或登录验收。
 - `sites-create-ipc.test.ts`：112 项真实注册函数／preload 替身回归，验证严格字段与 Unicode 码点上限、成功返回后刷新、错误透传及导入刷新／通知顺序；不宣称真实 sender、传输、数据库或登录验收。
 - `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。

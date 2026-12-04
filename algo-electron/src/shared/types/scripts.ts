@@ -9,7 +9,7 @@ import { z } from 'zod'
  */
 
 export const userScriptRecordSchema = z.object({
-  id: z.string(),
+  id: z.string().nullable(),
   name: z.string(),
   /** 站点关联以 JSON 数组存储（scripts 表的 site_ids_json 列）。 */
   site_ids_json: z.string().nullable(),
@@ -87,7 +87,7 @@ export const userScriptInstallInstallResultSchema = z.discriminatedUnion('status
 export type UserScriptInstallInstallResult = z.infer<typeof userScriptInstallInstallResultSchema>
 
 export const userScriptUpdateResultSchema = z.object({
-  scriptId: z.string(),
+  scriptId: z.string().nullable(),
   name: z.string(),
   status: z.enum(['updated', 'current', 'skipped', 'error']),
   previousVersion: z.string().nullable(),

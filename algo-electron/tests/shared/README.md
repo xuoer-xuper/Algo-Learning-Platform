@@ -10,6 +10,7 @@
 
 ## 当前实现
 
+- `user-script-id.test.ts`：对照五类不变的脚本 IPC 输入，验证操作 ID 的非空白／200 Unicode 码点边界、控制字符和孤立代理项，以及渲染键与可空输出的类型传播；不复用为运行时或站点绑定校验。
 - `internal-page-id.test.ts`：独立冻结原校验，比对共享 ID 谓词及三类内部页，包括 NULL、空白/控制字符、UTF-16 长度和原本接受的非常规 Unicode 文本。
 - `logger.test.ts`：验证脱敏 hook（URL 查询/锚点、敏感键、Bearer/Basic、`password=`、
   `cookie=`）、Error/循环引用序列化、scope → 点分事件名还原、轮转恰好保留 3 份归档。

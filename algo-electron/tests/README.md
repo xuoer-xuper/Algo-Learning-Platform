@@ -31,6 +31,7 @@
   - 笔记路径查询、标题/类型/正文更新、删除及创建以独立旧 SQL 差分验证；原生 repository 门补充实际绑定、触发器和事务行为。
   - 站点列表以独立旧 SQL／mapper 对照十六列原始值、零参数、排序和可空 ID；真实 Electron 原生套件与凭据、parser、脚本、三个界面的回归分别验证查询等价和有界无效 ID 操作。
   - 用户脚本点查以独立旧 SQL／mapper 对照二十七列原始值、三列原始时间、严格布尔和精确参数；真实 Electron 原生套件验证命名空间、可空身份查询和连接行为，调用方回归验证代码查看、编辑、删除与更新边界。
+  - 用户脚本列表以独立旧 SQL／mapper 对照完整行、活动筛选、排序和零参数；可空消费者回归覆盖首次身份选择、运行时权限、导入清理、更新计数、共享文件引用和界面动作。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`
@@ -52,6 +53,7 @@
   - Renderer 初始入口体积和重型依赖按需 chunk 检查。
 - `scripts/`
   - 用户脚本 metadata 解析和 match/include 规则。
+  - 可空列表的 service/runtime、导入和更新检查边界；真实 Electron 另验正常脚本在空 ID 行旁仍可执行并使用获准 GM 能力。
 - `security/`
   - `.env`、本地数据库、日志和高置信 Cookie/header 明文模式检查。
 - `submissions/`

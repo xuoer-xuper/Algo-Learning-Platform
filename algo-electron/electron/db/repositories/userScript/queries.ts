@@ -1,34 +1,19 @@
 import { getDb } from '../../connection'
-import type { UserScript, UserScriptRead, UserScriptRow } from './types'
+import type { UserScript, UserScriptRead } from './types'
 import { normalizeUserScriptRow } from './rowMapper'
 import { findUserScriptByIdRow, findUserScriptByIdentityRow } from './detail'
+import { listUserScriptRows, listEnabledUserScriptRows } from './lists'
 
-export function getAllScripts(): UserScript[] {
+export function getAllScripts(): UserScriptRead[] {
   const db = getDb()
-  const rows = db
-    .prepare(
-      `
-    SELECT * FROM user_scripts
-    WHERE deleted_at IS NULL
-    ORDER BY created_at ASC, id ASC
-  `,
-    )
-    .all() as UserScriptRow[]
-  return rows.map<UserScript>(normalizeUserScriptRow)
+  const rows = listUserScriptRows(db)
+  return rows.map<UserScriptRead>(normalizeUserScriptRow)
 }
 
-export function getEnabledScripts(): UserScript[] {
+export function getEnabledScripts(): UserScriptRead[] {
   const db = getDb()
-  const rows = db
-    .prepare(
-      `
-    SELECT * FROM user_scripts
-    WHERE enabled = 1 AND deleted_at IS NULL
-    ORDER BY created_at ASC, id ASC
-  `,
-    )
-    .all() as UserScriptRow[]
-  return rows.map<UserScript>(normalizeUserScriptRow)
+  const rows = listEnabledUserScriptRows(db)
+  return rows.map<UserScriptRead>(normalizeUserScriptRow)
 }
 
 export function getScriptById(id: string): UserScript | null {

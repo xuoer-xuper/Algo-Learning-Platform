@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { isUserScriptId, userScriptIdReason } from '@shared/user-script-id'
 import { ConfirmDialog, Icon, IconButton } from '../../components/ui'
 import { errorMessage } from '../../shared/errors'
 import { UserScriptEditor } from './UserScriptEditor'
@@ -42,6 +43,10 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
   }, [query.error])
 
   const handleEdit = (script: UserScriptRecord) => {
+    if (!isUserScriptId(script.id)) {
+      setErrorMsg(userScriptIdReason(script.id))
+      return
+    }
     setEditingScript(script)
     setEditName(script.name)
     try {
@@ -89,7 +94,12 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
   const handleSave = async () => {
     try {
       if (!editingScript) return
-      await saveUserScriptSites(editingScript.id, editName, selectedSiteIds)
+      const id = editingScript.id
+      if (!isUserScriptId(id)) {
+        setErrorMsg(userScriptIdReason(id))
+        return
+      }
+      await saveUserScriptSites(id, editName, selectedSiteIds)
       setEditingScript(null)
       await loadScripts()
     } catch (e: unknown) {
@@ -98,6 +108,7 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
   }
 
   const handleToggle = async (id: string, enabled: boolean) => {
+    if (!isUserScriptId(id)) return
     try {
       await toggleUserScript(id, enabled)
       await loadScripts()
@@ -116,7 +127,7 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
       if (!summary) throw new Error('更新服务尚未就绪。')
       await loadScripts()
       setUpdateMsg(
-        `已检查 ${summary.checked} 个脚本，更新 ${summary.updated} 个，失败 ${summary.failed} 个。`,
+        `已检查 ${summary.checked} 个脚本，更新 ${summary.updated} 个，跳过 ${summary.skipped} 个，失败 ${summary.failed} 个。`,
       )
     } catch (e: unknown) {
       setErrorMsg(errorMessage(e))
@@ -156,7 +167,12 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
           onSave={handleSave}
           onOpenFolder={openUserScriptsFolder}
           onOpenEditor={() => {
-            void openUserScriptEditor(editingScript.id).then((result) => {
+            const id = editingScript.id
+            if (!isUserScriptId(id)) {
+              setErrorMsg(userScriptIdReason(id))
+              return
+            }
+            void openUserScriptEditor(id).then((result) => {
               setErrorMsg(describeUserScriptOpenEditorResult(result) ?? '')
             })
           }}
@@ -176,7 +192,9 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
           onOpenFolder={openUserScriptsFolder}
           onToggle={handleToggle}
           onEdit={handleEdit}
-          onDelete={setPendingDeleteId}
+          onDelete={(id) => {
+            if (isUserScriptId(id)) setPendingDeleteId(id)
+          }}
         />
       )}
 
@@ -189,7 +207,7 @@ export function UserScriptManager({ onClose }: { onClose: () => void }) {
         onConfirm={() => {
           const id = pendingDeleteId
           setPendingDeleteId(null)
-          if (id) {
+          if (isUserScriptId(id)) {
             void deleteUserScript(id)
               .then(loadScripts)
               .catch((error: unknown) => setErrorMsg(errorMessage(error)))

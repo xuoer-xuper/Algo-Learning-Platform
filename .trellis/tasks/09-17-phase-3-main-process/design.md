@@ -6,11 +6,15 @@
 
 永久原 SQL／mapper 差分和实际 Electron 测试证明候选，无须复制完整临时服务。首批点查不涉及列表在运行时 catalog、导入身份优先级、更新结果及文件引用的策略变化；这些作为 A7b 连贯切片另行设计。A6g 合并提交 `bd64aa4` 的集成 CI `47290889425` 及本设计独立复核均通过，可以在本边界实施。
 
-## A7b 用户脚本列表设计（2026-12-04，设计 GO，待 A7a 集成）
+## A7b 用户脚本列表设计（2026-12-04，设计与前序集成通过，实施 GO）
 
 [完整研究](./research/a7b-user-script-lists-design.md)、[独立源码复核](./research/a7b-user-script-lists-design-review.md)与[执行规范](../../spec/project/drizzle-user-script-lists.md)共同固定两条 raw27／零绑定有序列表和完整可空消费者边界。服务完整保留行；runtime 在 hydration 和 snapshot 入口仅排除 null，保留服务规则／文件／metadata 的旧处理顺序及非 null 字符串校验。列表共享输出与 skipped 更新结果如实可空，动作、成功结果和执行身份仍为字符串。
 
-导入保持首次 canonical／legacy 匹配，不能跳过空 ID 选择其他行。本地空 ID 更新在既有确认点只提供副本／取消；远程保留 preview，在 stale 检查之后且持久化之前阻止，保留 stage供copy。直接 installer 防御放在原更新分支，保留外层文件准备／事务／清理。文件引用始终使用完整活动列表。批量更新逐行对 null 返回真实字段的 skipped 项且零查询／网络／时钟副作用；UI计数包括跳过数。界面采用脚本 IPC 的200 Unicode码点加非空白规则、持久原因和回调守卫；runtime UTF16规则与站点绑定不扩展。此设计已独立GO，A7a精确集成通过后方可激活实施。
+导入保持首次 canonical／legacy 匹配，不能跳过空 ID 选择其他行。本地空 ID 更新在既有确认点只提供副本／取消；远程保留 preview，在 stale 检查之后且持久化之前阻止，保留 stage供copy。直接 installer 防御放在原更新分支，保留外层文件准备／事务／清理。文件引用始终使用完整活动列表。批量更新逐行对 null 返回真实字段的 skipped 项且零查询／网络／时钟副作用；UI计数包括跳过数。界面采用脚本 IPC 的200 Unicode码点加非空白规则、持久原因和回调守卫；runtime UTF16规则与站点绑定不扩展。此设计已独立GO，A7a精确合并提交82d44df及CI47302591057通过，现激活本边界实施。
+
+## A7c 用户脚本物理删除设计（2026-12-04 设计 GO，待 A7b 集成）
+
+[删除研究](./research/a7c-user-script-delete-design.md)、[独立设计复核](./research/a7c-user-script-delete-design-review.md)与[删除规范](../../spec/project/drizzle-user-script-delete.md)固定单绑定公共 Drizzle DELETE／prepare／run，helper 返回原生 RunResult，原 wrapper 两次 changes 表达式和通知不变。无 active 条件、预查、软删除或应用级级联；直接墓碑删除与 active-only IPC 分别保持。原生测试覆盖四类 child 级联、触发器、readonly 命中／未命中、真正 COMMIT 失败及不被主题去重掩盖的嵌套通知回滚；调用方使用合法托管 artifact 证明 null survivor 保护。永久差分可直接实施，无须再复制临时可行性服务；等待 A7b 精确集成门后激活。
 
 ## A6g 站点列表设计（2026-12-04）
 

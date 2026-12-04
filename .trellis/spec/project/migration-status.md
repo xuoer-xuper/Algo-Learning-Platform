@@ -7,7 +7,7 @@
 > Plan and evidence: `.trellis/tasks/archive/2026-09/00-bootstrap-guidelines/research/spec-alignment-plan.md`,
 > `spec-alignment-report.md`, `reinvented-wheels-audit.md`.
 
-Last reviewed: 2026-12-04 (A6g integrated; A7a point-read implementation starting). Released v2.0.1 at `de89ce4` has passed final validation and
+Last reviewed: 2026-12-04 (A7a integrated; A7b local acceptance passed, hosted integration pending). Released v2.0.1 at `de89ce4` has passed final validation and
 publication. Phase 3 A0/A1/A2a-A2c remain on the Drizzle branch: schema/client, migration
 coordinator and bounded problem queries are implemented. The current synchronization
 slice combines released durable recovery with Drizzle adoption; independent review,
@@ -97,10 +97,17 @@ the [acceptance record](../../tasks/09-17-phase-3-main-process/a6g-verification-
 Work36efdfb passed normal hooks/push; PR53 CI47289373861 passed, squashbd64aa4
 preserved testedtree6b8865ba, and exact PR8 integrationCI47290889425 passed.
 A7a point reads pass independent review, full2types/lint/UTC121, actual native12,
-full256files4206tests/UI21 and build:check on1042 stable source files. Normal
-hooks, feature and exact integration CI remain. A7b lists/consumer design is
-independently GO, with implementation gated on A7a integration; writes stay
-separate. Phase3 stays open and PR8 remains draft/base dev.
+full256files4206tests/UI21 and build:check on1042 stable source files. Workfdc7149 passed normal hooks; first SSH141 push was retained, same-commit
+keepalive retry passed hooks and uploaded. PR54 CI47300927609 and squash82d44df
+retain testedtree9378f5b; exact PR8CI47302591057 passes. A7b lists/consumer design
+is independently GO; implementation passes complete2types/lint, focused UTC275
+plus post-warning-fix56, actual native9/runtimeGM/UI2, full263files4305tests/UI23
+and build:check. One bounded-warning issue was fixed; initial fixture/locator
+diagnostics remain retained.1227 non-Trellis and45 reviewed package file hashes
+are stable, originalD62 unchanged. Normal hooks/push and hosted integration are
+pending. A7c physical-delete-only design/review/spec are GO but activation waits
+for A7b exact integration. Other writes stay separate; Phase3 stays open and PR8
+remains draft/base dev.
 
 PR15 merge317cd9f preserves release ancestry; PR15 and PR8 CI passed. This
 unpublished build is not v2.0.1. A2d deletion passed local differential/native/full gates
@@ -236,7 +243,7 @@ See phase3 a3a/a3b1/a3b2 verification artifacts; PR8 stays draft.
 | Logging | ✅ 1.1（2026-11-01）：**electron-log 5.4.4**，`logger.scope()` + 脱敏 hook（原 regex 全量迁移 + `cookie=`）；RUN_AS_NODE 下文件 transport 关闭 | 同左 | 1.2 |
 | Config | ✅ 1.1（2026-11-01）：**electron-store 12**（原子存储层）+ zod 单层校验（`.default()`/`.catch()` 取代 normalizers）；conf 16 的 schema 校验会"坏文件即拒启"，与不清空红线冲突——故 schema 不传给 electron-store | 同左 | 1.3 |
 | Dev/prod isolation | ✅ 1.1（2026-11-01）：`envSetup.ts` 为 main.ts 首个 import（架构守卫强制），非打包且无冒烟 env 时 userData 加 `-dev`；冒烟覆盖优先 | 同左 | 1.3 |
-| Database | Drizzle0.45.4/Kit0.31.11 schema/client and trusted legacy/baseline coordinator; released2.0.1 recovery synchronized with preserved ancestry. Problem/submission/stats and all notes queries are integrated, including A5f full reads and separately approved awaited recovery cleanup through PR40/50e3581 and PR41/cc5bb64. A6a site detail integrates through PR42/881d809; A6b toggle/delete through PR44/b5307b3; A6c creation through PR46/458840c; A6d update through PR48/b64134e with independent/native/full4036/UI18/build, normal hooks and required feature/PR8 CI green. A6e/A6f: builtin seed UPDATE and INSERT OR IGNORE deliberately remain native. A6g lists and nullable consumers integrated through PR53/bd64aa4, full4147/UI21 and exact PR8 CI47290889425 pass. A7a user-script point reads are in progress. | Frozen historical branch; remaining user-script reads/writes, other domains and layout | 3.1; archived release-upgrade-safety |
+| Database | Drizzle0.45.4/Kit0.31.11 schema/client and trusted legacy/baseline coordinator; released2.0.1 recovery synchronized with preserved ancestry. Problem/submission/stats and all notes queries are integrated, including A5f full reads and separately approved awaited recovery cleanup through PR40/50e3581 and PR41/cc5bb64. A6a site detail integrates through PR42/881d809; A6b toggle/delete through PR44/b5307b3; A6c creation through PR46/458840c; A6d update through PR48/b64134e with independent/native/full4036/UI18/build, normal hooks and required feature/PR8 CI green. A6e/A6f: builtin seed UPDATE and INSERT OR IGNORE deliberately remain native. A6g lists and nullable consumers integrated through PR53/bd64aa4, full4147/UI21 and exact PR8 CI47290889425 pass. A7a user-script point reads integrated PR54/82d44df with exact CI47302591057 green; A7b lists/consumers are in progress. | Frozen historical branch; remaining user-script reads/writes, other domains and layout | 3.1; archived release-upgrade-safety |
 | Timestamps | R5: 82 INTEGER Unix-ms columns, numeric live writers/IPC/shared schemas, display-only Intl; strict history-derived local/UTC+8/SQLite `.0` conversion. Reconstructed 21/24/29 and isolated actual 24/29 copies pass; original user DBs unchanged. | Numeric timestamp target reached; future Drizzle uses timestamp_ms. See `unix-millisecond-time.md`. | 2.5 |
 | Result shape | ✅ 1.1（2026-11-01）：20 处真正的 IPC 返回统一为 `createOutputSchema()` 判别联合（6 个封闭 `code`）；34 处 `{ok:}` 经复核确认是内部校验器/运行时协议形状、不跨 IPC 边界，不转换 | 同左 | 1.4 |
 | Event bus | 9 hand-written `Set<callback>` buses + 3 `EventEmitter` | typed `EventEmitter` wrapper | 3.6 |

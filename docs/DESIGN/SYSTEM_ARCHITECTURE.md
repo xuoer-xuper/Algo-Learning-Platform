@@ -243,6 +243,9 @@ Renderer 不直接操作 `webContents`。
 
 ### 4.6 用户脚本权限边界
 
+- 脚本完整列表、匹配缓存和文件引用保留活动 NULL ID 行；`scripts:getAll` 摘要 ID 与批量更新结果 ID 如实可空，输入和成功安装／取码结果保持字符串。Runtime 在 child hydration 与 snapshot 构建入口仅跳过 NULL，防止其阻断正常相邻脚本或获得 GM 权限；其他字符串仍走既有运行时校验。
+- 首次 canonical／legacy 身份匹配不跳过 NULL ID。本地更新该行只提供副本／取消；远程确认先复验 stale，再阻止 NULL 更新并保留暂存供副本／取消。直接 installer 的防御保留既有文件准备／事务／清理顺序；所有 NULL 行继续保护共享文件引用。
+- 批量更新对每个 NULL ID 行保留真实名称／版本的 skipped 结果，不读取子表、请求网络或写入状态，原有计数规则不变。管理页显示全部行和跳过数，按不变的脚本 IPC 输入规则禁用并保护行操作，给出持续可访问说明；界面码点长度规则不替换运行时 UTF-16 规则。
 - 固定 frame preload 使用主进程按 generation 生成的预编译 catalog，只向当前导航提供受限快照；sandbox preload 不编译用户源码，脚本源码、GM values 与网络响应不进入 shell renderer 或普通 IPC。
 - 隔离 preload 不使用 `window.postMessage` 转交 DOM `MessagePort`，只短暂暴露随机 nonce 的 contextBridge send/subscribe 闭包，主世界运行器取得后立即删除桥接属性；页面消息监听器无法捕获或复用私有端口。
 - `document-start` 在 Electron 43 中早于页面内联脚本但晚于普通 webPreferences preload，`document-end` 对齐页面 `DOMContentLoaded`，`document-idle` 由真实 frame load 事件回传；普通 iframe 的 session frame preload 在该版本不触发，已标记 best-effort。SPA 原位导航重算快照，script revision 与 runtime generation 共同阻止旧脚本、旧端口和延迟阶段回调复活。

@@ -6,6 +6,9 @@
 
 ## 2. 当前覆盖
 
+- `user-script-list-runtime.test.ts`：验证空 ID 定义保留在服务缓存、规则与文件读取顺序不变，runtime 在 child hydration 和 snapshot 入口防护、逐行告警、generation/finally 和非空 ID 校验保持；实际执行与 GM 持久化另由 Electron smoke 证明。
+- `user-script-list-import.test.ts`：验证首次 canonical／legacy 空 ID 仍胜出、副本身份规则、直接 installer 更新防护及新建／复用／源文件清理边界，保留空 ID 行的共享文件引用。
+- `user-script-list-update.test.ts`：验证逐行可空 skipped 结果的原始字段、顺序与计数，以及空 ID 分支没有状态／网络／时钟／持久化副作用；正常脚本更新与既有校验保持。
 - `userScriptMetadata.test.ts`：覆盖 B6.1 完整 metadata、严格 scheme/host/path、host 锚定、query/hash、path 大小写、非法 match fail closed、include glob/regex flags 与 exclude 优先级。
 - `userScriptService.test.ts`：覆盖显式站点绑定权威范围、exclude 优先、空绑定 metadata fallback、未知/禁用站点和坏 JSON fail closed，以及文件/数据库源码等价读取。
 - `userScriptResourceCache.test.ts`：覆盖 sha256/md5 最后受支持 hash、hex/base64url 归一化、HTTPS/重定向/大小限制、声明顺序、重复名称与 SRI mismatch fail closed。

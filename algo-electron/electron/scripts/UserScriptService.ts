@@ -1,5 +1,5 @@
 import fs from 'node:fs'
-import { getEnabledScripts, type UserScript } from '../db/repositories/userScriptRepository'
+import { getEnabledScripts, type UserScriptRead } from '../db/repositories/userScriptRepository'
 import { getEnabledSites, type SiteConfigReadData } from '../db/repositories/siteRepository'
 import {
   isUserScriptUrlExcluded,
@@ -12,7 +12,7 @@ import { logger } from '../shared/logger'
 const log = logger.scope('userscript')
 
 interface UserScriptServiceDependencies {
-  getEnabledScripts: () => UserScript[]
+  getEnabledScripts: () => UserScriptRead[]
   getEnabledSites: () => SiteConfigReadData[]
   fileExists: (filePath: string) => boolean
   readFile: (filePath: string) => string
@@ -26,7 +26,7 @@ interface PersistedMatchRules {
 }
 
 interface CachedUserScriptDefinition {
-  script: UserScript
+  script: UserScriptRead
   rules: PersistedMatchRules
   siteIds: string[]
   requires: UserScriptResourceReference[]
@@ -49,7 +49,7 @@ export class UserScriptService {
     this.dependencies = { ...defaultDependencies, ...dependencies }
   }
 
-  public getMatchingScripts(url: string): UserScript[] {
+  public getMatchingScripts(url: string): UserScriptRead[] {
     return this.getMatchingScriptsWithMeta(url).map((entry) => entry.script)
   }
 
@@ -93,12 +93,12 @@ export class UserScriptService {
     log.debug('runtime-cache-refreshed', { count: definitions.length })
   }
 
-  public getEnabledScriptsSnapshot(): UserScript[] {
+  public getEnabledScriptsSnapshot(): UserScriptRead[] {
     return this.getCachedDefinitions().map((definition) => definition.script)
   }
 
   public getMatchingScriptsWithMeta(url: string): Array<{
-    script: UserScript
+    script: UserScriptRead
     requires: UserScriptResourceReference[]
     resources: Array<UserScriptResourceReference & { name: string }>
   }> {
@@ -113,7 +113,7 @@ export class UserScriptService {
     const definitions = this.getCachedDefinitions()
     if (definitions.length === 0) return []
     const results: Array<{
-      script: UserScript
+      script: UserScriptRead
       requires: UserScriptResourceReference[]
       resources: Array<UserScriptResourceReference & { name: string }>
     }> = []
@@ -155,7 +155,7 @@ export class UserScriptService {
     return this.cachedDefinitions ?? []
   }
 
-  private readScriptCode(script: UserScript): string {
+  private readScriptCode(script: UserScriptRead): string {
     if (script.file_path && this.dependencies.fileExists(script.file_path)) {
       try {
         return this.dependencies.readFile(script.file_path)
@@ -171,7 +171,7 @@ export class UserScriptService {
   }
 }
 
-function parsePersistedRules(script: UserScript): PersistedMatchRules | null {
+function parsePersistedRules(script: UserScriptRead): PersistedMatchRules | null {
   const matches = parseStringArray(script.match_urls_json)
   const includes = parseStringArray(script.include_rules_json)
   const excludes = parseStringArray(script.exclude_rules_json)
