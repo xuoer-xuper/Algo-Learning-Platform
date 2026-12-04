@@ -93,5 +93,8 @@ exhausted retries remain failures. Independent/full checks are recorded below.
   wide/narrow daily and normal drag passed3/3; no original assertion was weakened.
 - Evidence is retained under ignored algo-electron/tmp/ci-native-input-recovery-
   2026-12-03/, including first failures, controlled probes, review notes and logs.
-- Working branch is uncommitted pending the reviewed commit batch. No push,
-  hosted verification, merge, release or phase completion is claimed for this fix.
+- At the local-acceptance checkpoint the work was uncommitted. Subsequent
+  normal work637c17b/hooks/push and PR52CI47129128148 passed. User authorized
+  merging on2026-12-04; squash5c8b548 preserves testedtree852fb9c8, and
+  PR8CI47277672200 passes247files/4058tests and UI19/19. No release or phase
+  completion follows. Integration evidence is retained in the same ignored folder.
