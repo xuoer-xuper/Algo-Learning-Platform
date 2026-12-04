@@ -1,16 +1,37 @@
 # 阶段 3 执行计划
 
+## A7a 用户脚本点查执行计划（2026-12-04）
+
+- [x] 完成领域32处 prepare 清单、可空字段／消费者与 Drizzle 公共接口研究，提出点查组三语句作为首批。
+- [x] 独立复核点查边界；前序 A6g 精确合并提交 `bd64aa4` 的集成 CI `47290889425` 通过，激活产品实施。
+- [x] 实现 explicit-handle raw27／raw3 查询、内部可空 read 类型、原 mapper overload 及 by-ID 存储身份不变量；列表仅获必要的 map<UserScript> 类型参数，写入不变。
+- [x] 永久独立 oracle、新增读取50／调用方9及新旧合计121通过；实际 native12通过。父代理登记新增 DB/native 与既有 identity 两套测试，保持旧断言和原生精确排除。
+- [x] 独立完整复核GO、两套类型、全项目lint及UTC121通过；串行 test:all256文件4206项、全部原生/Electron/UI21及build:check通过。1042源文件和14独立复核文件稳定，原D62项及HEAD保持。
+- [ ] 正常 hooks／立即推送、特性 CI、squash 树一致与主 PR8 集成 CI；通过后继续 A7b 列表与消费者设计。
+
+父代理拥有规范、任务、runner、Git及串行原生／全量验证；实施代理拥有 userScript 点查/type/mapper/facade 和新增测试，复核代理独立检查。最多三个代理，无递归派发。规范为 `project/drizzle-user-script-detail.md`，原生 `UPDATE OR IGNORE` 能力与动态写入顺序留到各自写入切片。
+
+## A7b 用户脚本列表计划（设计 GO，待 A7a 集成）
+
+- [x] 完整消费者研究与独立设计 GO；父代理固化 `project/drizzle-user-script-lists.md` 的 NULL 行为、精确顺序和有限验收矩阵。
+- [ ] A7a 精确合并提交的集成 CI 通过，再创建后续工作分支并激活本切片。
+- [ ] 后端独占列表／共享输出／service-runtime／IPC-import-installer／update 及永久 oracle/focused/native/执行测试；前端独占纯 action-ID helper、List/Manager/InstallPage/CSS 和组件/真实 UI 测试。runner、规范和串行原生/UI由父代理负责。
+- [ ] 独立全范围复核、完整类型两套/lint、实际 native 与宽窄 UI/执行证明、全量和构建；保留 A7a 和全部旧测试，核对原 D 内容。
+- [ ] 正常 hooks／立即推送、特性 CI、squash 受测树与精确集成 CI 通过后继续用户脚本写入研究。
+
+本阶段只完成设计，不表示产品实施已启动。最多三个活跃代理，无递归派发；全部身份匹配和文件引用保留 null 行，所有公共输入与非 null 既有校验不扩展。
+
 ## A6g 站点列表执行边界（2026-12-04）
 
 - [x] 研究两条列表的原始查询与全部消费者，包含此前遗漏的脚本编辑界面。
 - [x] 独立设计复核支持一致迁移与有界 NULL 行为修正；持续推进授权已记录。
 - [x] 后端负责 lists/query/types/shared/preload、凭据/parser/script 适配及独立 oracle/focused/native/IPC 回归；前端负责两类 ID/key helper、三个界面与组件/真实 UI 回归。
 - [x] 主代理负责精确 runner 注册、规范/文档/任务清单、旧代码保护及串行全量验证；两个完整类型程序、lint、独立全范围复核、test:all、build:check。全量254文件4147项、原生10及UI21通过，1037源文件稳定；新测试准备错误和修正分别保留。
-- [ ] 正常提交钩子与推送、特性 PR CI、squash 后测试树一致及主 PR8 集成 CI；通过后继续下一领域。
+- [x] 正常提交钩子与推送、特性 PR53 CI `47289373861`、squash `bd64aa4` 后测试树 `6b8865ba` 一致及主 PR8 集成 CI `47290889425` 通过；继续 A7a 用户脚本点查。
 
 规范为 `project/drizzle-site-lists.md`。不改 schema、历史迁移、种子、公共输入、凭据存储或格式版本；保留原 D 工作区和全部诊断证据。最多三个代理，无递归派发。
 
-本地验收及已知范围见 [A6g 验收记录](./a6g-verification-2026-12-04.md)。正常 hooks／推送／特性及集成 CI 仍是完成门，不因本地通过而跳过。
+本地验收及已知范围见 [A6g 验收记录](./a6g-verification-2026-12-04.md)。正常 hooks／推送／特性及集成 CI 均已通过，具体提交与运行见上方完成门。
 
 前序集成已核验：PR51 在特性 CI `47281108495` 通过后 squash 为 `fe63cc4`，与受测树 `de9ed096` 一致；主 PR8 在精确合并提交上的 CI `47282850773` 两项自动门通过（core 7m13s、renderer 2m36s）。原生输入修复 PR52 的合并提交 `5c8b548` 及集成 CI `47277672200` 也已通过。阶段 3 继续进行，PR8 仍为指向 dev 的草稿。
 

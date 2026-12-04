@@ -6,6 +6,9 @@
 
 ## 2. 当前覆盖
 
+- `user-script-detail-reads.test.ts` / `user-script-detail-oracle.ts`：用户脚本三条点查与 legacy 包装函数对照独立原 SQL／mapper，覆盖二十七列和键顺序、原始时间、严格布尔、可空身份、精确 namespace 分支与参数、错误及按 ID 存储身份不变量。
+- `user-script-detail-callers.test.ts`：代码查看、外部编辑、删除和更新服务的点查调用边界回归；列表和公共字符串输入规则不随点查迁移改变。
+- `user-script-detail-native.test.ts`：DB/all runner 串行执行的真实 Electron 原生点查差分，使用新建合成临时库，覆盖原生绑定、只读、事务／连接生命周期与 frozen030 显式投影限定；从 Vitest 精确排除。
 - `site-update-writes.test.ts` / `site-update-oracle.ts`：143 项更新与独立原 SQL／完整当前旧服务对照，验证十三参数、完整展开、双连接、准备／JSON 顺序、忽略结果与导入覆盖边界；旧详情的显式投影和 mapper 保持。
 - `site-update-native.test.ts`：16 组由既有 DB/all runner 串行执行的真实 Electron 专项，覆盖原生绑定、全部 SET 目标／OLD-NEW 值、触发器、实际 COMMIT、连接生命周期、11 项负控和六类损坏 DDL 限定；不替代安全启动、真实 IPC 或安装验收。
 - `site-create-writes.test.ts` / `site-create-oracle.ts`：111 项创建行为回归，以独立原 SQL／完整旧函数验证十四个参数、提前准备、getter／JSON／UUID 顺序、忽略结果、导入计数及异常边界。

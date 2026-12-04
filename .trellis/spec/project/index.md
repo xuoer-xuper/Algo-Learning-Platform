@@ -44,6 +44,8 @@ which today.
 | [drizzle-site-update.md](./drizzle-site-update.md) | A6d thirteen-bind update, full spread/dual handles, ignored results and bounded native/cost proof | Before site update changes |
 | [drizzle-site-lists.md](./drizzle-site-lists.md) | A6g raw lists, nullable read IDs and bounded credential/parser/script/UI contracts | Before site list or nullable consumer changes |
 | [drizzle-site-seeding.md](./drizzle-site-seeding.md) | Accepted A6e/A6f native seed UPDATE and INSERT OR IGNORE exceptions, with conflict/binding evidence | Before seed changes or moving its native statements |
+| [drizzle-user-script-detail.md](./drizzle-user-script-detail.md) | A7a raw27 point reads, nullable identity output and unchanged string detail contract | Before user-script point lookup changes |
+| [drizzle-user-script-lists.md](./drizzle-user-script-lists.md) | A7b full nullable lists, runtime/import/update boundaries and guarded UI actions | After A7a integration, before list consumer changes |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |

@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 30
-- **Last Active**: 2026-12-01
+- **Total Sessions**: 31
+- **Last Active**: 2026-12-04
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1091 | Active |
+| `journal-1.md` | ~1131 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 31 | 2026-12-04 | 站点列表集成验收并自动推进用户脚本点查 | `5c8b548`, `fe63cc4`, `36efdfb`, `bd64aa4` | `codex/drizzle-user-script-detail` |
 | 30 | 2026-12-01 | Drizzle站点更新集成验收与剩余站点边界交接 | `4347ba279d519487f89c541f38d479c8452bf8be`, `b64134ef1b9f1f0fdca249a3729c61dbfc4129d7` | `refactor/drizzle` |
 | 29 | 2026-12-01 | Drizzle站点创建集成验收与更新边界交接 | `818ed99`, `458840c` | `refactor/drizzle` |
 | 28 | 2026-12-01 | Drizzle站点启停删除验收与创建边界交接 | `602d1bb`, `b5307b3` | `refactor/drizzle` |
