@@ -72,6 +72,7 @@ const dbVitestFiles = [
   'tests/db/submission-first-ac.test.ts',
   'tests/db/user-script-detail-reads.test.ts',
   'tests/db/user-script-detail-callers.test.ts',
+  'tests/db/user-script-list-reads.test.ts',
   'tests/db/userScriptIdentityRepository.test.ts',
   'tests/db/userScriptIdentityMigration.test.ts',
   'tests/db/userScriptRuntimeMigration.test.ts',
@@ -272,6 +273,10 @@ function runDbElectronTests() {
     path.join('tests', 'db', 'user-script-detail-native.test.ts'),
     'db-user-script-detail',
   )
+  runElectronNodeTest(
+    path.join('tests', 'db', 'user-script-list-native.test.ts'),
+    'db-user-script-list',
+  )
   runNotesStorageTest()
 }
 
@@ -302,6 +307,18 @@ function runUserScriptRuntimeSmoke() {
     ['electron', 'electron-log'],
   )
   run(electronBin, [outfile], {
+    ALGO_USERSCRIPT_SMOKE_PRELOAD: userscriptPreload,
+    ALGO_USERSCRIPT_SMOKE_ORDINARY_PRELOAD: ordinaryPreload,
+    ELECTRON_DISABLE_SECURITY_WARNINGS: 'true',
+  })
+  const nullableListOutfile = bundleTest(
+    path.join('tests', 'electron', 'user-script-list-runtime-smoke.test.ts'),
+    'electron-user-script-list-runtime-smoke',
+    ['electron', 'electron-log', 'better-sqlite3'],
+    true,
+  )
+  run(electronBin, [nullableListOutfile], {
+    ELECTRON_RUN_AS_NODE: undefined,
     ALGO_USERSCRIPT_SMOKE_PRELOAD: userscriptPreload,
     ALGO_USERSCRIPT_SMOKE_ORDINARY_PRELOAD: ordinaryPreload,
     ELECTRON_DISABLE_SECURITY_WARNINGS: 'true',

@@ -179,6 +179,18 @@
   white-space: nowrap;
 }
 
+.scripts-action-reason {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.scripts-check:disabled {
+  cursor: not-allowed;
+}
+
 /* 数据声线：脚本路径 / 站点 URL 用等宽 */
 .scripts-path {
   font-family: var(--font-mono);

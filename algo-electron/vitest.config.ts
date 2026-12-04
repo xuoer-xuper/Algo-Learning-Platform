@@ -33,10 +33,12 @@ export default defineConfig({
       'tests/db/site-update-native.test.ts',
       'tests/db/site-list-native.test.ts',
       'tests/db/user-script-detail-native.test.ts',
+      'tests/db/user-script-list-native.test.ts',
       'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',
       'tests/electron/userScriptRuntimeSmoke.test.ts',
+      'tests/electron/user-script-list-runtime-smoke.test.ts',
     ],
     environment: 'node',
     // Testing Library 的默认 1s 轮询预算低于本仓库的运行环境（覆盖率插桩 + forks 池

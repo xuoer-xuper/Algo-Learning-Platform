@@ -134,12 +134,19 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-frontend-implementation.md", "reason": "All three nullable renderer consumers, action-specific predicates and real UI fixture ownership"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6g-site-list-implementation-review.md", "reason": "Independent whole-slice review: both full types, lint and UTC89 pass; no code findings or old-test changes"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/a6g-verification-2026-12-04.md", "reason": "A6g accepted local/full/hooks/feature/integration evidence and original fixture-failure preservation"}
-{"file": ".trellis/spec/project/drizzle-user-script-detail.md", "reason": "A7a proposed raw27 point reads, raw3 time, exact1/2 binds, honest identity nullable output and frozen030 boundary"}
+{"file": ".trellis/spec/project/drizzle-user-script-detail.md", "reason": "Integrated A7a immutable point-read behavior; raw27/raw3/exact1/2binds/stored-ID and nullable identity boundary"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7a-user-script-detail-context.md", "reason": "A7a bounded source inventory, exact point-read contracts and finite verification; links to the full deferred-domain report"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7a-user-script-detail-design-review.md", "reason": "Independent A7a design GO; exact raw27/nullable identity/by-ID invariant boundary and frozen030 qualifications"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7a-user-script-detail-implementation.md", "reason": "A7a implementation boundaries, initial compiler inference failure and local focused/type/native evidence"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7a-user-script-detail-check.md", "reason": "Independent A7a implementation GO; complete2types/full lint/UTC121 and14reviewed file hashes"}
-{"file": ".trellis/tasks/09-17-phase-3-main-process/a7a-verification-2026-12-04.md", "reason": "A7a finite acceptance evidence, compiler inference correction and normal full/Git/CI completion gates"}
-{"file": ".trellis/spec/project/drizzle-user-script-lists.md", "reason": "A7b reviewed nullable list/consumer contracts; activation waits for A7a integration"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7a-verification-2026-12-04.md", "reason": "A7a full acceptance with PR54/squash82d44df and exactCI47302591057; all gates and original SSH failure retained"}
+{"file": ".trellis/spec/project/drizzle-user-script-lists.md", "reason": "A7b implementation GO after exact A7a integration; nullable list/runtime/import/update/UI contracts"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7b-user-script-lists-context.md", "reason": "Bounded A7b acceptance matrix with full source research link"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7b-user-script-lists-design-review.md", "reason": "Independent A7b source design GO and required explicit null-only corrections"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7b-user-script-list-backend-implementation.md", "reason": "Frozen A7b backend/query/consumer implementation,79new/236combined tests and preserved first harness diagnostics"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7b-user-script-list-frontend-implementation.md", "reason": "Frozen A7b helper/UI/guard implementation,19new tests, actual UI2 and precise initial locator correction"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7b-verification-2026-12-04.md", "reason": "Parent A7b actual native/execution/UI/provenance/preservation and final acceptance checkpoint"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7b-user-script-lists-check.md", "reason": "Independent A7b implementation GO, bounded warning correction, complete2types/lint and scoped UTC verification"}
+{"file": ".trellis/spec/project/drizzle-user-script-delete.md", "reason": "A7c independently reviewed physical delete candidate; implementation waits for exact A7b integration"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7c-user-script-delete-design.md", "reason": "A7c exact1bind/raw result/two changes reads, native cascades and unchanged file cleanup order"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7c-user-script-delete-design-review.md", "reason": "Independent A7c design GO with finite native/caller precision; no activation before A7b exact integration"}

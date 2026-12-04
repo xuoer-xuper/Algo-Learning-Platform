@@ -13,6 +13,8 @@
 - `queries.ts`：脚本列表、启用脚本列表、按 ID 查询和精确身份查询。
 - `detail.ts`: Drizzle point reads on the caller's native handle, selecting all
   27 frozen030 columns and preserving raw timestamp values and native bindings.
+- `lists.ts`: active ordered Drizzle lists on the existing handle, preserving all
+  nullable identities, 27 raw columns and zero bindings, including literal enabled1.
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -41,8 +43,12 @@ Point reads retain active-row predicates and exact namespace semantics. By-ID
 equality returns the stored string ID; identity and legacy-name reads return
 `UserScriptRead`, including existing NULL IDs. The mapper retains all properties
 and converts only the three numeric flags using strict equality. JSON remains
-unparsed. Both ordered lists and their string-ID declarations remain transitional
-until the separate list/consumer migration. Writes and shared IPC DTOs are unchanged.
+unparsed. Both lists also return `UserScriptRead[]`, retaining every active row
+and `created_at ASC, id ASC` ordering. List summaries expose nullable IDs without
+source or paths. Runtime hydration/snapshots omit only null identities; import
+matching and file-reference checks retain them. Null updates require copy/cancel,
+and bulk update checks emit one skipped result per null row. Operation inputs,
+successful IDs, point results and writes keep their string contracts.
 
 Projection compatibility covers the frozen030 27-column table. Externally added,
 missing or reordered columns can change shape/order or preparation errors compared

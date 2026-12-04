@@ -29,13 +29,13 @@ const fixtures: SiteConfigReadRecord[] = [
   enabled: true,
   isBuiltin: false,
 }))
-const script: UserScriptRecord = {
+const script = {
   id: 'site-read-script',
   name: 'Site binding fixture',
   site_ids_json: '[""]',
   enabled: true,
   has_file: false,
-}
+} satisfies UserScriptRecord
 
 function namedRow(page: Page, rows: Locator, name: string): Locator {
   return rows.filter({ has: page.getByText(name, { exact: true }) })

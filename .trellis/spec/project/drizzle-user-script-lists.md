@@ -4,9 +4,10 @@
 
 A7b migrates both remaining parent user-script lists and closes their nullable-ID
 read consumers together. Source research and independent design review support
-this boundary on 2026-12-04. Implementation starts only after A7a's tested merge
-and exact integration CI pass. The maintainer's standing authorization covers
-this reviewed sequence; design GO does not claim implementation acceptance.
+this boundary on 2026-12-04. A7a squash82d44df matches testedtree9378f5b, and
+exact integration CI47302591057 passed; implementation is now GO on
+codex/drizzle-user-script-lists. The maintainer's standing authorization covers
+this reviewed sequence. This activation does not claim implementation acceptance.
 
 Keep all rows in repository/service/list outputs and identity/file-reference
 selection. The runtime omission, blocked update choices, skipped update results
@@ -73,8 +74,9 @@ boundary and all non-null validation unchanged.
    definitions remain cached/returned when otherwise admitted.
 2. In `UserScriptRuntime.refresh`'s hydration loop, skip exactly `id === null`
    before child values/resources access or map insertion. Emit one scoped warning
-   per admitted null row per refresh, using bounded metadata only. Keep generation
-   changes and finally listeners even on failures.
+   per admitted null row per refresh, using bounded metadata only: scriptName is
+   a preview of at most 256 UTF-16 units, without changing the stored/read name.
+   Keep generation changes and finally listeners even on failures.
 3. At the start of `buildScriptSnapshot`, skip exactly null before resource
    materialization/revision. Do not log twice. Existing catalog metadata parsing
    and navigation noframes filtering still precede the builder as before.
@@ -197,3 +199,35 @@ serialized native/wide-narrow UI/execution smoke, required all/build gates,
 normal hooks/immediate push, feature CI, tested squash tree and exact integration
 CI are required before advancement. Parent owns Git and serial native/full/UI.
 No new environment keys, query parameters or route contracts.
+
+## Validation and execution evidence
+
+| Condition | Required outcome |
+| --- | --- |
+| Active null-ID row in a list | Keep it and its stored enabled value; never manufacture an ID. |
+| Admitted null-ID runtime definition | Keep the service definition; one bounded warning per refresh, no child reads or execution authority. |
+| Current remote null update | Finish stale checks first, reject before validators/persistence, keep preparation for explicit copy/cancel. |
+| Changed remote identity fingerprint | Return stale before the null-specific rejection. |
+| Null row in checkAll | One skipped result with its actual name/version, no state/clock/network/write work. |
+| Invalid operation ID | Persistent described reason, disabled native controls and guarded callbacks; unchanged main validation still rejects. |
+
+Good: mixed null and valid rows stay visible while the valid sibling executes and
+persists its permitted GM value. Base: an empty list produces empty results and
+unchanged zero counts. Bad: selecting a later valid identity after the first
+null match updates the wrong row; dropping null references can delete a file
+still in use. Permanent tests must distinguish these outcomes.
+
+### Wrong versus correct
+
+Do not filter lists with `rows.filter((row) => row.id !== null)` or use an
+actionable subset for identity matching/file references. Keep the full read
+array and narrow only at the specified execution/action/update boundary.
+
+For actual execution evidence, a strict metadata match such as
+`http://127.0.0.1/*` admits a loopback URL with an ephemeral port. A pattern
+containing that `:port` fails the existing host grammar; changing the production
+matcher to accommodate the fixture would invalidate the proof. The hidden smoke
+must set new contained userData/session/log paths before application imports;
+split ESM prevents indirect external imports from moving ahead of isolation.
+Use the existing two preload variables and explicitly clear inherited
+`ELECTRON_RUN_AS_NODE`; preserve initial failures separately from corrected runs.

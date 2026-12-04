@@ -1129,3 +1129,40 @@ PR52原生输入与CI修复、PR51种子原生保留决定、PR53站点列表迁
 ### Next Steps
 
 - A7a三条用户脚本点查及legacy包装设计独立GO，实施与永久原生/调用方验证进行中；A7b列表消费者仅提前研究，待A7a集成通过后激活。
+
+
+## Session 32: 用户脚本点查集成验收并推进列表消费者迁移
+<!-- trellis-session: v=2 fp=3f27e0c48707dd90 -->
+
+**Date**: 2026-12-04
+**Task**: 用户脚本点查集成验收并推进列表消费者迁移
+**Branch**: `codex/drizzle-user-script-lists`
+
+### Summary
+
+A7a PR54完成正常本地/远端/合并集成全部门，按持续授权激活A7b完整列表与可空消费者。
+
+### Main Changes
+
+- A7a三条点查和legacy包装用Drizzle原始27列投影，内部身份结果如实nullable；mapper body和string detail/input不变。
+- A7b独立研究、源码评审及7项明确行为条款GO；空行完整保留，执行null-only、首次匹配、导入副本/取消、skipped计数和界面动作分别有界处理。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `fdc7149` | refactor(db): 迁移用户脚本点查并明确可空身份 |
+| `82d44df` | refactor(db): 迁移用户脚本点查并明确可空身份 (#54) |
+
+### Testing
+
+- [OK] 独立完整类型2/lint/UTC121，实际native12，test:all256文件4206项/UI21及build:check通过；1042源文件和14复核文件稳定，原D62项保留。
+- [OK] fdc7149正常hooks、首次push完整test:ci通过但SSH关闭141；同提交单命令保活重试完整hooks通过并上传。PR54CI47300927609、squash82d44df受测树9378f5b一致和PR8精确CI47302591057全通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7b从82d44df创建codex/drizzle-user-script-lists，后端/前端按互斥归属实施，父代理串行原生/执行/UI/全量/构建与Git；PR8继续draft/base dev，阶段3不归档。

@@ -6,6 +6,7 @@
 
 ## 2. 当前覆盖
 
+- `user-script-read-actions.pw.spec.ts`：真实 Electron 宽／窄窗口验证所有可空脚本行保留、说明文字换行与可访问关联、禁用操作、合法 Unicode ID 的键盘操作、编辑／删除／更新计数，以及远程空 ID 更新的禁用／副本／取消和正常创建路径。复用既有居中窗口与 API 夹具，截图在 `tmp/user-script-read-actions-ui/`；不代替数据库和主进程校验。
 - `rendererScreenshotHarness.tsx`：注入 mock `window.api`（域分组形状，类型指向 preload 的 `typeof api`）的截图 harness；内部页 URL 与标题直接复用生产 `internalPage` 契约，标签列表、切换、排序和关闭行为由 mock 事件模型驱动。
 - `recent-problem-actions.pw.spec.ts`：独立替换已有 harness 的最近题目响应，在1280/1024/800宽窗口检查无效 ID 的说明文本、键盘原网站导航、禁用笔记/详情及无水平溢出；默认 fixture 不变。截图在 `tmp/recent-problem-actions-ui/invalid-ids-{wide,medium,narrow}.png`。
 - `rendererScreenshots.pw.spec.ts`：由 Playwright Test 驱动与产品一致的无边框 Electron 窗口。壳面流程捕获 Omnibox 全内容区建议和题库侧栏；内部页流程覆盖学习统计、设置、脚本管理、Coach 指标、题目详情、本地笔记六类标签，并额外捕获 LLM 设置区域。每类内部页都验证新标签数量、活动标签 ARIA、`algo://` 地址栏、切回首页、再次激活和标签关闭，不再依赖截图浮层或页面面板假设。

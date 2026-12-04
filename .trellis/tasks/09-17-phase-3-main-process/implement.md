@@ -7,19 +7,28 @@
 - [x] 实现 explicit-handle raw27／raw3 查询、内部可空 read 类型、原 mapper overload 及 by-ID 存储身份不变量；列表仅获必要的 map<UserScript> 类型参数，写入不变。
 - [x] 永久独立 oracle、新增读取50／调用方9及新旧合计121通过；实际 native12通过。父代理登记新增 DB/native 与既有 identity 两套测试，保持旧断言和原生精确排除。
 - [x] 独立完整复核GO、两套类型、全项目lint及UTC121通过；串行 test:all256文件4206项、全部原生/Electron/UI21及build:check通过。1042源文件和14独立复核文件稳定，原D62项及HEAD保持。
-- [ ] 正常 hooks／立即推送、特性 CI、squash 树一致与主 PR8 集成 CI；通过后继续 A7b 列表与消费者设计。
+- [x] workfdc7149正常hooks/立即push，首次SSH141保留且同提交保活重试成功；PR54CI47300927609通过，squash82d44df树9378f5b一致，PR8精确集成CI47302591057通过；自动推进A7b。
 
 父代理拥有规范、任务、runner、Git及串行原生／全量验证；实施代理拥有 userScript 点查/type/mapper/facade 和新增测试，复核代理独立检查。最多三个代理，无递归派发。规范为 `project/drizzle-user-script-detail.md`，原生 `UPDATE OR IGNORE` 能力与动态写入顺序留到各自写入切片。
 
-## A7b 用户脚本列表计划（设计 GO，待 A7a 集成）
+## A7b 用户脚本列表计划（2026-12-04 实施 GO）
 
 - [x] 完整消费者研究与独立设计 GO；父代理固化 `project/drizzle-user-script-lists.md` 的 NULL 行为、精确顺序和有限验收矩阵。
-- [ ] A7a 精确合并提交的集成 CI 通过，再创建后续工作分支并激活本切片。
-- [ ] 后端独占列表／共享输出／service-runtime／IPC-import-installer／update 及永久 oracle/focused/native/执行测试；前端独占纯 action-ID helper、List/Manager/InstallPage/CSS 和组件/真实 UI 测试。runner、规范和串行原生/UI由父代理负责。
-- [ ] 独立全范围复核、完整类型两套/lint、实际 native 与宽窄 UI/执行证明、全量和构建；保留 A7a 和全部旧测试，核对原 D 内容。
+- [x] A7a精确合并提交82d44df的CI47302591057通过，从相同树创建codex/drizzle-user-script-lists并激活本切片。
+- [x] 后端列表／共享输出／service-runtime／IPC-import-installer／update 及永久 oracle/focused/native/执行测试完成；前端纯 action-ID helper、List/Manager/InstallPage/CSS 和组件/真实 UI 测试完成。新增后端79／前端19、相关旧回归、actual native9／真实执行GM／宽窄UI2通过，首次测试准备诊断均保留。runner、规范和串行原生/UI由父代理负责。
+- [x] 独立全范围复核GO，修正唯一新告警名称长度并补回归；完整类型两套/lint、UTC275及修正后56通过。actual native9、宽窄UI2和真实执行GM通过，test:all263文件4305项／UI23及build:check通过；1227非Trellis文件和45复核包文件稳定，A7a／原断言／原D62保持。
 - [ ] 正常 hooks／立即推送、特性 CI、squash 受测树与精确集成 CI 通过后继续用户脚本写入研究。
 
-本阶段只完成设计，不表示产品实施已启动。最多三个活跃代理，无递归派发；全部身份匹配和文件引用保留 null 行，所有公共输入与非 null 既有校验不扩展。
+本阶段已通过设计和前序集成门，实施冻结并进入独立完整复核／最终全量门，尚未声称集成验收完成。最多三个活跃代理，无递归派发；全部身份匹配和文件引用保留 null 行，所有公共输入与非 null 既有校验不扩展。具体证据和首轮诊断见 [A7b 验收记录](./a7b-verification-2026-12-04.md)。
+
+## A7c 用户脚本物理删除计划（2026-12-04 设计 GO，待激活）
+
+- [x] 单条 DELETE 源码研究、独立设计复核和 `drizzle-user-script-delete.md` 规范完成，限定一个 helper 与原 wrapper initializer/import。
+- [ ] A7b 特性／受测合并树／精确集成 CI 全通过后，从受测合并提交激活 A7c，并冻结原 SQL／wrapper Git 来源。
+- [ ] 实施与新增独立 focused/native/caller 回归，保持其他父子写入／查询／公共类型／输入／UI；验证 raw result、双 changes、四类级联、原生 trigger/FK/commit 和全量引用清理顺序。
+- [ ] 独立完整类型／lint／相关回归、父代理串行 actual native／all／build、正常 hooks／立即 push／feature CI／受测 squash 树／精确 integration CI。
+
+最多三个活跃代理，无递归派发。已批准的设计不代表原生／运行验收通过；此时不提前实施产品代码。
 
 ## A6g 站点列表执行边界（2026-12-04）
 
