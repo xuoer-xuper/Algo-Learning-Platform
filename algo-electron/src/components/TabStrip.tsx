@@ -330,6 +330,8 @@ export function TabStrip({ onTabUrlChange, onActiveTabChange }: TabStripProps) {
 
   const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>, tabId: string) => {
     if (event.button !== 0 || event.isPrimary === false) return
+    // An interrupted drag may never produce its release click; a new gesture is independent.
+    suppressClickTabIdRef.current = null
     // 仅剩一个标签时拖动 = 拖动窗口（app-region: drag 接管，JS 拖拽不启动）
     if (tabs.length <= 1) return
     const sourceIndex = tabs.findIndex((tab) => tab.id === tabId)
@@ -372,10 +374,15 @@ export function TabStrip({ onTabUrlChange, onActiveTabChange }: TabStripProps) {
     const current = dragStateRef.current
     if (!current || current.pointerId !== event.pointerId) return
     stopDragAutoScroll()
-    event.currentTarget.releasePointerCapture?.(event.pointerId)
+    // Clear first: releasing capture can synchronously report loss during normal completion.
+    dragStateRef.current = null
+    setDragState(null)
+    if (current.dragging) suppressClickTabIdRef.current = current.tabId
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
     if (commit && current.dragging) {
       event.preventDefault()
-      suppressClickTabIdRef.current = current.tabId
       void finishBrowserTabDrag(
         current.tabId,
         current.targetIndex,
@@ -383,8 +390,6 @@ export function TabStrip({ onTabUrlChange, onActiveTabChange }: TabStripProps) {
         event.screenY,
       ).catch(() => false)
     }
-    dragStateRef.current = null
-    setDragState(null)
   }
 
   const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
@@ -454,6 +459,7 @@ export function TabStrip({ onTabUrlChange, onActiveTabChange }: TabStripProps) {
                 onPointerMove={handlePointerMove}
                 onPointerUp={(event) => finishPointerDrag(event, true)}
                 onPointerCancel={(event) => finishPointerDrag(event, false)}
+                onLostPointerCapture={(event) => finishPointerDrag(event, false)}
                 onKeyDown={(event) => handleTabKeyDown(event, tab.id)}
                 title={title}
               >

@@ -834,3 +834,19 @@ No active phase is complete merely because this slice is accepted.
 - PR A：revert 代码，数据不受影响（同 schema）。
 - PR B：revert 单 commit 即整体回退。
 - PR C：按拆分对象 commit，可单独 revert。
+
+## CI/native input recovery (2026-12-03)
+
+- [x] User authorizes fixing the three recorded failures; isolate from PR51 on
+  codex/ci-native-input-recovery. [Plan](./research/ci-native-input-recovery.md).
+- [x] Confirm installation error handling and reproduce bounded transient recovery.
+- [x] Reproduce pointer capture loss and verify cleanup without duplicate commits.
+- [x] Maintainer identifies manual input/window movement; controlled input reproduces
+  Tooltip clearing. Center normal fixtures and retain all daily contracts; original
+  daily/drag3/3 and new native capture-loss1/1 pass. No chart-product repair.
+- [x] Independent cross-review, focused/full/native/UI19/build gates and spec
+  synchronization pass. Final full247files/4058tests; startup-cleanup test delta
+  rechecked with test types, scoped lint and actual native1/1.
+- [x] Work637c17b passed normal hooks/push and PR52CI47129128148. On2026-12-04,
+  user-approved squash5c8b548 preserved testedtree852fb9c8; PR8CI47277672200
+  passed247files/4058tests and UI19/19. Stage3 remains in_progress.

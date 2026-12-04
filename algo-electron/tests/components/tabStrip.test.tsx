@@ -36,6 +36,70 @@ function tab(id: string, title: string, isActive = false): TabStripTabInfo {
   return { ...initialTab, id, title, url: `https://example.com/${id}`, isActive }
 }
 
+function renderScrollableTabs() {
+  const tabs = ['First', 'Second', 'Third', 'Fourth', 'Fifth'].map((title, index) =>
+    tab(`tab-${index + 1}`, title, index === 0),
+  )
+  tabApi.getBrowserTabList.mockResolvedValue(tabs)
+  tabApi.subscribeTabListChanged.mockImplementation(
+    (callback: (tabs: TabStripTabInfo[]) => void) => {
+      tabApi.listener = callback
+      callback(tabs)
+      return tabApi.unsubscribe
+    },
+  )
+  const view = render(<TabStrip />)
+  const strip = screen.getByRole('tablist')
+  Object.defineProperties(strip, {
+    scrollWidth: { configurable: true, value: 500 },
+    clientWidth: { configurable: true, value: 200 },
+    scrollLeft: { configurable: true, value: 0, writable: true },
+  })
+  vi.spyOn(strip, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 200, 32))
+  view.container.querySelectorAll<HTMLElement>('[data-tab-id]').forEach((item, index) => {
+    vi.spyOn(item, 'getBoundingClientRect').mockImplementation(
+      () => new DOMRect(index * 100 - strip.scrollLeft, 0, 100, 32),
+    )
+  })
+  const first = screen.getByRole('tab', { name: 'First' })
+  let capturedPointer: number | null = null
+  const loseCapture = (pointerId: number) => {
+    if (capturedPointer === pointerId) capturedPointer = null
+    fireEvent.lostPointerCapture(first, { pointerId })
+  }
+  const releaseCapture = vi.fn((pointerId: number) => {
+    // Exercise a synchronous loss notification while the release handler is running.
+    if (capturedPointer === pointerId) loseCapture(pointerId)
+  })
+  Object.defineProperties(first, {
+    setPointerCapture: {
+      value: (pointerId: number) => {
+        capturedPointer = pointerId
+      },
+    },
+    hasPointerCapture: { value: (pointerId: number) => capturedPointer === pointerId },
+    releasePointerCapture: { value: releaseCapture },
+  })
+  const down = () =>
+    fireEvent.pointerDown(first, {
+      pointerId: 7,
+      button: 0,
+      buttons: 1,
+      isPrimary: true,
+      clientX: 20,
+      clientY: 20,
+    })
+  const moveToEdge = () =>
+    fireEvent.pointerMove(first, {
+      pointerId: 7,
+      buttons: 1,
+      isPrimary: true,
+      clientX: 197,
+      clientY: 20,
+    })
+  return { ...view, strip, first, down, moveToEdge, loseCapture, releaseCapture }
+}
+
 beforeEach(() => {
   tabApi.listener = null
   tabApi.getBrowserTabList.mockResolvedValue([initialTab])
@@ -282,6 +346,135 @@ describe('TabStrip', () => {
     fireEvent.click(current)
     expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
     expect(tabApi.switchBrowserTab).toHaveBeenCalledWith('tab-1')
+  })
+
+  it.each(['lost capture', 'pointer cancellation'])(
+    'cancels a drag and edge scrolling after %s without committing or activating the tab',
+    (interruption) => {
+      vi.useFakeTimers()
+      const { container, strip, first, down, moveToEdge, loseCapture, releaseCapture } =
+        renderScrollableTabs()
+      down()
+      moveToEdge()
+      act(() => {
+        vi.advanceTimersToNextFrame()
+      })
+      expect(strip.scrollLeft).toBeGreaterThan(0)
+      expect(container.querySelector('.tab-item-dragging')).not.toBeNull()
+      expect(container.querySelector('.tab-drop-indicator')).not.toBeNull()
+
+      if (interruption === 'lost capture') loseCapture(7)
+      else fireEvent.pointerCancel(first, { pointerId: 7 })
+
+      expect(container.querySelector('.tab-item-dragging')).toBeNull()
+      expect(container.querySelector('.tab-drop-indicator')).toBeNull()
+      expect(first.parentElement?.style.transform).toBe('')
+      expect(releaseCapture).toHaveBeenCalledTimes(interruption === 'lost capture' ? 0 : 1)
+      const stoppedAt = strip.scrollLeft
+      // The actual failure released over an outer DIV, after the source lost capture.
+      fireEvent.pointerUp(strip, { pointerId: 7, clientX: 197, screenX: 900, screenY: 175 })
+      fireEvent.pointerMove(first, { pointerId: 7, clientX: 197 })
+      act(() => {
+        vi.advanceTimersByTime(320)
+      })
+      expect(strip.scrollLeft).toBe(stoppedAt)
+      expect(container.querySelector('.tab-item-dragging')).toBeNull()
+      expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
+      fireEvent.click(first)
+      expect(tabApi.switchBrowserTab).not.toHaveBeenCalled()
+    },
+  )
+
+  it.each(['lost capture', 'pointer cancellation'])(
+    'allows the next deliberate click and drag when %s produced no release click',
+    (interruption) => {
+      vi.useFakeTimers()
+      const { container, first, down, moveToEdge, loseCapture } = renderScrollableTabs()
+      down()
+      moveToEdge()
+      if (interruption === 'lost capture') loseCapture(7)
+      else fireEvent.pointerCancel(first, { pointerId: 7 })
+
+      down()
+      fireEvent.pointerUp(first, { pointerId: 7, clientX: 20, clientY: 20 })
+      fireEvent.click(first)
+      expect(tabApi.switchBrowserTab).toHaveBeenCalledExactlyOnceWith('tab-1')
+      expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
+
+      down()
+      moveToEdge()
+      fireEvent.pointerUp(first, { pointerId: 7, screenX: 919, screenY: 175 })
+      expect(tabApi.finishBrowserTabDrag).toHaveBeenCalledExactlyOnceWith('tab-1', 1, 919, 175)
+      expect(container.querySelector('.tab-item-dragging')).toBeNull()
+      fireEvent.click(first)
+      expect(tabApi.switchBrowserTab).toHaveBeenCalledTimes(1)
+    },
+  )
+
+  it('clears a pending gesture on capture loss without suppressing a below-threshold click', () => {
+    vi.useFakeTimers()
+    const { container, first, down, moveToEdge, loseCapture } = renderScrollableTabs()
+    down()
+    fireEvent.pointerMove(first, { pointerId: 7, clientX: 23, clientY: 20 })
+    loseCapture(7)
+    moveToEdge()
+    fireEvent.pointerUp(first, { pointerId: 7 })
+    fireEvent.click(first)
+
+    expect(container.querySelector('.tab-item-dragging')).toBeNull()
+    expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
+    expect(tabApi.switchBrowserTab).toHaveBeenCalledExactlyOnceWith('tab-1')
+  })
+
+  it('ignores other pointers and commits once when release synchronously reports capture loss', () => {
+    vi.useFakeTimers()
+    const { container, strip, first, down, moveToEdge, loseCapture, releaseCapture } =
+      renderScrollableTabs()
+    down()
+    moveToEdge()
+    loseCapture(8)
+    fireEvent.pointerCancel(first, { pointerId: 8 })
+    fireEvent.pointerUp(first, { pointerId: 8 })
+    expect(container.querySelector('.tab-item-dragging')).not.toBeNull()
+    expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
+    act(() => {
+      vi.advanceTimersByTime(320)
+    })
+    expect(strip.scrollLeft).toBeGreaterThan(200)
+
+    fireEvent.pointerUp(first, { pointerId: 7, screenX: 919, screenY: 175 })
+    loseCapture(7)
+    fireEvent.pointerUp(first, { pointerId: 7 })
+    expect(releaseCapture).toHaveBeenCalledExactlyOnceWith(7)
+    expect(tabApi.finishBrowserTabDrag).toHaveBeenCalledExactlyOnceWith('tab-1', 4, 919, 175)
+    expect(container.querySelector('.tab-item-dragging')).toBeNull()
+    const stoppedAt = strip.scrollLeft
+    act(() => {
+      vi.advanceTimersByTime(320)
+    })
+    expect(strip.scrollLeft).toBe(stoppedAt)
+    fireEvent.click(first)
+    expect(tabApi.switchBrowserTab).not.toHaveBeenCalled()
+  })
+
+  it('stops pending drag scrolling on unmount without committing', () => {
+    vi.useFakeTimers()
+    const { strip, down, moveToEdge, unmount } = renderScrollableTabs()
+    down()
+    moveToEdge()
+    act(() => {
+      vi.advanceTimersToNextFrame()
+    })
+    expect(strip.scrollLeft).toBeGreaterThan(0)
+
+    unmount()
+    const stoppedAt = strip.scrollLeft
+    act(() => {
+      vi.advanceTimersByTime(320)
+    })
+    expect(strip.scrollLeft).toBe(stoppedAt)
+    expect(tabApi.finishBrowserTabDrag).not.toHaveBeenCalled()
+    expect(tabApi.unsubscribe).toHaveBeenCalledOnce()
   })
 
   it('navigates tabs with arrow, Home and End keys', () => {

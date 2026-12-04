@@ -1048,3 +1048,14 @@ export interface AppContext {
 - R1 在旧目录完成并合入后再做 R2，保证 Drizzle 问题不与移动混淆。
 - R2 PR 用 `git diff -M90%` 审阅：应全是 rename + import 路径变更。
 - 回滚：R1 若在生产库出问题，Drizzle 与裸 SQL 读同一文件、同一 schema（030 之后），可 revert 代码不动数据。
+
+## CI/native input recovery (2026-12-03)
+
+The user authorizes this bounded prerequisite. Separate installation resilience,
+native fixture input isolation and product pointer-loss cleanup; choose each fix
+from evidence. Keep existing contracts and original failures. Disjoint ownership,
+causal probes and acceptance are in [the plan](./research/ci-native-input-recovery.md).
+
+Maintainer clarification: native UI was disturbed by manual mouse/window movement.
+Reset ordinary fixture startup to center; preserve chart behavior and assertions.
+Keep the independently proven install recovery and interrupted-drag cleanup.

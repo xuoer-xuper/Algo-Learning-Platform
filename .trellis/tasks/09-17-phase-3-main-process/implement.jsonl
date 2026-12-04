@@ -125,3 +125,5 @@
 {"file": ".trellis/spec/project/drizzle-site-seeding.md", "reason": "维护者已采纳 A6e/A6f：保留原生种子 UPDATE 和 INSERT OR IGNORE；目录迁移须保留绑定、冲突、列省略及通知契约。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6f-seed-insert-experiment.md", "reason": "三组原生临时库对照与耗时；区分正常七站、人工参数和诊断 DDL，维护者已采纳保留 INSERT。"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a6f-seed-insert-experiment-review.md", "reason": "独立复核原始证据、两轮观察与差异；保留决定已由维护者确认，不再作为待迁移项。"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/ci-native-input-recovery.md", "reason": "User-authorized CI/native input recovery; bounded ownership, evidence and acceptance"}
+{"file": ".trellis/spec/project/ci-dependency-install.md", "reason": "Exact bounded postinstall timeout classification and final failure contract"}
