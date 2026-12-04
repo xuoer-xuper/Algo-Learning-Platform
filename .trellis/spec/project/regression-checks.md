@@ -158,3 +158,24 @@ await waitFor(() => expect(themeSelector.hasAttribute('disabled')).toBe(false))
   promise/receiver identity and failed/hung attachment. Exercise serialized
   functions as Playwright evaluates them; passing direct-call unit tests alone
   does not prove a serialized function has no closed-over dependencies.
+
+## Interrupted Tab Gestures and Fixture Placement
+
+- A matching `lostpointercapture` is cancellation. Clear dragRef/UI/drop marker and
+  stop edge-scroll RAF before releasing any remaining capture. A normal pointerup
+  may synchronously report capture loss; it must still submit exactly once.
+- Cancelled drags never call finishDrag. Suppress the release click after the drag
+  threshold; clear stale suppression on the next primary pointerdown so a lost
+  release click cannot disable the next deliberate activation. Other pointer IDs
+  cannot cancel/commit the active gesture. Below-threshold clicks stay normal.
+- Component tests cover loss/cancel, RAF stop, click recovery, other pointers,
+  reentrant capture loss and unmount. Native UI regression releases actual browser
+  capture, checks unchanged order/no finish call, then verifies the next drag.
+- Ordinary screenshot fixtures call `center()` after loading and before showing
+  each new window. They do not persist a position. Transparent pet fixtures retain
+  their intentional on-screen cursor-clear placement and native forwarding test.
+- On2026-12-03 the maintainer confirmed manually moving test windows during the
+  earlier run. Mixed native/CDP input can clear a chart hover and interrupt drag.
+  Keep the physical mouse/window undisturbed during native checks; restarting in
+  the center is a fixture setup change, not a Tooltip formatter repair. Preserve
+  the original NULL/date/value assertions and do not disable native input.
