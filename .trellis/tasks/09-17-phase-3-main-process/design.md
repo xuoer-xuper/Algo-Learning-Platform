@@ -1,5 +1,17 @@
 # 阶段 3 技术设计
 
+## A7a 用户脚本点查设计（2026-12-04，独立复核通过）
+
+详见 [领域研究](./research/a7-user-script-queries.md) 和 [点查规范](../../spec/project/drizzle-user-script-detail.md)。一起迁移按 ID 和两种 namespace 身份查询，legacy wrapper 继续直接委托。显式连接 helper 用 schema 推导 raw27，三个时间字段绕过 Date decoder；保留原 mapper 的 destructure／rest／追加三布尔字段顺序。新增内部 nullable read DTO 与 mapper overload，identity 输出可空，按 ID 详情以存储 ID 等值不变量维持字符串合同。仍未迁移的列表与公共 IPC DTO 不在本轮扩展。无 LIMIT／ORDER、额外绑定、JSON 解析或新生命周期效果。
+
+永久原 SQL／mapper 差分和实际 Electron 测试证明候选，无须复制完整临时服务。首批点查不涉及列表在运行时 catalog、导入身份优先级、更新结果及文件引用的策略变化；这些作为 A7b 连贯切片另行设计。A6g 合并提交 `bd64aa4` 的集成 CI `47290889425` 及本设计独立复核均通过，可以在本边界实施。
+
+## A7b 用户脚本列表设计（2026-12-04，设计 GO，待 A7a 集成）
+
+[完整研究](./research/a7b-user-script-lists-design.md)、[独立源码复核](./research/a7b-user-script-lists-design-review.md)与[执行规范](../../spec/project/drizzle-user-script-lists.md)共同固定两条 raw27／零绑定有序列表和完整可空消费者边界。服务完整保留行；runtime 在 hydration 和 snapshot 入口仅排除 null，保留服务规则／文件／metadata 的旧处理顺序及非 null 字符串校验。列表共享输出与 skipped 更新结果如实可空，动作、成功结果和执行身份仍为字符串。
+
+导入保持首次 canonical／legacy 匹配，不能跳过空 ID 选择其他行。本地空 ID 更新在既有确认点只提供副本／取消；远程保留 preview，在 stale 检查之后且持久化之前阻止，保留 stage供copy。直接 installer 防御放在原更新分支，保留外层文件准备／事务／清理。文件引用始终使用完整活动列表。批量更新逐行对 null 返回真实字段的 skipped 项且零查询／网络／时钟副作用；UI计数包括跳过数。界面采用脚本 IPC 的200 Unicode码点加非空白规则、持久原因和回调守卫；runtime UTF16规则与站点绑定不扩展。此设计已独立GO，A7a精确集成通过后方可激活实施。
+
 ## A6g 站点列表设计（2026-12-04）
 
 具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。

@@ -11,6 +11,8 @@
 - `types.ts`：用户脚本对外记录、数据库行和写入/更新输入类型。
 - `rowMapper.ts`：把 SQLite 的启用状态 0/1 归一为布尔值。
 - `queries.ts`：脚本列表、启用脚本列表、按 ID 查询和精确身份查询。
+- `detail.ts`: Drizzle point reads on the caller's native handle, selecting all
+  27 frozen030 columns and preserving raw timestamp values and native bindings.
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -35,7 +37,27 @@
 
 `userScriptRuntimeRepository.ts` 提供 JSON 值 set/get/list/delete、BLOB 资源 upsert/list/全量替换、host 授权 revoke/revive/use 和 update-state merge。四类记录都由 `user_scripts` 外键级联删除；资源严格保留 kind 与声明顺序，导入时与脚本 metadata 更新处于同一事务。
 
+Point reads retain active-row predicates and exact namespace semantics. By-ID
+equality returns the stored string ID; identity and legacy-name reads return
+`UserScriptRead`, including existing NULL IDs. The mapper retains all properties
+and converts only the three numeric flags using strict equality. JSON remains
+unparsed. Both ordered lists and their string-ID declarations remain transitional
+until the separate list/consumer migration. Writes and shared IPC DTOs are unchanged.
+
+Projection compatibility covers the frozen030 27-column table. Externally added,
+missing or reordered columns can change shape/order or preparation errors compared
+with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered.
+
 ## 5. 验证入口
+
+Focused point-read regressions and the independent original SQL/mapper oracle:
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-detail-reads.test.ts tests/db/user-script-detail-callers.test.ts tests/db/userScriptIdentityRepository.test.ts tests/db/userScriptIdentityMigration.test.ts tests/db/userScriptRuntimeRepository.test.ts tests/ipc/registerScriptsIpc.test.ts tests/scripts/userScriptUpdateService.test.ts
+```
+
+`pnpm test:db` also runs the dedicated actual Electron native point-read suite.
 
 ```powershell
 cd algo-electron

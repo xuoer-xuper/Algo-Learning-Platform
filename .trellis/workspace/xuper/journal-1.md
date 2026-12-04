@@ -1089,3 +1089,43 @@ A6d站点更新完成独立与完整本地验收、正常hooks和PR48/PR8集成C
 
 - 完成A6e剩余站点静态预检与独立复核；列表nullableID/安全消费者和seed命名对象绑定、OR IGNORE冲突差异需单独设计与精确compiler/native证明，尚未GO。
 - 阶段3仍in_progress、PR8draft/base dev，不发布不归档，并发最多3；真实OJ/安装器未新增验收，Tooltip复发先取证。
+
+
+## Session 31: 站点列表集成验收并自动推进用户脚本点查
+<!-- trellis-session: v=2 fp=83025e3b7a78db0a -->
+
+**Date**: 2026-12-04
+**Task**: 站点列表集成验收并自动推进用户脚本点查
+**Branch**: `codex/drizzle-user-script-detail`
+
+### Summary
+
+PR52原生输入与CI修复、PR51种子原生保留决定、PR53站点列表迁移均通过精确集成门；按维护者持续授权启动A7a点查迁移。
+
+### Main Changes
+
+- A6e UPDATE与A6f INSERT OR IGNORE保留为已接受的原生例外，原始实验与失败证据继续保留。
+- A6g迁移两条站点列表及完整可空读取链路，三界面保留全部行并限制无效动作；PR53已squash为bd64aa4，受测树6b8865ba一致。
+- 维护者授权后续按序实现、独立复核、测试、正常提交、立即推送及绿灯合并后继续下一项；PR8仍draft/base dev，阶段3保持in_progress。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `5c8b548` | fix(ci): 修复安装超时恢复与原生交互中断 (#52) |
+| `fe63cc4` | chore(trellis): 记录内置站点插入保留原生实现的决定 (#51) |
+| `36efdfb` | refactor(db): 迁移站点列表并明确可空身份边界 |
+| `bd64aa4` | refactor(db): 迁移站点列表并明确可空身份边界 (#53) |
+
+### Testing
+
+- [OK] A6g独立完整类型两套/lint/UTC89，实际原生10、全量254文件4147项、UI21、build:check和正常hooks/prepush全部通过。1037源文件稳定，原D工作区62项与HEAD20ee62c保持。
+- [OK] PR52集成47277672200、PR51集成47282850773、PR53特性47289373861及PR8精确合并提交集成47290889425全部通过；手动打包/安装门未声称执行。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7a三条用户脚本点查及legacy包装设计独立GO，实施与永久原生/调用方验证进行中；A7b列表消费者仅提前研究，待A7a集成通过后激活。
