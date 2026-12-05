@@ -6,6 +6,17 @@
 
 ## 2. 当前覆盖
 
+- `user-script-list-consumers.test.ts`：验证安全列表摘要保留空 ID、本地副本／取消映射、远程 stale 检查先于空 ID 拒绝、stage 保留与后续副本／取消、正常 create/null，以及共享文件保护和输入／成功输出仍为字符串的契约。
+- `user-script-delete-callers.test.ts`：验证脚本删除的 active lookup／存储 ID、路径计算／数据库删除／完整引用检查／unlink／刷新顺序、空 ID 幸存行保护及原有错误／输入边界；使用符合实际托管命名规则的合成文件。
+- `user-script-create-callers.test.ts`：通过真实 installer 与已注册脚本导入 IPC，检查 canonical／copy metadata、资源／更新状态、原更新路径、文件碰撞与 parent／child／实际 COMMIT 失败清理、两类 IGNORE 结果和 stage／刷新顺序；sender、dialog 与网络使用受控替身，不代替真实窗口安全验收。
+- `sites-update-ipc.test.ts`：47 项真实注册函数下的导入覆盖转发、严格字段／数量上限、刷新／通知／错误 envelope 和缺失直接更新通道；仓库与 sender 替身不冒充真实数据库、传输或登录验收。
+- `sites-create-ipc.test.ts`：112 项真实注册函数／preload 替身回归，验证严格字段与 Unicode 码点上限、成功返回后刷新、错误透传及导入刷新／通知顺序；不宣称真实 sender、传输、数据库或登录验收。
+- `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。
+
+- `sites-detail-ipc.test.ts`：站点详情的字符串输入校验、返回/错误透传，以及创建/导入严格形状和 `sites:update` 不可用边界；不扩大凭据或站点输入政策。
+
+- `insight-list-schemas.test.ts`：三种洞察输出ID的string/null边界、复访string约束、整数时间和原请求校验保持。
+
 - `channels.test.ts`：`IPC_CHANNELS`（`src/shared/constants/channels.ts`）的**值快照**。
   阶段 2 R1 把散落在 electron/ 的 channel 字面量收口为共享常量之前，先按四个口径实测
   （`ipcMain.(handle|on)`、`ipcRenderer.(invoke|send|on|off)`、`.(send|sendToAll)`、

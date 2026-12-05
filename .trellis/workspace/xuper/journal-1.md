@@ -48,7 +48,6 @@
 - 阶段 0.5 prettier（含全仓一次性格式化单独 commit），随后 0.6 husky/commitlint/lint-staged、0.7 jscpd、0.8 @shared alias、0.9 release-it、0.1 分支保护与 dev 触发、0.10 COMMIT_RULES
 - 0.4 的两条遗留：tests/** 规则升级（94 处 any 等）与 runElectronAppTest 的 ESM/electron 互操作问题，前者随阶段 5、后者已记入 0.10/阶段 5 待办
 
-
 ## Session 2: 修复 userscript 烟测失效竞态并合并 v2.0.0 正式版
 <!-- trellis-session: v=2 fp=e87fbcfb0aecb4aa -->
 
@@ -70,7 +69,6 @@
 ### Status
 
 [OK] **Completed**
-
 
 ## Session 3: 阶段 0.5 prettier 接入与源码守卫的格式适配
 <!-- trellis-session: v=2 fp=088598938e83547a -->
@@ -103,7 +101,6 @@
 
 - 下一节 0.6 husky+commitlint+lint-staged(注意 design §6 的 release-it 与 master 提交互斥问题需选方案)；随后 0.7 jscpd、0.8 @shared alias、0.9 release-it、0.1 ci.yml 加 dev、0.10 COMMIT_RULES。当前会话到 0.5 收口为止，0.6 起待后续会话。
 
-
 ## Session 4: CI 连红根因排查与修复：json5 守卫误炸 + transitions 夹具时序，推送纪律定案
 <!-- trellis-session: v=2 fp=a3a374bf65307528 -->
 
@@ -133,7 +130,6 @@
 ### Next Steps
 
 - 0.6 已彻底收口（含 pre-push 抖动治标 29dbece 与本次两修复）。下节 0.7 jscpd（派发已被打断，重新派发）；0.7 起所有推送执行新推送纪律。husky commit-msg 门已实战拦截过一次非法 scope（packaging 不在词表）。
-
 
 ## Session 5: 阶段 0 收官：0.7-0.10 四节完成、CI 合理性审查、spec 同步
 <!-- trellis-session: v=2 fp=9cd801ec9ba443f2 -->
@@ -169,7 +165,6 @@
 
 - 阶段 0 十节全部落地。PR #4 待用户 squash 合入 dev；合入后 AC1（push dev 触发 CI）用 gh run watch 验证；阶段收口门（test:all+build:win+装包冒烟）中 test:all 受 coach 夹具既有红阻塞（阶段 5 范围），建议与用户确认处理口径后再 archive。
 
-
 ## Session 6: 标签 favicon 三层缺陷修复(10-31-tab-favicon):CSP/兜底/Referer,用户实测通过并归档
 <!-- trellis-session: v=2 fp=242538efdad5c956 -->
 
@@ -199,7 +194,6 @@
 
 - 阶段 0 剩:用户 squash 合入 PR #4(现含本修复,建议标题加注)→ 验 AC1(push dev 触发 CI)→ 阶段 0 archive。
 
-
 ## Session 7: 阶段 0 收官:PR #4 squash 合入 dev(ff47377),AC1 实证,任务归档
 <!-- trellis-session: v=2 fp=32a431db185f552a -->
 
@@ -228,7 +222,6 @@
 ### Next Steps
 
 - 阶段 0 完结。下一任务:阶段 1 基础设施换库(09-17-phase-1-infra-libraries,planning)——启动前走 1.4 评审;另记:favicon 的 Fix 4(主进程代理)仅在 AcWing 回归时升格。
-
 
 ## Session 8: 阶段 1 基础设施换库完成:R1-R5 五节落地,收口门两连击修复,PR #5 就绪
 <!-- trellis-session: v=2 fp=5cdc8190cce32a89 -->
@@ -264,7 +257,6 @@
 
 - PR #5 待用户 squash 合入 dev;合入后阶段 1 归档,下一任务阶段 2 IPC 契约与共享层。注意:阶段 2 需处理 shared→electron 常量 import 方向(复核 MEDIUM 发现)。
 
-
 ## Session 9: 阶段 1 收官:PR #5 squash 合入 dev(30ffea8),dev CI 绿,任务归档
 <!-- trellis-session: v=2 fp=c2050edcc6a376b8 -->
 
@@ -293,7 +285,6 @@
 ### Next Steps
 
 - 下一任务:阶段 2 IPC 契约与共享层(09-17-phase-2-ipc-contract,planning)——启动评审时一并处理 shared→electron 常量 import 方向(复核 MEDIUM 发现:常量下沉 shared 或加守卫)。
-
 
 ## Session 10: 阶段 2 前三节完成(R1 channel 常量/R2 类型单一来源/R3 window.api),用户指示 R3 后暂停
 <!-- trellis-session: v=2 fp=ccecd34a2ab7bdeb -->
@@ -326,7 +317,6 @@
 
 - 继续 R4(数据刷新订阅,重启时按 implement.md 清单重做,channels.ts 的 DATA.CHANGED 需重加)→ R5(时间戳毫秒,独立分支)→ 两道收口门 → PR #6 squash 合入。
 
-
 ## Session 11: 阶段 2 R1-R4 收口推送，R5 保留迁移安全门
 <!-- trellis-session: v=2 fp=11acf5026e3f6f27 -->
 
@@ -356,7 +346,6 @@
 ### Next Steps
 
 - 提供或定位真实v1.0.0/schema1-21备份，确认现有两份库的验收资格；修订R5时区/非法值/FK重建/统计策略后另开独立分支。当前任务不归档，PR6未合并。
-
 
 ## Session 12: 阶段 2 R5 完成并推送：030 毫秒迁移、真实副本验收与 CI 全绿
 <!-- trellis-session: v=2 fp=284835c53fcf2f6c -->
@@ -390,7 +379,6 @@
 
 - 按授权处理PR6→dev，再调整/集成依赖PR7；合入后归档阶段2并对阶段3做启动评审。当前无需追加代码，原有.zcode保持未跟踪。
 
-
 ## Session 13: 阶段 2 合并归档：PR6/7 入 dev，开启阶段 3
 <!-- trellis-session: v=2 fp=325a47c3603bb60c -->
 
@@ -421,6 +409,89 @@
 
 - 阶段3启动评审：更新25表/SQL统计、固定Drizzle版本、第一块PR-A0建立schema/client与等价测试，迁移runner及逐域改写后续独立验证。
 
+## Session 14: 阶段3 A0/A1迁移接管与A2a总览查询完成并推送
+<!-- trellis-session: v=2 fp=ea3f10f224543dbd -->
+
+**Date**: 2026-11-07
+**Task**: 阶段3 A0/A1迁移接管与A2a总览查询完成并推送
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+Drizzle基础、安全基线/资源/备份接管和题目总览四条只读查询已验收；PR8仍draft，阶段3不归档。
+
+### Main Changes
+
+- 固定25表82个timestamp_ms映射；开库前可信资源验证，连续台账和完整物理结构检查，统一backup/restore/稳定tag重试。
+- A2a保留同步计数、nullable ID、tombstone和本地日边界；Date只在内部，外部整数毫秒/epoch0/null不变。
+- 未碰用户原库，冻结001–030与baseline/meta未改，保留无关.zcode。初次pre-push一次拖拽瞬时失败已记录，10次诊断+5次原测试及完整复测/CI通过，不宣称已定位根因。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `e1e3ae0` | refactor(db): 建立 Drizzle schema 与客户端基础 |
+| `1ba968b` | feat(db): 安全接管 Drizzle 迁移与打包资源 |
+| `3869fe2` | refactor(db): 将题目总览查询迁移到 Drizzle |
+
+### Testing
+
+- [OK] 最新test:all198文件/1673用例，UI11/11，test:db24文件/158用例，原生repositories13/13。
+- [OK] A1专用80/80；A2a总览8/8并在纽约23小时DST日期通过，独立复核无遗留发现。
+- [OK] typecheck两次/lint/architecture22/22/packaging9/9/docs通过；jscpd1.76%；最新build:win及真实打包双实例/资源台账通过。
+- [OK] A0 CI42337708058、A1 CI42373778745、A2a CI42375070997全绿；每次正常hook提交/推送，无绕过。
+
+### Status
+
+[OK] **本次 A0/A1/A2a 切片已完成；阶段 3 仍 in_progress，未归档。**
+
+### Next Steps
+
+- 先做A2b findProblemIdByPlatformKey单条查询，再逐域转换读写；nullable ID DTO/upsert兼容策略必须明确，不收紧schema偷渡。
+- PR8仍draft，不自动合并或发布；目录迁移/拆分及阶段4–6仍未完成。
+- 单独补native tab-drag失败pointer/capture/finishDrag诊断，不以sleep/重试/直接reorder掩盖。
+
+## Session 15: 阶段3完成 A2b/A2c 与原生UI失败诊断
+<!-- trellis-session: v=2 fp=4f1528c7e9210442 -->
+
+**Date**: 2026-11-07
+**Task**: 阶段3完成 A2b/A2c 与原生UI失败诊断
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+三块独立交付均已正常推送并CI全绿；补推上轮7d35ed0，PR8保持draft，阶段3不归档。
+
+### Main Changes
+
+- 测试侧有界记录pointer/capture/finishDrag及失败窗口状态，15个单测和一次真实跨进程错误身份/附件验证；不改原生输入动作、断言或重试，不宣称已修复历史瞬时失败根因。
+- A2b将平台题号单条查找改Drizzle，14个原SQL对照保持精确绑定、大小写/空白、NULL/空ID、deleted0、只读/生命周期/异常。
+- A2c将upsert三条语句改Drizzle；35个oracle回归保持真实bound-null UPDATE及原通知、六列SET/触发语义、标题/字段/时间/tombstone、实际commit/savepoint/partial-autocommit。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a8f093e` | test(ui): 补充原生输入失败诊断 |
+| `5b13d85` | refactor(db): 将题目键查找迁移到 Drizzle |
+| `2bba47e` | refactor(db): 将题目写入迁移到 Drizzle |
+
+### Testing
+
+- [OK] test:all201文件1737用例，UI11/11，test:db26文件207用例，原生repositories15/15。
+- [OK] A2c独立复核11文件88用例；两次typecheck/full lint/architecture22/packaging9/docs通过，jscpd1.76%。
+- [OK] build:win NSIS、native external、生产fuses及真实打包双实例/迁移资源/台账通过；仅临时数据。
+- [OK] UI CI42378532852、A2b CI42379159788、A2c CI42381032242两项全绿，全部正常hooks，冻结001–030及baseline/meta不变。
+
+### Status
+
+[OK] **本轮 A2b/A2c 与 UI 诊断已完成；阶段 3 仍 in_progress，未归档。**
+
+### Next Steps
+
+- A2d细化题目删除：原始数值UNION、四表删除顺序、提交后通知、postcommit统计部分失败；尚未实施。
+- 后续DTO读查询/omnibox/其他域及目录迁移待完成，nullableID返回策略不偷改。
+- 保持PR8 draft，不自动合并/发布/tag，保留用户.zcode不动。
 
 ## Session 16: 发布加固工程完成并通过真实隔离安装验收
 <!-- trellis-session: v=2 fp=418c07d22abc2b37 -->
@@ -474,7 +545,6 @@
 
 - 完成七站/同步/核心页面验收、评审PR9集成及最终master资产验收；恢复发行须另行确认，保留PR8和阶段3工作。
 
-
 ## Session 17: 2.0.1正式发行与最终证据闭环
 <!-- trellis-session: v=2 fp=00a3aad6c1b0d56f -->
 
@@ -510,3 +580,662 @@
 ### Next Steps
 
 - 将发行加固按边界同步Drizzle/PR8；为下个版本重新评审baseline和版本号，不改已发tag。
+
+
+## Session 18: Drizzle安全同步与A2d/A2e验收交接
+<!-- trellis-session: v=2 fp=40cb14118b138def -->
+
+**Date**: 2026-11-19
+**Task**: Drizzle安全同步与A2d/A2e验收交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+发布加固同步保留祖先和恢复协议；题目删除及最近访问候选切片合回Drizzle，两层CI全绿。归档已完成的发行加固任务，阶段3继续。
+
+### Main Changes
+
+- PR15同步v2.0.1安全机制；PR16删除与PR17最近访问候选通过独立复核并合回Drizzle，PR8保持draft/base dev。
+- 归档release-upgrade-safety的28份材料，保留原research证据；阶段3和父计划不归档，不改已发tag/资产。原D62个dirty文件及HEAD保持。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `57690f6` | chore(db): 合并2.0.1加固并接入Drizzle恢复协议 |
+| `317cd9f` | chore(db): 同步2.0.1加固到Drizzle并保留恢复兼容 |
+| `dcd8991` | refactor(db): 将题目删除迁移到Drizzle并保持事务行为 |
+| `85b95dc` | refactor(db): 将题目删除迁移到Drizzle并保持事务行为 (#16) |
+| `82a0163` | refactor(db): 将地址栏最近访问候选迁移到Drizzle |
+| `0927213` | refactor(db): 将地址栏最近访问候选迁移到Drizzle (#17) |
+
+### Testing
+
+- [OK] A2e test:all206文件2038用例、UI11/native19、test:db374、build:check通过；A2d上海/纽约各41及全量2005/UI11通过。
+- [OK] PR15CI44025304964/PR8CI44025992234，PR16CI44049450301/PR8CI44505395427，PR17CI44521575932/PR8CI44522362714全部通过。
+
+### Status
+
+[OK] **本轮切片及发行交接完成；阶段3仍in_progress。**
+
+### Next Steps
+
+- 先评审剩余problem/omnibox第一管线的nullable-ID输出政策；不得静默丢行、强转或收紧schema。后续其他域/目录工作继续独立切片，未来发版另行确认。
+
+
+## Session 19: Drizzle A2f查询迁移与nullable输出验收交接
+<!-- trellis-session: v=2 fp=1ea86173d685996e -->
+
+**Date**: 2026-11-20
+**Task**: Drizzle A2f查询迁移与nullable输出验收交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+完成题目详情、访问记录及Omnibox第一候选管线Drizzle迁移；共享输出如实允许既有NULL ID，保持实际数据行为。独立复核、全量2104/UI11/native22/build及PR19/PR8 CI全绿。阶段3仍未完成，不归档、不发版。
+
+### Main Changes
+
+- 详情/访问/Omnibox完整查询边界迁移；保留全行、墓碑、计数/上限、raw时间、native绑定与错误，冻结旧SQL差分。
+- D盘交接审计：9份规划均已由远端保存或替代；62dirty文件保持。53份.zcode为Trellis平台配置，机器绝对路径需单独决定，不盲目提交。
+- 仅三个既有nullable输出契约变更；输入、路由、renderer行为、数据库schema、恢复协议及已发布2.0.1不改。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `4cef9ea` | refactor(db): 迁移详情访问和地址栏查询并如实声明空ID |
+| `2112734` | refactor(db): 迁移详情访问和地址栏查询并如实声明空ID |
+
+### Testing
+
+- [OK] 独立focused156、test:db31文件433/native22、test:all207文件2104/UI11、build:check、正常commit/pre-push hooks通过。
+- [OK] PR19CI44657463867通过，squash2112734合回Drizzle；PR8集成CI44658098990全绿。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 先评审recent-list不可寻址ID的侧栏操作政策与原生LIMIT行为，禁止静默丢行/伪造ID/强转；其后继续submission/stats等域、主进程布局/拆分和后续阶段。PR8仍draft/base dev。
+
+
+## Session 20: Drizzle A2g至A4c集成验收与重算安全边界交接
+<!-- trellis-session: v=2 fp=ee820b6ad6d98386 -->
+
+**Date**: 2026-11-27
+**Task**: Drizzle A2g至A4c集成验收与重算安全边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+近期题目列表、提交读取/写入与全部统计读取切片按独立审查及双层CI合入Drizzle。A4c全量2728/native52/UI16/build通过；继续A4d运行时重算，冻结历史升级分支。阶段3仍未完成。
+
+### Main Changes
+
+- A2g至A4c以PR21至PR28逐片集成，保留原始数据/事务/时间行为；nullable输出与有限consumer修正均先评审后实施。
+- A4b1修复已证实ShellRouter effect flushSync问题；A4b2另一次Tooltip事件根因未明，保留证据与禁止盲重试约束，不宣称已修复。
+- A4c四个洞察查询及行key完成；独立检查仅修两处native断言（rows字段、负零长度），生产代码无审查修复。A4d范围与未来R2搬迁门已独立评审。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `6c42a38` | fix(db): 迁移最近题目查询并保护无效ID操作 (#21) |
+| `001e23a` | refactor(db): 迁移提交读取并保留原生查询契约 (#22) |
+| `1a39af0` | refactor(db): 迁移提交去重插入并保持准备与通知顺序 (#23) |
+| `fa13260` | refactor(db): 迁移首次AC状态更新并保留原生事务语义 (#24) |
+| `ac7478d` | refactor(db): 迁移基础统计读取并保留原生聚合语义 (#25) |
+| `4d60368` | fix(db): 迁移每日趋势读取并修正空日期图表与路由刷新 (#26) |
+| `93c0df2` | refactor(db): 迁移连续活跃统计并保留日期校验顺序 (#27) |
+| `aacbff0` | fix(db): 迁移洞察列表查询并保留空ID行与导航 |
+
+### Testing
+
+- [OK] A4c test:db39文件985/native52，test:all223文件2728/UI16，build:check及正常hooks全通过；815源码哈希稳定。
+- [OK] A4c独立UTC409/纽约131、实现者四时区各131与consumer56/旧key预期失败证明；PR28CI45978229533、PR8CI45979282462全绿且squash树与测试一致。
+- [OK] 原D工作树62dirty及HEAD20ee62c保持；dev/master/v2.0.1不变，总并发不超过3。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 继续已批准A4d：新runtime核心与历史hash/依赖守卫分别实施，完整独立/原生/全量/build通过后推送集成；R2搬迁与后续领域/阶段仍独立验收，PR8保持draft/base dev。
+
+
+## Session 21: Drizzle统计重算集成验收与笔记查询边界交接
+<!-- trellis-session: v=2 fp=f519ffafcaa083db -->
+
+**Date**: 2026-11-27
+**Task**: Drizzle统计重算集成验收与笔记查询边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A4d运行时重算及历史保护完成独立审查、原生/全量/build和双层CI后合入Drizzle；A5notes研究与四filepath预审完成但尚未GO，阶段3继续。
+
+### Main Changes
+
+- 新增Drizzle显式DB重算，live wrapper仅改import；冻结030/core/time原路径字节，保留晚期NULL、prepare/JSON和事务通知语义。
+- 显式safe-integer句柄使用raw COUNT，不经Number解码；53差分/8历史守卫/8新增native组，既有native声明均未改。
+- A5notes仅研究：推荐先转4个file_path lookup，完整读取的nullable ID/任意note_type/UI及FS写入问题仍分片决策，不混入本次代码。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `78f33b9` | refactor(db): 迁移运行时统计重算并冻结历史升级分支 |
+| `fb0dd45` | refactor(db): 迁移运行时统计重算并冻结历史升级分支 (#29) |
+
+### Testing
+
+- [OK] 独立UTC250+调用者60/纽约53；实现者四时区各53；两份TypeScript/lint/format通过，无独立review生产或测试修复。
+- [OK] test:db41文件1046/native60，test:all225文件2789/UI16/native60，build:check和真实历史升级/强杀恢复通过；原50ms门实测0.97ms，819源码哈希稳定。
+- [OK] 正常hooks立即push；PR29CI45989652010、squashfb0dd45、PR8CI45991420238通过且测试树一致；原D62dirty、dev/master/v2.0.1不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 先将A5a独立预审的显式DB行返回helper、damaged-DDL原生诊断例外及隔离real-app文件测试/runner/预算归属写入governing artifacts，再给GO实施；并发总数不超过3。
+- PR8保持draft/base dev；后续领域、布局、拆分和阶段4–6未完成，不归档阶段3、不自动发布。旧A4b2 Tooltip偶发仍无根因，复发先保留可信事件与同时状态。
+
+
+## Session 22: Drizzle笔记路径查询集成与标题类型迁移交接
+<!-- trellis-session: v=2 fp=ae749d38c0438fd1 -->
+
+**Date**: 2026-11-28
+**Task**: Drizzle笔记路径查询集成与标题类型迁移交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A5a四个文件路径查询通过独立审查、原生存储、全量与build验收，并经PR31及PR8集成CI合入Drizzle；A5b研究及独立预审准备就绪，尚待单独批准实施边界。
+
+### Main Changes
+
+- 四处lookup仅替换查询，保留行存在性、原生NULL绑定、文件/时钟/写入/事件顺序和其余8条SQL。
+- 真实Electron测试采用notes专用split ESM，父进程在子进程退出后清理受检工作区临时根；coach runner不变。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `0e4054a` | refactor(db): 迁移笔记文件路径查询并验证真实存储边界 |
+| `eafbed7` | refactor(db): 迁移笔记文件路径查询并验证真实存储边界 (#31) |
+
+### Testing
+
+- [OK] 独立UTC164/两份typecheck/lint；DB42文件1109/native65/realapp21，全量226文件2852/UI16，build:check通过。
+- [OK] 正常hooks立即push；PR31CI46099297905、squasheafbed7及PR8CI46099803141通过且测试树一致，823源码/53保护路径/D62dirty保持。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 批准并实施A5b两条UPDATE：显式DB、双SET原始占位符、原生RunResult与changes/event/changes顺序；实际驱动差分验收，不能用node:sqlite探针代替。
+- 并发总数不超过3，PR8保持draft/base dev；阶段3及父任务继续，不归档、不自动发布；旧Tooltip偶发复发先保留可信证据。
+
+
+## Session 23: Drizzle笔记元数据与删除迁移集成验收
+<!-- trellis-session: v=2 fp=140599e4621af3c8 -->
+
+**Date**: 2026-11-28
+**Task**: Drizzle笔记元数据与删除迁移集成验收
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A5b标题类型和A5c删除独立实施、复核、完整验收并经PR33/34及PR8集成CI合入Drizzle；notes原生SQL从8降到5，正文绑定顺序与完整读取政策仍分开评审。
+
+### Main Changes
+
+- 元数据保留双SET原始绑定和原生RunResult；DELETE保留文件先行、两次changes与批量/COMMIT事件语义，未修改其他SQL或公共接口。
+- 两处测试类型错误及一处旧A5a观察器限定名修正均独立复核；原断言/oracle保留，60原保护哈希按59exact+1批准差异记录。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8a32133` | refactor(db): 迁移笔记标题类型更新并保留原生写入语义 |
+| `26be448` | refactor(db): 迁移笔记标题类型更新并保留原生写入语义 (#33) |
+| `dbc50d7` | refactor(db): 迁移笔记删除并保留文件先行与事务语义 |
+| `f1a5d5d` | refactor(db): 迁移笔记删除并保留文件先行与事务语义 (#34) |
+
+### Testing
+
+- [OK] A5b独立261、DB1206/native71/realapp32/full2949/UI16/build；A5c独立309、DB1254/native75/realapp34/full2997/UI16/build均通过。
+- [OK] PR33CI46105693154/PR8CI46106465603、PR34CI46108945322/PR8CI46109392717全绿，正常hooks立即push且squash树等于测试树；最终829源码哈希及D62dirty稳定。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 下一scope尚未GO：先实际验证content参数载体CTE的原生绑定/错误/触发器/性能并独立评审，或单独批准full-row nullable ID/任意type/消费者政策；不弱化现有trace。
+- 阶段3及父任务继续，PR8保持draft/base dev，不发版不归档；并发最多3。旧Tooltip偶发仍未定位，复发先保留可信事件/同时状态。
+
+
+## Session 24: Drizzle笔记正文迁移集成验收与创建边界交接
+<!-- trellis-session: v=2 fp=65abb3438359a376 -->
+
+**Date**: 2026-11-28
+**Task**: Drizzle笔记正文迁移集成验收与创建边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+正文单行CTE保留原始绑定和文件先行语义，通过独立复核及全量原生验收，经PR36与PR8集成CI合入Drizzle；创建笔记候选已研究预审，仍待原生可行性与独立批准。
+
+### Main Changes
+
+- 仅新增显式正文helper并替换一条UPDATE；路径查询/catch/文件时钟字数通知顺序不变，完全忽略原生结果，5条原生SQL降至4条。
+- 固定CTE测试识别的两处增量精确授权，旧断言/oracle和187native/40app语句结构保留；未改公共接口、历史schema或双存储。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `640c557` | refactor(db): 迁移笔记正文更新并保留原生绑定与文件语义 |
+| `f169848` | refactor(db): 迁移笔记正文更新并保留原生绑定与文件语义 (#36) |
+
+### Testing
+
+- [OK] 独立UTC352/两份typecheck/lint无修正；DB45文件1297/native81/realapp36/full229文件3040/UI16/build均首次通过。
+- [OK] 正常hooks立即push；PR36CI46131000311/squashf169848与PR8CI46131596412通过且树一致，832源码哈希及D62dirty稳定。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A5e尚未GO：先实际原生验证publicCTE INSERTSELECT/eagerprepare，保留prepare前后及event后三次getter；单独批准9bind10列frozen030和IGNORE0语义，再实施。
+- 阶段3及父任务继续，PR8draft/base dev，不发布不归档，并发最多3；旧Tooltip偶发复发先保留可信事件/同时状态。
+
+
+## Session 25: Drizzle笔记创建迁移集成验收与完整读取边界交接
+<!-- trellis-session: v=2 fp=a3d6c6abd53f604a -->
+
+**Date**: 2026-11-28
+**Task**: Drizzle笔记创建迁移集成验收与完整读取边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+创建笔记以公开CTE与立即prepare工厂保留九绑定及原文件/输入/事件顺序，通过独立复核和全量验收，经PR38与PR8集成CI合入Drizzle；剩余三个读取已完成研究预审，尚待明确边界及原生证明。
+
+### Main Changes
+
+- 只新增创建helper并替换一条INSERT/import；保留三次输入读取、文件先行和忽略结果语义，原生SQL从4降到3。
+- 旧197native/50app-top/43app-runTests语句及66保护原始哈希保留，无新观察器例外；当前030结构与触发器开销限制已记录。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8e02ad3` | refactor(db): 迁移笔记创建并保留原生绑定与文件顺序 |
+| `f27cb67` | refactor(db): 迁移笔记创建并保留原生绑定与文件顺序 |
+
+### Testing
+
+- [OK] 独立审查仅修一处测试getter类型注解；UTC439/两份typecheck/lint通过，DB46文件1372/native88/realapp44/full231文件3127/UI16/build首次通过。
+- [OK] 正常hooks立即push，PR38CI46152514921/squashf27cb67与PR8CI46153057040通过且测试树一致；836源码及D62dirty保持稳定。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A5f仍NOTGO：倾向一次完成三读取，先批准nullable read/string create、列表可操作性/keys/未知类型、batch NULL查找顺序及精确observer/type变更，再原生验证并实施。
+- 阶段3及父任务继续，PR8draft/base dev，不发布不归档；并发上限3。旧Tooltip偶发复发先保留可信事件与同时状态。
+
+
+## Session 26: Drizzle笔记完整读取与恢复清理验收及站点查询交接
+<!-- trellis-session: v=2 fp=2d60741e32de4676 -->
+
+**Date**: 2026-11-29
+**Task**: Drizzle笔记完整读取与恢复清理验收及站点查询交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A5f及有界恢复清理正式集成；保留被拒绝同步候选和原故障证据，异步方案全量验收及PR40/PR8 CI通过；下一站点detail-only仅研究预检，阶段3未完成。
+
+### Main Changes
+
+- 笔记三完整读取保留原生字段绑定、文件回退及NULL行，读写类型分离并限制无效ID的UI操作。
+- 恢复仅await已验证且关闭的临时目录原生清理，失败仍阻断；同步方案真实测试失败后保留并拒绝。
+- PR40CI46246688818与PR8CI46247614712通过，squash50e3581与受测树完全一致；原D62dirty与全部保留现场不变。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `9a61baf` | refactor(db): 迁移笔记完整读取并加固恢复清理 |
+| `50e3581` | refactor(db): 迁移笔记完整读取并加固恢复清理 |
+
+### Testing
+
+- [OK] 独立377focused/双类型/lint，pnpm test:db1495、test:all3365与UI18、原生93/真实应用48、build:check及正常hooks全部通过。
+- [OK] 首次推送在正常test:ci全绿后SSH断开exit141，确认远端不存在；仅单次命令SSH保活重试，完整hooks再次通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6a只读研究/独立预检NOTGO：先审核getSiteById单bind、raw16及stored-ID局部NULL证明，再做隔离原生差分；两列表及凭据/UI类型不扩大。
+- PR8保持draft/base dev，不发布版本、不归档阶段3；后续领域与主进程目录拆分仍待完成。
+
+
+## Session 27: Drizzle站点详情迁移验收与启用删除边界交接
+<!-- trellis-session: v=2 fp=5d61f27b0bc1eade -->
+
+**Date**: 2026-11-29
+**Task**: Drizzle站点详情迁移验收与启用删除边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6a保留raw16、单原生绑定和存储ID，独立复核与全量验收通过，经PR42和PR8集成CI合入Drizzle；A6b启用/删除完成静态研究及独立预审，尚待精确编译和原生证明。
+
+### Main Changes
+
+- 只新增详情helper及替换getSiteById查询；保留mapper、列表、所有写入、导入及凭据边界；新增108行为测试和10组实际原生回归。
+- 首次全量被架构守卫拦截，精确移除一个新增源码AST测试；不改守卫/旧测试/行为断言，失败日志和修复前快照保留。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `fe94a4d` | refactor(db): 迁移站点详情并保留原生绑定与导入保护 |
+| `881d809` | refactor(db): 迁移站点详情并保留原生绑定与导入保护 (#42) |
+
+### Testing
+
+- [OK] 固定Node22.23.2双完整strict/lint及UTC254通过；最终test:all240文件3473、native93+10/realapp48/UI18和build:check通过，854源码稳定。
+- [OK] 普通hooks及首次push成功；PR42CI46260979127/squash881d809与PR8CI46261969655全绿，受测树469ab9ca一致；原D62dirty和故障现场保持不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6b仍NOTGO：先冻结toggle3bind/delete1bind+literal0、clock-before-prepare和两次changes/event契约，做两完整strict及实际native差分，再独立设计GO。
+- 阶段3继续in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态仍未手测，Tooltip复发先取证。
+
+
+## Session 28: Drizzle站点启停删除验收与创建边界交接
+<!-- trellis-session: v=2 fp=0963c3dfffebfd69 -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点启停删除验收与创建边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6b精确保留原生写入语义，独立复核和首次全套验收通过，经PR44与PR8集成CI合入Drizzle；A6c创建完成静态预检与独立复核，尚未批准实施。
+
+### Main Changes
+
+- 只新增toggle-delete helper及crud两处查询替换；SQL内置保护、凭据级联、时钟和两次changes间的sites事件保持不变，旧测试全部保持原样。
+- 新增93focused、57IPC和15组真实原生回归；负控TS2322作者错误修正并保留失败记录，不改产品和旧断言。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `602d1bb` | refactor(db): 迁移站点启停删除并保留原生写入保护 |
+| `b5307b3` | refactor(db): 迁移站点启停删除并保留原生写入保护 |
+
+### Testing
+
+- [OK] 双完整strict/full lint/UTC289、DB1662、full3623无skip、原生93+10+15/真实应用48/UI18/build首次通过，859源码稳定。
+- [OK] 普通hooks与首次push成功；PR44CI46585702241/squashb5307b3与PR8CI46587063065全绿，受测树a40871b5一致；D62dirty与保留现场不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6c保持NOTGO：eager14bind方案须精确编译/真实原生/执行计划成本/独立设计评审；保留getter与JSON顺序、原UUID回退、catch外includes边界和显式NULL限定。
+- 阶段3仍in_progress、PR8draft/base dev，不发版不归档，并发最多3；真实OJ登录态手测仍未完成，Tooltip复发先取证。
+
+
+## Session 29: Drizzle站点创建集成验收与更新边界交接
+<!-- trellis-session: v=2 fp=b2c79621b9ee8ba4 -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点创建集成验收与更新边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6c站点创建经完整本地验收、正常hooks和PR46/PR8必需CI合入Drizzle；A6d更新完成静态研究，精确编译和原生证明尚未开展。
+
+### Main Changes
+
+- 仅增加create helper与原创建表达式替换，保留14原生绑定、getter/JSON/UUID顺序、忽略结果和原事件/返回语义；新增111focused、112IPC、15组native。
+- 冻结030显式NULL与构造/触发器成本限定已明示；旧测试/公共接口/安全和恢复策略不变，作者错误日志及现场保留。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `818ed99` | refactor(db): 迁移站点创建并保留原生绑定与通知顺序 |
+| `458840c` | refactor(db): 迁移站点创建并保留原生绑定与通知顺序 (#46) |
+
+### Testing
+
+- [OK] 双完整strict/full lint/独立UTC503、首次DB1773/full244文件3846无skip、native93+10+15+15/真实应用48/UI18/build通过，864源码哈希稳定。
+- [OK] 普通hooks和首次推送通过；PR46CI46621173352/squash458840c与PR8CI46623007913全绿，受测树80e80abe一致；D62dirty和全部保留现场不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A6d更新保持NOTGO：保留外层写句柄/内层详情读取、完整spread和13绑定顺序，先做精确compiler/native/plan-cost证明与独立设计评审。
+- 阶段3仍in_progress，PR8draft/base dev，不发布不归档，并发最多3；真实OJ登录态/安装器验收未新增，Tooltip复发先取证。
+
+
+## Session 30: Drizzle站点更新集成验收与剩余站点边界交接
+<!-- trellis-session: v=2 fp=1550a18ad11459cd -->
+
+**Date**: 2026-12-01
+**Task**: Drizzle站点更新集成验收与剩余站点边界交接
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A6d站点更新完成独立与完整本地验收、正常hooks和PR48/PR8集成CI；剩余两条列表和两处seed进入静态研究，未授权实现。
+
+### Main Changes
+
+- 只增加update helper并替换原UPDATE表达式，保留13原生绑定、12目标、完整展开、双连接、准备与JSON顺序、忽略结果和导入事件语义。
+- 首次永久native15/16因测试自身读回污染调用次数失败，精确移动原断言后第二次16/16通过；448/457现场和此前可行性失败554/成功614均保留，业务代码和旧测试不变。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `4347ba279d519487f89c541f38d479c8452bf8be` | refactor(db): 迁移站点更新并保留原生绑定与导入语义 |
+| `b64134ef1b9f1f0fdca249a3729c61dbfc4129d7` | refactor(db): 迁移站点更新并保留原生绑定与导入语义 (#48) |
+
+### Testing
+
+- [OK] 双完整strict/full lint/独立UTC682、首次DB1916/full246文件4036无skip、native93/10/15/15/16和真实应用48/UI18/build通过，869源码保持受测哈希。
+- [OK] 工作4347ba2普通hooks/首次push通过；PR48CI46655560818、squashb64134e树315c33c2一致和PR8CI46657156617全绿；原D62dirty/所有取证及dev/master/v2.0.1不变。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 完成A6e剩余站点静态预检与独立复核；列表nullableID/安全消费者和seed命名对象绑定、OR IGNORE冲突差异需单独设计与精确compiler/native证明，尚未GO。
+- 阶段3仍in_progress、PR8draft/base dev，不发布不归档，并发最多3；真实OJ/安装器未新增验收，Tooltip复发先取证。
+
+
+## Session 31: 站点列表集成验收并自动推进用户脚本点查
+<!-- trellis-session: v=2 fp=83025e3b7a78db0a -->
+
+**Date**: 2026-12-04
+**Task**: 站点列表集成验收并自动推进用户脚本点查
+**Branch**: `codex/drizzle-user-script-detail`
+
+### Summary
+
+PR52原生输入与CI修复、PR51种子原生保留决定、PR53站点列表迁移均通过精确集成门；按维护者持续授权启动A7a点查迁移。
+
+### Main Changes
+
+- A6e UPDATE与A6f INSERT OR IGNORE保留为已接受的原生例外，原始实验与失败证据继续保留。
+- A6g迁移两条站点列表及完整可空读取链路，三界面保留全部行并限制无效动作；PR53已squash为bd64aa4，受测树6b8865ba一致。
+- 维护者授权后续按序实现、独立复核、测试、正常提交、立即推送及绿灯合并后继续下一项；PR8仍draft/base dev，阶段3保持in_progress。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `5c8b548` | fix(ci): 修复安装超时恢复与原生交互中断 (#52) |
+| `fe63cc4` | chore(trellis): 记录内置站点插入保留原生实现的决定 (#51) |
+| `36efdfb` | refactor(db): 迁移站点列表并明确可空身份边界 |
+| `bd64aa4` | refactor(db): 迁移站点列表并明确可空身份边界 (#53) |
+
+### Testing
+
+- [OK] A6g独立完整类型两套/lint/UTC89，实际原生10、全量254文件4147项、UI21、build:check和正常hooks/prepush全部通过。1037源文件稳定，原D工作区62项与HEAD20ee62c保持。
+- [OK] PR52集成47277672200、PR51集成47282850773、PR53特性47289373861及PR8精确合并提交集成47290889425全部通过；手动打包/安装门未声称执行。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7a三条用户脚本点查及legacy包装设计独立GO，实施与永久原生/调用方验证进行中；A7b列表消费者仅提前研究，待A7a集成通过后激活。
+
+
+## Session 32: 用户脚本点查集成验收并推进列表消费者迁移
+<!-- trellis-session: v=2 fp=3f27e0c48707dd90 -->
+
+**Date**: 2026-12-04
+**Task**: 用户脚本点查集成验收并推进列表消费者迁移
+**Branch**: `codex/drizzle-user-script-lists`
+
+### Summary
+
+A7a PR54完成正常本地/远端/合并集成全部门，按持续授权激活A7b完整列表与可空消费者。
+
+### Main Changes
+
+- A7a三条点查和legacy包装用Drizzle原始27列投影，内部身份结果如实nullable；mapper body和string detail/input不变。
+- A7b独立研究、源码评审及7项明确行为条款GO；空行完整保留，执行null-only、首次匹配、导入副本/取消、skipped计数和界面动作分别有界处理。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `fdc7149` | refactor(db): 迁移用户脚本点查并明确可空身份 |
+| `82d44df` | refactor(db): 迁移用户脚本点查并明确可空身份 (#54) |
+
+### Testing
+
+- [OK] 独立完整类型2/lint/UTC121，实际native12，test:all256文件4206项/UI21及build:check通过；1042源文件和14复核文件稳定，原D62项保留。
+- [OK] fdc7149正常hooks、首次push完整test:ci通过但SSH关闭141；同提交单命令保活重试完整hooks通过并上传。PR54CI47300927609、squash82d44df受测树9378f5b一致和PR8精确CI47302591057全通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7b从82d44df创建codex/drizzle-user-script-lists，后端/前端按互斥归属实施，父代理串行原生/执行/UI/全量/构建与Git；PR8继续draft/base dev，阶段3不归档。
+
+
+## Session 33: 用户脚本列表集成验收并启动物理删除迁移
+<!-- trellis-session: v=2 fp=19b99a4a6f080ee7 -->
+
+**Date**: 2026-12-04
+**Task**: 用户脚本列表集成验收并启动物理删除迁移
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7b完整列表/nullable消费者完成本地和远端全部门；按持续授权自动激活A7c单条物理DELETE。
+
+### Main Changes
+
+- 两条Drizzle列表保留raw27/零绑定/原顺序，nullable身份贯通service/runtime/import/update/UI；完整列表保护共享文件。独立复核收紧新增告警名称预览256UTF16并补回归。
+- A7c删除设计和独立复核GO，限定helper和原wrapper表达式，保留原生结果/双changes/四类级联/cleanup顺序；A7d创建仅研究，尚未实施。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `ae4618d` | refactor(scripts): 迁移脚本列表并保护空身份操作 |
+| `2d04b23` | refactor(scripts): 迁移脚本列表并保护空身份操作 (#55) |
+
+### Testing
+
+- [OK] 独立完整2types/lint及UTC275+修正后56通过；actual native9、真实执行GM、宽窄UI2，首轮test:all263文件4305项/UI23和build:check通过。1227非Trellis/45复核包文件稳定，原D62保持。
+- [OK] ae4618d正常hooks/立即push通过；PR55CI47328367555全绿，squash2d04b23匹配受测树9539db91，精确PR8CI47330133203全绿。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- codex/drizzle-user-script-delete从2d04b23激活A7c；父代理串行native/full/build与Git，产品核心和native/caller测试分工实施。PR8仍draft/base dev，阶段3不归档。
+
+
+## Session 34: 用户脚本删除集成验收并推进创建可行性
+<!-- trellis-session: v=2 fp=783e04b0a4b4aa0b -->
+
+**Date**: 2026-12-05
+**Task**: 用户脚本删除集成验收并推进创建可行性
+**Branch**: `codex/drizzle-user-script-create`
+
+### Summary
+
+A7c单条物理删除已通过本地和远端全部门；继续A7d隔离创建候选的实际原生与成本证明。
+
+### Main Changes
+
+- 删除仅新增Drizzle helper和原wrapper initializer/import，原生RunResult、双changes、四类级联及完整NULL引用清理顺序保持。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `d523a0a` | refactor(scripts): 迁移脚本物理删除并验证级联清理 |
+| `64a47e3` | refactor(scripts): 迁移脚本物理删除并验证级联清理 (#56) |
+
+### Testing
+
+- [OK] 独立GO无发现，两套完整类型/lint及UTC274通过；首轮all265文件4392项/全部native-Electron/UI23和build通过，1232源文件/12复核文件及原D62稳定。
+- [OK] 正常提交/立即推送完整hooks通过，PR56CI47502733448全绿，squash64a47e3树4dd04bf与受测树相同，精确PR8CI47503619461全绿。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7d在精确合并提交分支继续隔离证明；首轮180秒native超时证据保留，checkpoint补齐后新库有界重跑与独立评审，产品未激活。PR8仍draft/base dev，阶段3不归档。

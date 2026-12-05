@@ -1,5 +1,5 @@
 export interface EnabledSiteConfig {
-  id: string
+  id: string | null
   domains: string[]
   enabled: boolean
   adapter?: string

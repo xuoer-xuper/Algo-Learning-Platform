@@ -12,7 +12,7 @@ import {
   getAllScripts,
   getScriptById,
   updateScript,
-  type UserScript,
+  type UserScriptRead,
 } from '../../electron/db/repositories/userScriptRepository'
 import {
   getUserScriptUpdateState,
@@ -755,7 +755,7 @@ function runtimeMetadataLines(): string[] {
   ]
 }
 
-function assertRuntimeMetadata(script: UserScript): void {
+function assertRuntimeMetadata(script: UserScriptRead): void {
   assert.deepStrictEqual(JSON.parse(script.include_rules_json), ['https://include.example/*'])
   assert.deepStrictEqual(JSON.parse(script.exclude_rules_json), ['https://example.com/private/*'])
   assert.deepStrictEqual(JSON.parse(script.exclude_match_rules_json), [

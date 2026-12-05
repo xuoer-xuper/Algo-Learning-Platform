@@ -7,11 +7,236 @@
 > Plan and evidence: `.trellis/tasks/archive/2026-09/00-bootstrap-guidelines/research/spec-alignment-plan.md`,
 > `spec-alignment-report.md`, `reinvented-wheels-audit.md`.
 
-Last reviewed: 2026-11-10. Phase 2 PR6/PR7 are merged into `dev` as `d9f5583`/`b74773b`;
-dev CI `42224226176` passed. Phase 2 is archived. The separate release-hardening
-worktree adds bounded DB/config safety helpers and release tooling; its full installer
-and publication acceptance is still pending. Phase 3 Drizzle work is excluded from
-this candidate; these helpers do not complete that phase or move the query layer.
+Last reviewed: 2026-12-05 (A7c integrated; A7d bounded creation implementation GO). Released v2.0.1 at `de89ce4` has passed final validation and
+publication. Phase 3 A0/A1/A2a-A2c remain on the Drizzle branch: schema/client, migration
+coordinator and bounded problem queries are implemented. The current synchronization
+slice combines released durable recovery with Drizzle adoption; independent review,
+206 files/1967 tests, native crash matrices, UI11 and Windows packaged build passed.
+
+Current checkpoint2026-11-29 supersedes the historical A5f HOLD below: reviewed
+awaited recovery cleanup and notes full reads integrated via PR40/squash50e3581,
+then handoff PR41/squashcc5bb64; required feature/PR8CI pass. Native93/app48,
+DB1495/full3365 without conditional skips/UI18/build and original evidence pass.
+A6a detail-only implementation GO follows both full strict type programs,
+actual-native438differentials/9controls/3qualifiedDDL and independent review.
+Only site getSiteById/helper changes; lists/types/credential/import policy stay
+exact. Final local acceptance passes independent UTC254/both types/lint,
+actual native10, full240files3473/native93+10/app48/UI18 and build:check, with
+854stable source hashes. One new source-text test was removed after the unchanged
+architecture guard rejected it; no runtime assertion or old test was weakened.
+Workfe94a4d passes normal hooks/immediate push; PR42CI46260979127 passes,
+squash881d809 retains testedtree469ab9ca and PR8CI46261969655 passes. Handoff
+PR43/fc34a52 and latest PR8CI46264275138 pass. A6b toggle/delete implementation
+GO2026-12-01 follows both complete strict programs and first actual native137/
+controlledseams21/negativecontrols7/qualifiedDDL3 plus independent design review.
+Only the two mutations and explicit-handle helper are approved; native3/1binds,
+SQL builtin0, clocks/results/events/FK stay exact. Permanent implementation and
+independent UTC289/both complete types/full lint pass. First actual native15,
+DB51files1662, full242files3623 without skips/UI18 and build:check pass on859
+stable source hashes. Work602d1bb passes normal hooks/immediatepush;
+PR44CI46585702241/squashb5307b3 preserves testedtreea40871b5 and
+PR8CI46587063065 passes. HandoffPR45/squash1d9b093 and latestPR8CI46593483535
+pass. A6c create-only implementation GO2026-12-01 follows complete strict2,
+first actualnative219/controlled56/unsafe11/qualifiedDDL6 and independent review.
+Exact eager14bind factory/order/result/callers and frozen030 explicitNULL/cost
+qualifications are in drizzle-site-create.md. Permanent111focused/112IPC/native15
+and independent fulltypes/lint/UTC503 pass. First DB1773/full244files3846 without
+skips/native93+10+15+15/app48/UI18/build pass on864stable source hashes. Normal
+hooks/immediatepush pass for work818ed99; PR46CI46621173352/squash458840c
+preserves testedtree80e80abe and PR8CI46623007913 passes. A6d update-only static
+research was NOTGO pending exact strict/native/plan-cost/design proof. Current
+A6d bounded implementation GO follows strict2/Git provenance/native255/
+controlled36/unsafe17/DDL6 and independent review; first harness FAIL is retained
+separately from corrected PASS. Exact scope/cost/frozen030 qualifications are in
+drizzle-site-update.md. Permanent143focused/47IPC/native16, independent strict2/
+full lint/UTC682, first DB1916/full246files4036 without skips/app48/UI18/build
+pass. First native harness observation failure is retained separately from its
+exact assertion-order correction and second pass;869source hashes remain exact
+with only that approved new-test move. Work4347ba2 passes normal hooks/immediate
+push, PR48CI46655560818 and squashb64134e preserve testedtree315c33c2 exactly;
+PR8CI46657156617 passes. A6d did not change the lists or either seed statement.
+No release or phase closure.
+
+**A6e decision (2026-12-02): retain the native SQLite UPDATE in `seedBuiltinSites()`;
+this statement is not pending migration.** The isolated PR #49 comparison matched
+the seven-site behavior, but the Drizzle candidate changed named-object binding
+to eight positional arguments and cost more to prepare. The maintainer accepted
+retention after independent review; no product code or binding exception was
+needed. A6f separately resolves the seed INSERT below. The two nullable-ID lists were pending at this checkpoint and are now accepted
+under A6g below; never convert null to undefined to broaden a credential lookup.
+See the [experiment](../../tasks/09-17-phase-3-main-process/research/a6e-seed-experiment.md)
+and [independent review](../../tasks/09-17-phase-3-main-process/research/a6e-seed-experiment-review.md).
+
+**A6f decision (accepted 2026-12-02, recorded 2026-12-03): retain the native
+INSERT OR IGNORE in `seedBuiltinSites()`; this statement is not pending migration.**
+The maintainer accepted the independently reviewed recommendation. Normal seven-site
+results match, but tested artificial NOT NULL inputs and diagnostic CHECK/trigger
+cases distinguish OR IGNORE from DO NOTHING. The actual builder also changes
+column omission. These experiments do not imply failures with normal seed data.
+See [Native Builtin Site Seeding](./drizzle-site-seeding.md) for the exact retained
+contract and evidence links. No seeding product change is required. A6g below
+closes both site lists; the remaining phase 3 work stays open.
+
+**2026-12-04 integration checkpoint:** CI/native input recovery PR52 merged as
+`5c8b548` after feature CI47129128148, followed by passing PR8 CI47277672200.
+A6f retention record PR51 merged as `fe63cc4` after feature CI47281108495;
+the exact merged head passed PR8 CI47282850773 (core7m13s, renderer2m36s).
+Both squash trees equal their reviewed, tested feature trees. The two automatic
+jobs passed; manual packaging/full/isolated-upgrade jobs were not requested.
+
+**A6g integrated:** both list queries share a nullable read DTO and bounded
+consumer corrections across credentials, parser, script runtime and three
+renderer views. The independent design review supports implementation under the
+maintainer's standing progression authorization. See
+[Drizzle Site Lists](./drizzle-site-lists.md). Original query order, raw16/mapped13
+shape, literal enabled predicate and zero native bindings remain requirements.
+Independent full types/lint and UTC89 pass. Parent actual native10, full254files/
+4147tests, UI21 and build:check pass, with1037 stable source hashes and original
+D workspace preservation. First new-test fixture failures remain recorded in
+the [acceptance record](../../tasks/09-17-phase-3-main-process/a6g-verification-2026-12-04.md).
+Work36efdfb passed normal hooks/push; PR53 CI47289373861 passed, squashbd64aa4
+preserved testedtree6b8865ba, and exact PR8 integrationCI47290889425 passed.
+A7a point reads pass independent review, full2types/lint/UTC121, actual native12,
+full256files4206tests/UI21 and build:check on1042 stable source files. Workfdc7149 passed normal hooks; first SSH141 push was retained, same-commit
+keepalive retry passed hooks and uploaded. PR54 CI47300927609 and squash82d44df
+retain testedtree9378f5b; exact PR8CI47302591057 passes. A7b lists/consumer design
+is independently GO; implementation passes complete2types/lint, focused UTC275
+plus post-warning-fix56, actual native9/runtimeGM/UI2, full263files4305tests/UI23
+and build:check. One bounded-warning issue was fixed; initial fixture/locator
+diagnostics remain retained.1227 non-Trellis and45 reviewed package file hashes
+are stable, originalD62 unchanged. Workae4618d passed normal hooks/immediate
+push; PR55CI47328367555 passed, squash2d04b23 matched testedtree9539db91 and
+exact PR8CI47330133203 passed. A7c physical-delete-only design/review/spec were
+GO and implementation started on codex/drizzle-user-script-delete from that
+integrated commit. A7c frozen implementation passes focused52, actual native12,
+registeredIPC35, complete2types/lint and relatedUTC210. Independent full review
+GO on2026-12-05 has no findings; resumed complete2types/lint pass and prior
+UTC17files274 pass is retained, with1232stable/12reviewed source files. First
+full265files4392tests/allnative-Electron/UI23 and build:check pass on2026-12-05.
+Workd523a0a passed normal hooks/immediatepush; PR56CI47502733448 passes,
+squash64a47e3 retains testedtree4dd04bf and exactPR8CI47503619461 passes.
+A7c is accepted. A7d exact candidate passes complete strict2/source provenance,
+actual native96/controlled32/negative12/qualifiedDDL4 with239closed handles and
+independent final feasibility review. Parent accepts disclosed non-hot-path
+construction/coroutine/trigger-spool overhead and activates bounded permanent
+implementation; DELETE-journal/autocommit timings do not measure appWAL/installer
+transactions. Permanent focused108/actualinstaller-IPC32 and actualnative14/143closed
+pass; independent full reviewGO fixes only newnative primary-conflict isolation,
+complete2types/lint/combinedUTC432 and correctednative14 pass. Parent froze1237
+nonTrellis/12reviewed packagefiles. First all267files4532tests/allnative-Electron/
+UI23 and build:check pass; exact314CRLF-to-LF normalization was independently
+verified after all and before build, preserving original manifests. Normal hooks/
+push/feature/testedmerge/exactintegration gates remain pending. Other writes stay separate; Phase3 stays open and PR8
+remains draft/base dev.
+
+PR15 merge317cd9f preserves release ancestry; PR15 and PR8 CI passed. This
+unpublished build is not v2.0.1. A2d deletion passed local differential/native/full gates
+and build check; PR16 squash85b95dc merged into Drizzle with PR16 CI44049450301 and
+PR8 integration CI44505395427 green. PR8 remains draft against dev.
+A2e converts only the recent-visit omnibox candidate CTE, retaining the first pipeline
+and nullable-ID policy. Independent review, full2038/UI11/native19 and build check
+passed; PR17 squash0927213, PR17 CI44521575932 and PR8 CI44522362714 passed. Other queries and
+main-process layout work remain separate later slices.
+A2f completes detail/visits and the first omnibox candidate pipeline, with explicit
+nullable output IDs rather than filtering/casts. Independent review, full2104/UI11/
+native22 and build check passed; PR19CI44657463867 passed and squash2112734
+merged into Drizzle; PR8CI44658098990 passed. Integration evidence is in phase3's
+`a2f-verification-2026-11-20.md`.
+A2g finishes the remaining recent problem query and the reviewed invalid-ID action
+policy: retain all rows/site navigation, disable only notes/detail with visible
+accessible explanation and share the unchanged route predicate. Native LIMIT and
+nullable recent output are preserved; detail ID stays string. Independent review,
+full2157/UI14/native23 and build check passed; PR21CI44675893865 and squash6c42a38
+merged into Drizzle, then PR8CI44676609924 passed.
+Evidence: phase3 `a2g-verification-2026-11-20.md`.
+A3a converts all4 submission reads, preserving full raw rows/native limits and
+correcting read-only nullable timeline IDs. Independent review, full2204/UI14/
+native26 and build check passed; PR22CI44680385928 green, squash001e23a into
+Drizzle and PR8CI44681049295 green. A3b1 upsert passes full2244/UI14/native30/
+build and independent review with explicit frozen030 scope/argument ordering;
+PR23CI44684516349 green, squash1a39af0 into Drizzle and PR8CI44685222637 green.
+A3b2 first-AC passes independent review/full2321/UI14/native36/build and UTC/
+NewYork77 each; PR24CI44691480140, squashfa13260 and PR8CI44692300627 green.
+All submission queries/writes are converted. A4a basic reads pass independent
+review, corrected DB677/native40, full2364/UI14 and build; PR25CI44725568294,
+squashac7478d and PR8CI44728103063 passed. Transient prepush rename EPERM has
+no proven cause; isolated3x49 and normal fullhook retry pass, no source workaround.
+A4b1 daily reads/nullable outputs/ordinal charts and a bounded router lifecycle
+fix pass independent review/full2490/native44/UI16/build with808stable hashes.
+Work66760b6 passed normal hooks; PR26CI45606492783 passed, squash4d60368 has
+the same tested tree, and PR8CI45608688612 passed. A4b2 streak implementation
+starts from that integrated base. A4b2 local gates pass DB854/native48,
+full219files2568/UI16 and build:check with810 stable source hashes. Independent
+review has no findings/fixes. Workc45e86f/PR27CI45955883109/squash93c0df2 and
+PR8CI45958456569 pass with identical tested tree. Initial prepush daily Tooltip
+incident has no established root; preserved evidence, bounded diagnostics and
+one unchanged fullhook retry passed, without a code workaround. A4c four insight
+lists and bounded nullable-output/row-key contracts pass independent review,
+DB985/native52, full223files2728/UI16 and build with815 stable source hashes.
+Two new native-test assertions were corrected; no production review fix was
+needed. Work54f0c25 passes normal hooks; PR28CI45978229533/squashaacbff0 and
+PR8CI45979282462 pass with identical tested tree. A4d runtime-only recompute
+passes independent review, DB41files1046/native60, full225files2789/UI16 and
+build; all819 source hashes stay stable. The unchanged warmed benchmark is
+0.97ms<50ms. Historical paths/bytes remain frozen, with a separate later R2
+relocation gate. Work78f33b9 passes normal hooks/immediate push;
+PR29CI45989652010/squashfb0dd45 and PR8CI45991420238 pass with the same tested
+tree. A5a notes research/precheck is accepted in governing artifacts after
+handoff PR30/squash299b0e3 and PR8CI45994240435. Only four explicit-handle
+file-path reads are converted with original service tails and8otherSQL unchanged.
+Independent review/focused164, DB42files1109/native65/realapp21, full226files2852/
+UI16 and build pass on2026-11-28;823source hashes stable. The test runner uses
+notes-only split ESM and parent-owned cleanup after actual child exit. Work0e4054a
+passes normal hooks/immediatepush; PR31CI46099297905/squasheafbed7 and
+PR8CI46099803141 pass, with identical tested tree. Handoff PR32CI46100897809/
+squash41ef2e6 and PR8CI46101370107 pass. A5b title/type independent precheck
+is accepted in governing artifacts; parent GO2026-11-28 authorizes only the two
+explicit-handle metadata UPDATEs with raw placeholders/native result semantics.
+Independent review fixes two test typings only; both types/lint/UTC261,
+DB43files1206/native71/realapp32, full227files2949/UI16 and build pass.
+All826source/57protected hashes are stable. Work8a32133 normal hooks/immediate
+push, PR33CI46105693154/squash26be448 and PR8CI46106465603 pass with identical
+tested tree. A5c DELETE-only6-to5 local acceptance passes independentUTC309/
+both types/lint, DB44files1254/native75/realapp34, full228files2997/UI16/build.
+All829source hashes stable;59protected exact+1approved A5a observer qualifier
+correction. Workdbc50d7 normal hooks/immediatepush, PR34CI46108945322/
+squashf1a5d5d and PR8CI46109392717 pass with identical tested tree.
+A5c handoff PR35/squash48ba2c0 and PR8CI46110868010 pass. A5d parent GO accepts
+the independently reviewed public scalar-CTE content UPDATE, backed by actual
+native92 feasibility checks, preserving raw4binds/file-first catch/ignored result
+and legacy successful-zero notification. Exactly two fixed-prefix test observer
+additions are approved without weaker assertions. Independent review has no
+findings/fixes; both types/lint/UTC352, DB45files1297/native81/realapp36,
+full229files3040/UI16 and build pass first run. All832source hashes and63original
+protected hashes (62exact+1precise exception file) remain stable. Work640c557
+passes normal hooks/immediatepush; PR36CI46131000311/squashf169848 and
+PR8CI46131596412 pass with identical tested tree. Handoff PR37/squash4fe73b3
+and PR8CI46133166016 pass. A5e create-only implementation GO accepts actual
+native197/zero differences, corrected aliasedNULL strict candidate and independent
+review. Eager preparation preserves nine binds and all three input getter stages;
+frozen030 ten-column/default and create-specific IGNORE0 qualifications are
+explicit, with measured trigger spool/cost disclosed. Independent implementation
+review fixes only a test getter annotation; both full types/lint/UTC439 pass.
+DB46files1372/native88/realapp44, full231files3127/UI16 and build pass first run;
+836source and66protected originals preserved. Work8e02ad3 normal hooks/immediate
+push, PR38CI46152514921/squashf27cb67 and PR8CI46153057040 pass with identical
+testedtree3129dc17. Three full reads/types/UI remain separately reviewed work;
+A5f preliminary NOTGO is superseded2026-11-29 by actual-native241 checks/230
+zero-difference operations and independent final design review. Parent GO on
+handoff4c5e346 approves all3 raw reads, read/create type split, bounded NoteList
+actions/keys/labels/keyboard, private nullable batch/path and precise observer/
+type/schema exceptions. Frozen030 damaged-projection-column qualification is
+explicit. Implementation and independent review now pass (UTC730/both types/lint),
+with the corrected Unicode code-point action policy matching unchanged Zod.
+Native93/realapp48, DB48files1462, notesUI2 and build pass;846source hashes stable.
+Integration is ON HOLD: the second full gate reaches unchanged production
+recovery cleanup ENOTEMPTY; its failed synthetic fixture remains untouched.
+One fresh4case diagnostic pass is not a fix. A separately approved bounded
+recovery-cleanup prerequisite is required; no commit/push/merge yet. Full global
+and integration acceptance remain pending, including the final complete UI gate.
+Later domain/layout work remains incomplete.
+See phase3 a3a/a3b1/a3b2 verification artifacts; PR8 stays draft.
+
 
 ---
 
@@ -28,7 +253,7 @@ this candidate; these helpers do not complete that phase or move the query layer
 | TypeScript | 7.0.2, babel eslint parser, no path alias | 6.0.3 (last stable before 6.1; fallback 5.9.3), typescript-eslint, `@shared` alias in tsconfig + vite + vitest | 0.3, 0.4, 0.8 |
 | Formatting | `.editorconfig` only | prettier + `.editorconfig` | 0.5 |
 | Commit gates | none locally | husky + commitlint + lint-staged | 0.6 |
-| Versioning | Candidate tooling separates prepare/build/check/draft/verify/publish, refuses automatic bump/commit/upload and verifies source/merge/assets/evidence. Publication is paused; final installer/manual/CI acceptance remains pending. Historical tag/CHANGELOG inconsistencies remain. | Prepared version/changelog then annotated master merge tag; version by declared compatibility contracts, not internal migration alone; independently verified upgrade/recovery gates | 0.10, 6.3; `11-08-release-upgrade-safety` |
+| Versioning | Candidate tooling separates prepare/build/check/draft/verify/publish, refuses automatic bump/commit/upload and verifies source/merge/assets/evidence. v2.0.1 is public and verified at master merge `de89ce4`; later versions need renewed explicit source, safety, installer and publication gates. Historical tag/CHANGELOG inconsistencies remain. | Prepared version/changelog then annotated master merge tag; version by declared compatibility contracts, not internal migration alone; independently verified upgrade/recovery gates | 0.10, 6.3; `11-08-release-upgrade-safety` |
 
 ## Infrastructure libraries
 
@@ -38,7 +263,7 @@ this candidate; these helpers do not complete that phase or move the query layer
 | Logging | ✅ 1.1（2026-11-01）：**electron-log 5.4.4**，`logger.scope()` + 脱敏 hook（原 regex 全量迁移 + `cookie=`）；RUN_AS_NODE 下文件 transport 关闭 | 同左 | 1.2 |
 | Config | ✅ 1.1（2026-11-01）：**electron-store 12**（原子存储层）+ zod 单层校验（`.default()`/`.catch()` 取代 normalizers）；conf 16 的 schema 校验会"坏文件即拒启"，与不清空红线冲突——故 schema 不传给 electron-store | 同左 | 1.3 |
 | Dev/prod isolation | ✅ 1.1（2026-11-01）：`envSetup.ts` 为 main.ts 首个 import（架构守卫强制），非打包且无冒烟 env 时 userData 加 `-dev`；冒烟覆盖优先 | 同左 | 1.3 |
-| Database | better-sqlite3 with repositories and frozen migrations 001-030. Candidate safety helpers in `src/main/db/` and `src/main/services/backup/lib/` verify ledgers, backups, durable attempts and explicit recovery; legacy connection/backup adapters retain lifecycle ownership. No Drizzle is included in this candidate. | **Drizzle ORM** schema + `drizzle-kit` migrations; 001-030 baseline; preserve backup safety | 3.1; `11-08-release-upgrade-safety` |
+| Database | Drizzle0.45.4/Kit0.31.11 schema/client and trusted legacy/baseline coordinator; released2.0.1 recovery synchronized with preserved ancestry. Problem/submission/stats and all notes queries are integrated, including A5f full reads and separately approved awaited recovery cleanup through PR40/50e3581 and PR41/cc5bb64. A6a site detail integrates through PR42/881d809; A6b toggle/delete through PR44/b5307b3; A6c creation through PR46/458840c; A6d update through PR48/b64134e with independent/native/full4036/UI18/build, normal hooks and required feature/PR8 CI green. A6e/A6f: builtin seed UPDATE and INSERT OR IGNORE deliberately remain native. A6g lists and nullable consumers integrated through PR53/bd64aa4, full4147/UI21 and exact PR8 CI47290889425 pass. A7a point reads integrated PR54/82d44df. A7b lists/consumers integrated PR55/2d04b23 with exactCI47330133203 green, full4305/UI23/build and stable1227source hashes; A7c deletion integrated PR56/64a47e3 with exactCI47503619461, full4392/UI23/build and stable1232source hashes. A7d creation has bounded implementation GO after native96/32seams/12controls/4DDL and independent evidence/cost review; final permanent acceptance is pending. | Frozen historical branch; remaining user-script writes/child reads, other domains and layout | 3.1; archived release-upgrade-safety |
 | Timestamps | R5: 82 INTEGER Unix-ms columns, numeric live writers/IPC/shared schemas, display-only Intl; strict history-derived local/UTC+8/SQLite `.0` conversion. Reconstructed 21/24/29 and isolated actual 24/29 copies pass; original user DBs unchanged. | Numeric timestamp target reached; future Drizzle uses timestamp_ms. See `unix-millisecond-time.md`. | 2.5 |
 | Result shape | ✅ 1.1（2026-11-01）：20 处真正的 IPC 返回统一为 `createOutputSchema()` 判别联合（6 个封闭 `code`）；34 处 `{ok:}` 经复核确认是内部校验器/运行时协议形状、不跨 IPC 边界，不转换 | 同左 | 1.4 |
 | Event bus | 9 hand-written `Set<callback>` buses + 3 `EventEmitter` | typed `EventEmitter` wrapper | 3.6 |

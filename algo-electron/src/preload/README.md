@@ -22,6 +22,7 @@
   - `InputOf<S>`：单对象通道的参数类型从 `../shared/types/ipc/*` 的 zod schema 推导
     （type-only import，运行时零开销）。
   - `browserLayout`：唯一的非函数成员，`main.tsx` 同步读取的布局常量。
+  - `scripts.getAll` 与 `scripts.checkUpdates` 的共享输出类型保留可空读取 ID；只有批量检查的 skipped 项可由生产逻辑返回 NULL。保存／启停／删除／取码／编辑输入与成功结果仍为字符串，不增加调用或运行时输出解析。
 
 ## 3. 边界规则
 
