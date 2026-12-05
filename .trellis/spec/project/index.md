@@ -47,6 +47,7 @@ which today.
 | [drizzle-user-script-detail.md](./drizzle-user-script-detail.md) | A7a raw27 point reads, nullable identity output and unchanged string detail contract | Before user-script point lookup changes |
 | [drizzle-user-script-lists.md](./drizzle-user-script-lists.md) | A7b full nullable lists, runtime/import/update boundaries and guarded UI actions | After A7a integration, before list consumer changes |
 | [drizzle-user-script-delete.md](./drizzle-user-script-delete.md) | A7c physical one-bind deletion, native result/cascades and unchanged file-reference ordering | After A7b integration, before parent deletion changes |
+| [drizzle-user-script-create.md](./drizzle-user-script-create.md) | A7d eager 26-bind/27-column creation, getter/result/event preservation and installer cleanup boundaries | After A7c integration and exact feasibility GO, before creation changes |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |

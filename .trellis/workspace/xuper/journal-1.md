@@ -1203,3 +1203,39 @@ A7b完整列表/nullable消费者完成本地和远端全部门；按持续授�
 ### Next Steps
 
 - codex/drizzle-user-script-delete从2d04b23激活A7c；父代理串行native/full/build与Git，产品核心和native/caller测试分工实施。PR8仍draft/base dev，阶段3不归档。
+
+
+## Session 34: 用户脚本删除集成验收并推进创建可行性
+<!-- trellis-session: v=2 fp=783e04b0a4b4aa0b -->
+
+**Date**: 2026-12-05
+**Task**: 用户脚本删除集成验收并推进创建可行性
+**Branch**: `codex/drizzle-user-script-create`
+
+### Summary
+
+A7c单条物理删除已通过本地和远端全部门；继续A7d隔离创建候选的实际原生与成本证明。
+
+### Main Changes
+
+- 删除仅新增Drizzle helper和原wrapper initializer/import，原生RunResult、双changes、四类级联及完整NULL引用清理顺序保持。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `d523a0a` | refactor(scripts): 迁移脚本物理删除并验证级联清理 |
+| `64a47e3` | refactor(scripts): 迁移脚本物理删除并验证级联清理 (#56) |
+
+### Testing
+
+- [OK] 独立GO无发现，两套完整类型/lint及UTC274通过；首轮all265文件4392项/全部native-Electron/UI23和build通过，1232源文件/12复核文件及原D62稳定。
+- [OK] 正常提交/立即推送完整hooks通过，PR56CI47502733448全绿，squash64a47e3树4dd04bf与受测树相同，精确PR8CI47503619461全绿。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7d在精确合并提交分支继续隔离证明；首轮180秒native超时证据保留，checkpoint补齐后新库有界重跑与独立评审，产品未激活。PR8仍draft/base dev，阶段3不归档。

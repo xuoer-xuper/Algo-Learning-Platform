@@ -27,9 +27,21 @@
 - [x] A7b特性CI47328367555／squash2d04b23受测树9539db91／精确集成CI47330133203全通过，从该提交创建codex/drizzle-user-script-delete，已冻结原SQL／wrapper Git来源。
 - [x] 实施与新增独立 focused52／actual native12／registered caller35通过，完整类型两套／lint和新旧UTC210通过；保持其他父子写入／查询／公共类型／输入／UI，原SQL／wrapper Git来源及7处既有文件差异边界核验通过，原D62保持。
 - [x] 12-05独立完整复核GO无发现，完整类型两套／lint及UTC17文件274项通过；父代理首轮all265文件4392项、全部native/Electron/UI23及build:check通过，1232源文件与12复核文件稳定。
-- [ ] 正常 hooks／立即 push／feature CI／受测 squash 树／精确 integration CI。
+- [x] workd523a0a正常hooks／立即push，PR56CI47502733448通过；squash64a47e3与受测树4dd04bf一致，精确PR8CI47503619461通过。自动创建codex/drizzle-user-script-create，继续A7d可行性证明。
 
-最多三个活跃代理，无递归派发。核心实施代理拥有helper／wrapper／oracle／focused，新原生与调用方测试由第二实施代理负责；父代理拥有runner／规范／文档和串行实际原生／全量／构建及Git。本批本地验收已完成，远端特性及精确集成门待完成。
+最多三个活跃代理，无递归派发。核心实施代理拥有helper／wrapper／oracle／focused，新原生与调用方测试由第二实施代理负责；父代理拥有runner／规范／文档和串行实际原生／全量／构建及Git。本批本地及远端特性／精确集成验收均完成。
+
+## A7d 用户脚本创建计划（2026-12-05 实施 GO）
+
+- [x] 创建原语义与真实installer研究、独立FEASIBILITY GO；隔离候选／独立oracle、完整严格两套编译、typed lint和Git/AST来源通过。
+- [x] 前序A7c精确合并64a47e3与集成CI47503619461通过，在codex/drizzle-user-script-create推进。
+- [x] 第二次实际Electron187.5秒完成native96／seam32／control12／DDL4，239连接全关；small／4MiB／8MiB、EXPLAIN与源哈希证据完整。首轮180秒超时和finally日志诊断保留，不计为通过。
+- [x] 独立最终候选／证据／成本评审GO；父代理接受有界成本、固化创建与事件窄例外规范并激活永久实施。
+- [x] 新helper、原wrapper最小替换与独立oracle冻结；focused108／旧UTC20文件292通过；首次actualnative14组／143连接关闭、真实installer／registeredIPC32项通过。独立完整复核进行中。
+- [x] 独立全范围GO，完整类型两套／lint／UTC432通过；唯一新测试PRIMARYKEY隔离修正后的native14通过。首轮all267文件4532项／UI23及build通过，1237源／12复核文件稳定（唯一独立确认的CRLF→LF转换记录保留），1232基线／原D62保持。
+- [ ] 正常hooks／立即push／特性CI、squash受测树一致与精确PR8集成CI通过，再推进下项。
+
+最多三个活跃代理，无递归。核心代理与native/caller代理文件互斥；父代理拥有runner／规范／文档／Git，保持旧测试和全部其他产品。永久测试必须区分真实COMMIT与callback失败，捕获guarded listener观察后在外断言，证明new/reused/source清理和两种IGNORE结果。无发版或阶段归档。
 
 ## A6g 站点列表执行边界（2026-12-04）
 

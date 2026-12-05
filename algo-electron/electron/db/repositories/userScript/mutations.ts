@@ -4,6 +4,7 @@ import { nowMillis } from '../../../shared/time'
 import type { UserScriptUpdateInput, UserScriptWriteInput } from './types'
 import { emitDataChanged, withDataChangeTransaction } from '../../../shared/dataEvents'
 import { deleteUserScriptRow } from './delete'
+import { prepareCreateUserScriptInsert } from './create'
 
 export function createScript(data: UserScriptWriteInput): string {
   const db = getDb()
@@ -13,53 +14,33 @@ export function createScript(data: UserScriptWriteInput): string {
   const identityName = data.identity_name ?? data.name
   const autoUpdateEnabled = data.auto_update_enabled ?? namespace?.startsWith('local:') !== true
 
-  db.prepare(
-    `
-    INSERT INTO user_scripts (
-      id, name, namespace, identity_name, description, version,
-      match_urls_json, include_rules_json, exclude_rules_json,
-      exclude_match_rules_json, grant_json, connect_json, noframes,
-      run_at, update_url, download_url, last_install_url,
-      antifeature_json, icon_url, code, file_path, site_ids_json, enabled,
-      auto_update_enabled, created_at, updated_at, deleted_at
-    )
-    VALUES (
-      ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?,
-      ?, ?, ?,
-      NULL
-    )
-  `,
-  ).run(
+  prepareCreateUserScriptInsert(db).run({
     id,
-    data.name,
+    name: data.name,
     namespace,
     identityName,
-    data.description,
-    data.version,
-    data.match_urls_json,
-    data.include_rules_json ?? '[]',
-    data.exclude_rules_json ?? '[]',
-    data.exclude_match_rules_json ?? '[]',
-    data.grant_json ?? '[]',
-    data.connect_json ?? '[]',
-    data.noframes ? 1 : 0,
-    data.run_at ?? 'document-idle',
-    data.update_url ?? null,
-    data.download_url ?? null,
-    data.last_install_url ?? null,
-    data.antifeature_json ?? '[]',
-    data.icon_url ?? null,
-    data.code,
-    data.file_path || null,
-    data.site_ids_json || null,
-    data.enabled ? 1 : 0,
-    autoUpdateEnabled ? 1 : 0,
+    description: data.description,
+    version: data.version,
+    matchUrlsJson: data.match_urls_json,
+    includeRulesJson: data.include_rules_json ?? '[]',
+    excludeRulesJson: data.exclude_rules_json ?? '[]',
+    excludeMatchRulesJson: data.exclude_match_rules_json ?? '[]',
+    grantJson: data.grant_json ?? '[]',
+    connectJson: data.connect_json ?? '[]',
+    noframes: data.noframes ? 1 : 0,
+    runAt: data.run_at ?? 'document-idle',
+    updateUrl: data.update_url ?? null,
+    downloadUrl: data.download_url ?? null,
+    lastInstallUrl: data.last_install_url ?? null,
+    antifeatureJson: data.antifeature_json ?? '[]',
+    iconUrl: data.icon_url ?? null,
+    code: data.code,
+    filePath: data.file_path || null,
+    siteIdsJson: data.site_ids_json || null,
+    enabled: data.enabled ? 1 : 0,
+    autoUpdateEnabled: autoUpdateEnabled ? 1 : 0,
     now,
-    now,
-  )
+  })
   emitDataChanged(['scripts'])
   return id
 }
