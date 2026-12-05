@@ -18,6 +18,7 @@
 - `delete.ts`: physical Drizzle deletion on the existing handle, with one raw
   ID binding and the unchanged native result. The mutation wrapper retains its
   two independent changes checks and scripts notification between them.
+- `create.ts`：在既有连接上提前准备公共单行 CTE 与 INSERT SELECT，按原顺序绑定二十六个原始值并写入二十七列；`deleted_at` 使用 SQL NULL，两个时间参数复用捕获的数值。
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -59,6 +60,10 @@ UUID, transaction or file operation. The existing IPC active lookup and managed
 path calculation precede database deletion; full-list reference checks and any
 file unlink follow it. Active null-ID survivors still protect shared files.
 
+创建保留取库、UUID、时钟、namespace／identity／自动更新推导和准备语句之后的字段求值顺序。helper 返回原生结果；`createScript` 忽略该结果，每次 run 未抛错时通知 scripts 并返回捕获的 UUID，包括诊断 trigger IGNORE 未插入父行的情况。真实 installer 继续先准备文件，在既有事务中创建父行、资源与更新状态；失败时按原规则区分新文件、复用文件和源文件。没有增加存在性检查、补偿或事务。
+
+创建等价限定于 frozen030 及已记录的有限 DDL 诊断。新查询增加构造和 coroutine 成本；带 trigger 时执行计划包含二十七列临时记录。隔离 DELETE-journal/autocommit 测量不代表生产 WAL 安装事务的端到端性能，详见 Trellis 创建规范和可行性报告。
+
 Projection compatibility covers the frozen030 27-column table. Externally added,
 missing or reordered columns can change shape/order or preparation errors compared
 with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered.
@@ -82,6 +87,14 @@ npx vitest run tests/db/user-script-delete.test.ts
 
 The separate native and registered-IPC delete suites verify cascades, transaction
 notification boundaries and managed-file cleanup through the normal test runner.
+
+创建回归使用独立冻结的原 SQL／完整 wrapper，以及真实 installer 和已注册 IPC：
+
+```powershell
+npx vitest run tests/db/user-script-create.test.ts tests/ipc/user-script-create-callers.test.ts
+```
+
+`pnpm test:db` 和 `pnpm test:all` 串行执行创建的实际 Electron 原生套件；专用 native 文件从 Vitest 精确排除。
 
 ```powershell
 cd algo-electron

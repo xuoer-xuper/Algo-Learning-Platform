@@ -10,6 +10,8 @@
 - `user-script-list-native.test.ts`：DB/all runner 串行执行的实际 Electron 列表差分，验证原生绑定、原始标量、严格布尔、事务／只读／连接行为与显式投影范围；从普通 Vitest 精确排除。
 - `user-script-delete.test.ts` / `user-script-delete-oracle.ts`：独立冻结原物理 DELETE 和完整 wrapper，对照单个原始绑定、原生结果、两次 changes 读取、错误与通知顺序。
 - `user-script-delete-native.test.ts`：实际 Electron 验证物理墓碑删除、四类外键级联、触发器、只读／事务／真正 COMMIT 失败与连接行为；由 DB/all runner 串行执行，Vitest 精确排除。
+- `user-script-create.test.ts` / `user-script-create-oracle.ts`：创建对照独立原 SQL／完整 wrapper，检查二十六个原始绑定、二十七列、提前准备与 getter 顺序、默认值、原生结果和 IGNORE 通知／返回身份。
+- `user-script-create-native.test.ts`：实际 Electron 验证创建的原生约束、绑定顺序、重复身份保留子记录、trigger、实际 COMMIT／嵌套通知和连接行为；新建隔离样本并保留失败证据，由 DB/all runner 串行执行，Vitest 精确排除。
 - `user-script-detail-reads.test.ts` / `user-script-detail-oracle.ts`：用户脚本三条点查与 legacy 包装函数对照独立原 SQL／mapper，覆盖二十七列和键顺序、原始时间、严格布尔、可空身份、精确 namespace 分支与参数、错误及按 ID 存储身份不变量。
 - `user-script-detail-callers.test.ts`：代码查看、外部编辑、删除和更新服务的点查调用边界回归；列表和公共字符串输入规则不随点查迁移改变。
 - `user-script-detail-native.test.ts`：DB/all runner 串行执行的真实 Electron 原生点查差分，使用新建合成临时库，覆盖原生绑定、只读、事务／连接生命周期与 frozen030 显式投影限定；从 Vitest 精确排除。

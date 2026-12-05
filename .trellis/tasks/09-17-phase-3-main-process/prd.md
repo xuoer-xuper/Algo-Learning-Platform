@@ -26,6 +26,10 @@
 
 本批仅迁移 `deleteScript` 的一条物理 DELETE。保持单个原始绑定、原生结果对象、两次独立 changes 读取与中间 scripts 通知，保留直接删除墓碑、四类 SQLite 级联及既有事务／提交失败语义。IPC 的路径计算、数据库删除／通知、完整活动列表引用、unlink 与刷新顺序保持；空 ID 幸存行仍保护共享文件。新 helper 和一个 initializer/import 为产品边界，toggle／动态更新及其他写入不在本批。独立源码设计已 GO，A7b 精确合并2d04b23的集成CI47330133203通过，现激活实施。
 
+### A7d：用户脚本创建（2026-12-05 可行性与独立证据复核通过，实施 GO）
+
+A7c已通过PR56／squash64a47e3／精确CI47503619461验收。实际Electron96组原生／32接缝／12负对照／4限定DDL全部通过，239连接关闭，完整严格类型两套和来源核验通过；独立证据复核支持有界实施，父代理接受已披露的构造／trigger spool成本。仅新增create.ts helper并替换createScript原prepare/run表达式和import，以eager公共CTE保留26原始绑定及27目标列、原getDb／UUID／clock／getter顺序、忽略原生结果与无条件通知／返回ID。installer事务／文件准备与清理、其他写入及公共输入保持。执行合同见project/drizzle-user-script-create.md；真实installer／registeredIPC的parent、child、实际COMMIT失败及new/reused/source文件区别和两种IGNORE结果是永久验收门。有限DELETE-journal/autocommit测量不代表生产WAL事务端到端性能。
+
 > **2026-11-07 启动评审**：阶段2已合入dev并归档。当前schema为25表（24个应用表和迁移
 > 台账）、82个INTEGER时间列；旧计数只作历史估计。新基础代码位于`src/main/db/`，既有
 > `electron/`生命周期与repository暂留原位，不同时做目录迁移。用户已授权继续后续阶段。

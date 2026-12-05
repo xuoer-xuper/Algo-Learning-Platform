@@ -13,7 +13,9 @@ Local acceptance on2026-12-05: independent implementation GO with no findings,
 complete production/test types and full lint, UTC17files274tests; parent first
 actual native12, full265files4392tests/allnative-Electron/UI23 and build:check
 pass. All1232 non-Trellis and12 reviewed package hashes are stable; original D
-worktree is preserved. Normal hooks/push and exact CI/integration remain pending.
+worktree is preserved. Workd523a0a passed normal hooks/immediate push;
+PR56CI47502733448 passed, squash64a47e3 retained testedtree4dd04bf, and exact
+PR8CI47503619461 passed. A7c is integrated and accepted; the parent phase stays open.
 
 Production scope is new `electron/db/repositories/userScript/delete.ts` and an
 import/one initializer replacement in `mutations.ts`. Keep the facade, both

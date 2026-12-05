@@ -88,3 +88,13 @@ scripts 通知。其他 mutation、查询、mapper、公共类型与输入、IPC
 受测squash树一致及精确集成CI待完成；此检查点不宣称A7c验收完成。
 A7d创建已有独立可行性设计GO，仍需候选严格编译／实际原生／成本证明和独立
 证据评审；无产品激活。PR8仍为指向dev的草稿，无发版或阶段归档。
+
+2026-12-05集成续记：work `d523a0a6f671cdc3c67b4c8ebdc4999b9fe98d19`
+正常提交钩子与立即推送的完整test:ci通过。PR56特性CI `47502733448`
+通过（core8m1s／renderer3m11s），squash
+`64a47e3860f223efeacf87f77ae5394d71934109` 与受测树
+`4dd04bfbee0cb30061cb9e8bdbf28e894cd88075` 完全一致。精确合并提交的
+PR8集成CI `47503619461` 通过（core10m17s／renderer3m13s）。
+1232源码及12复核文件、原D62再次核验稳定。A7c全部门验收完成，自动从该合并
+提交创建 `codex/drizzle-user-script-create` 继续A7d隔离可行性；A7d产品GO仍需
+实际证据与独立评审，阶段3继续进行。

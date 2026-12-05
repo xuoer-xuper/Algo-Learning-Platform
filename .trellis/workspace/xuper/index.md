@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 33
-- **Last Active**: 2026-12-04
+- **Total Sessions**: 34
+- **Last Active**: 2026-12-05
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1205 | Active |
+| `journal-1.md` | ~1241 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 34 | 2026-12-05 | 用户脚本删除集成验收并推进创建可行性 | `d523a0a`, `64a47e3` | `codex/drizzle-user-script-create` |
 | 33 | 2026-12-04 | 用户脚本列表集成验收并启动物理删除迁移 | `ae4618d`, `2d04b23` | `refactor/drizzle` |
 | 32 | 2026-12-04 | 用户脚本点查集成验收并推进列表消费者迁移 | `fdc7149`, `82d44df` | `codex/drizzle-user-script-lists` |
 | 31 | 2026-12-04 | 站点列表集成验收并自动推进用户脚本点查 | `5c8b548`, `fe63cc4`, `36efdfb`, `bd64aa4` | `codex/drizzle-user-script-detail` |

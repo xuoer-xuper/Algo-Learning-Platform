@@ -84,6 +84,14 @@ window.api.data.onChanged(handler: (payload: DataChangedPayload) => void): () =>
   and retains earlier autocommit effects on later failure. Keep actual caller
   COMMIT/savepoint scopes, not a new result gate or batch transaction. See
   drizzle-site-update.md for full-spread/prepare/dual-handle ordering.
+- User-script creation has a narrow preservation-only exception: every
+  nonthrowing INSERT run emits scripts and returns its captured UUID, including
+  diagnostic IGNORE0 with no parent row. The result is ignored. The existing
+  installer can then succeed with empty resources/no truthy source URL, or fail
+  a child/resource/state FK write; actual rollback/COMMIT failure discards scoped
+  topics and retains the original new/reused-file cleanup rules. Do not add a
+  changes/existence gate or generalize this to new no-op writes; see
+  drizzle-user-script-create.md.
 - Wrap the synchronous **transaction invocation**, including commit, in
   `withDataChangeTransaction`. Successful nested scopes merge into the parent;
   failed scopes discard their own changes and rethrow. The outermost successful
@@ -151,6 +159,7 @@ window.api.data.onChanged(handler: (payload: DataChangedPayload) => void): () =>
 | Legacy selected-date recompute later fails | Earlier successful single-day calls retain their scoped events/effects |
 | Legacy content UPDATE succeeds, including IGNORE0 or post-lookup disappearance | Emit notes and return true without reading changes; caller rollback still discards topics |
 | Legacy create INSERT succeeds, including IGNORE0 | Emit notes before return getters; ignored result, earlier file effects survive SQL rollback |
+| Legacy script create succeeds, including IGNORE0 | Emit scripts and return captured UUID; existing installer child/FK/COMMIT and file cleanup behavior remains |
 | Outer transaction fails or commit throws | Publish none of that scope's topics |
 | Inner rollback caught, outer commit succeeds | Publish only successful outer topics |
 | Earlier autocommit succeeds, later batch item fails | Preserve notification for earlier commit |

@@ -16,6 +16,12 @@
 
 [删除研究](./research/a7c-user-script-delete-design.md)、[独立设计复核](./research/a7c-user-script-delete-design-review.md)与[删除规范](../../spec/project/drizzle-user-script-delete.md)固定单绑定公共 Drizzle DELETE／prepare／run，helper 返回原生 RunResult，原 wrapper 两次 changes 表达式和通知不变。无 active 条件、预查、软删除或应用级级联；直接墓碑删除与 active-only IPC 分别保持。原生测试覆盖四类 child 级联、触发器、readonly 命中／未命中、真正 COMMIT 失败及不被主题去重掩盖的嵌套通知回滚；调用方使用合法托管 artifact 证明 null survivor 保护。永久差分可直接实施，无须再复制临时可行性服务；A7b精确集成CI47330133203通过，现于2d04b23基线激活。
 
+## A7d 用户脚本创建设计（2026-12-05 独立证据复核通过，实施 GO）
+
+[创建研究](./research/a7d-user-script-create-design.md)、[隔离证明](./research/a7d-user-script-create-feasibility.md)、[独立最终复核](./research/a7d-user-script-create-feasibility-review.md)与[创建规范](../../spec/project/drizzle-user-script-create.md)固定eager单行CTE的26raw绑定、typed INSERT SELECT的27列、literal NULL和完整原prefix／postprepare／tail。原生96／接缝32／负对照12／限定DDL4通过，239连接关闭；第一轮180秒超时与日志finally问题及精确修正保留。父代理接受非高频创建中已披露的coroutine、trigger27列spool和构造成本；生产WAL及installer事务并未由DELETE-journal/autocommit实验直接计时。
+
+从A7c已验收64a47e3激活永久实施。核心代理拥有helper／原wrapper最小替换／独立oracle／focused；第二实施代理拥有实际native与真实installer／registeredIPC测试；父代理拥有runner、规范、文档、串行实际原生／all／build及Git。保留原IGNORE事件／UUID返回、两次namespace读取、所有参数求值和文件生命周期，不引入存在性检查、补偿、cache、大小限制或新事务。
+
 ## A6g 站点列表设计（2026-12-04）
 
 具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。
