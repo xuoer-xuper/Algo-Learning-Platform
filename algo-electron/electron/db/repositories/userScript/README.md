@@ -15,6 +15,9 @@
   27 frozen030 columns and preserving raw timestamp values and native bindings.
 - `lists.ts`: active ordered Drizzle lists on the existing handle, preserving all
   nullable identities, 27 raw columns and zero bindings, including literal enabled1.
+- `delete.ts`: physical Drizzle deletion on the existing handle, with one raw
+  ID binding and the unchanged native result. The mutation wrapper retains its
+  two independent changes checks and scripts notification between them.
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -50,6 +53,12 @@ matching and file-reference checks retain them. Null updates require copy/cancel
 and bulk update checks emit one skipped result per null row. Operation inputs,
 successful IDs, point results and writes keep their string contracts.
 
+Direct `deleteScript` physically deletes matching tombstones as well as active
+rows; SQLite owns all four child cascades. It performs no active lookup, clock,
+UUID, transaction or file operation. The existing IPC active lookup and managed
+path calculation precede database deletion; full-list reference checks and any
+file unlink follow it. Active null-ID survivors still protect shared files.
+
 Projection compatibility covers the frozen030 27-column table. Externally added,
 missing or reordered columns can change shape/order or preparation errors compared
 with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered.
@@ -64,6 +73,15 @@ npx vitest run tests/db/user-script-detail-reads.test.ts tests/db/user-script-de
 ```
 
 `pnpm test:db` also runs the dedicated actual Electron native point-read suite.
+
+Physical-delete differential tests use a frozen original SQL/full-wrapper oracle:
+
+```powershell
+npx vitest run tests/db/user-script-delete.test.ts
+```
+
+The separate native and registered-IPC delete suites verify cascades, transaction
+notification boundaries and managed-file cleanup through the normal test runner.
 
 ```powershell
 cd algo-electron

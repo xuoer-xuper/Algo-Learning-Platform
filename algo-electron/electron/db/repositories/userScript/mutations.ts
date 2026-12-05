@@ -3,6 +3,7 @@ import { getDb } from '../../connection'
 import { nowMillis } from '../../../shared/time'
 import type { UserScriptUpdateInput, UserScriptWriteInput } from './types'
 import { emitDataChanged, withDataChangeTransaction } from '../../../shared/dataEvents'
+import { deleteUserScriptRow } from './delete'
 
 export function createScript(data: UserScriptWriteInput): string {
   const db = getDb()
@@ -180,7 +181,7 @@ export function toggleScript(id: string, enabled: boolean): boolean {
 
 export function deleteScript(id: string): boolean {
   const db = getDb()
-  const info = db.prepare('DELETE FROM user_scripts WHERE id = ?').run(id)
+  const info = deleteUserScriptRow(db, id)
   if (info.changes > 0) emitDataChanged(['scripts'])
   return info.changes > 0
 }

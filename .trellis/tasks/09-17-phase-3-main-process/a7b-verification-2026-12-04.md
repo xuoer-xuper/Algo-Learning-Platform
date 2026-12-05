@@ -47,3 +47,5 @@
 [后端实施报告](./research/a7b-user-script-list-backend-implementation.md)和[前端实施报告](./research/a7b-user-script-list-frontend-implementation.md)均已冻结。[独立完整复核](./research/a7b-user-script-lists-check.md)、最终全量／构建已通过。正常提交／立即推送、特性 CI、受测 squash 树一致及精确集成 CI 尚待完成；后续在此记录结果。下一批物理删除的[研究](./research/a7c-user-script-delete-design.md)、[独立设计复核](./research/a7c-user-script-delete-design-review.md)和规范已GO，等待本批精确集成后激活。
 
 显式投影保证限定 frozen030 的二十七列形状／顺序。真实非 NULL deleted_at 记录被排除，第三 decoder 使用单独标识的 materialization 接缝。UI 输入规则为 200 Unicode 码点与非空白，运行时 UTF16 规则及站点绑定规则保持独立。现有编译器在 per-script try 之前验证 ID 的顺序不变。无版本发布、schema／数据修复或阶段 3 归档；PR8 继续指向 dev 的草稿。
+
+2026-12-04集成续记：work `ae4618d391b23f9bf04c57bb9d11707a2a5c328b` 正常提交／立即推送完整hooks通过。PR55特性CI `47328367555` 全通过（core10m29s／renderer2m46s），squash `2d04b2364ce8c0e541f8f5068a7d69128eaff1aa` 与受测树 `9539db912e831b9cf1539ef931645cf860a4fa71` 完全一致。精确合并提交PR8集成CI `47330133203` 全通过（core7m38s／renderer3m25s）。A7b验收完成，自动创建 `codex/drizzle-user-script-delete` 激活A7c；PR8仍OPEN/draft/base dev，阶段3继续进行。

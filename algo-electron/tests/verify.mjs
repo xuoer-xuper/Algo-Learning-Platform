@@ -73,6 +73,7 @@ const dbVitestFiles = [
   'tests/db/user-script-detail-reads.test.ts',
   'tests/db/user-script-detail-callers.test.ts',
   'tests/db/user-script-list-reads.test.ts',
+  'tests/db/user-script-delete.test.ts',
   'tests/db/userScriptIdentityRepository.test.ts',
   'tests/db/userScriptIdentityMigration.test.ts',
   'tests/db/userScriptRuntimeMigration.test.ts',
@@ -276,6 +277,10 @@ function runDbElectronTests() {
   runElectronNodeTest(
     path.join('tests', 'db', 'user-script-list-native.test.ts'),
     'db-user-script-list',
+  )
+  runElectronNodeTest(
+    path.join('tests', 'db', 'user-script-delete-native.test.ts'),
+    'db-user-script-delete',
   )
   runNotesStorageTest()
 }
