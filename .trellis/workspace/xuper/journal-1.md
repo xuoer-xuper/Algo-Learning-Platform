@@ -1166,3 +1166,40 @@ A7a PR54完成正常本地/远端/合并集成全部门，按持续授权激活A
 ### Next Steps
 
 - A7b从82d44df创建codex/drizzle-user-script-lists，后端/前端按互斥归属实施，父代理串行原生/执行/UI/全量/构建与Git；PR8继续draft/base dev，阶段3不归档。
+
+
+## Session 33: 用户脚本列表集成验收并启动物理删除迁移
+<!-- trellis-session: v=2 fp=19b99a4a6f080ee7 -->
+
+**Date**: 2026-12-04
+**Task**: 用户脚本列表集成验收并启动物理删除迁移
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7b完整列表/nullable消费者完成本地和远端全部门；按持续授权自动激活A7c单条物理DELETE。
+
+### Main Changes
+
+- 两条Drizzle列表保留raw27/零绑定/原顺序，nullable身份贯通service/runtime/import/update/UI；完整列表保护共享文件。独立复核收紧新增告警名称预览256UTF16并补回归。
+- A7c删除设计和独立复核GO，限定helper和原wrapper表达式，保留原生结果/双changes/四类级联/cleanup顺序；A7d创建仅研究，尚未实施。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `ae4618d` | refactor(scripts): 迁移脚本列表并保护空身份操作 |
+| `2d04b23` | refactor(scripts): 迁移脚本列表并保护空身份操作 (#55) |
+
+### Testing
+
+- [OK] 独立完整2types/lint及UTC275+修正后56通过；actual native9、真实执行GM、宽窄UI2，首轮test:all263文件4305项/UI23和build:check通过。1227非Trellis/45复核包文件稳定，原D62保持。
+- [OK] ae4618d正常hooks/立即push通过；PR55CI47328367555全绿，squash2d04b23匹配受测树9539db91，精确PR8CI47330133203全绿。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- codex/drizzle-user-script-delete从2d04b23激活A7c；父代理串行native/full/build与Git，产品核心和native/caller测试分工实施。PR8仍draft/base dev，阶段3不归档。

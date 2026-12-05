@@ -4,8 +4,16 @@
 
 A7c replaces the single native DELETE constructor in `deleteScript` after A7b
 list/consumer integration. This specification records the independently reviewed
-design GO; implementation remains pending exact A7b integration.
-The maintainer's standing authorization covers advancement once those gates pass.
+design GO. A7b PR55 squash2d04b23 matches testedtree9539db91, and exact
+integration CI47330133203 passed on2026-12-04. Implementation is now GO on
+codex/drizzle-user-script-delete under the maintainer's standing authorization.
+This activation does not assert final A7c runtime or integration acceptance.
+
+Local acceptance on2026-12-05: independent implementation GO with no findings,
+complete production/test types and full lint, UTC17files274tests; parent first
+actual native12, full265files4392tests/allnative-Electron/UI23 and build:check
+pass. All1232 non-Trellis and12 reviewed package hashes are stable; original D
+worktree is preserved. Normal hooks/push and exact CI/integration remain pending.
 
 Production scope is new `electron/db/repositories/userScript/delete.ts` and an
 import/one initializer replacement in `mutations.ts`. Keep the facade, both

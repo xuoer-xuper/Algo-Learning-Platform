@@ -12,9 +12,9 @@
 
 导入保持首次 canonical／legacy 匹配，不能跳过空 ID 选择其他行。本地空 ID 更新在既有确认点只提供副本／取消；远程保留 preview，在 stale 检查之后且持久化之前阻止，保留 stage供copy。直接 installer 防御放在原更新分支，保留外层文件准备／事务／清理。文件引用始终使用完整活动列表。批量更新逐行对 null 返回真实字段的 skipped 项且零查询／网络／时钟副作用；UI计数包括跳过数。界面采用脚本 IPC 的200 Unicode码点加非空白规则、持久原因和回调守卫；runtime UTF16规则与站点绑定不扩展。此设计已独立GO，A7a精确合并提交82d44df及CI47302591057通过，现激活本边界实施。
 
-## A7c 用户脚本物理删除设计（2026-12-04 设计 GO，待 A7b 集成）
+## A7c 用户脚本物理删除设计（2026-12-04 设计及前序集成通过，实施 GO）
 
-[删除研究](./research/a7c-user-script-delete-design.md)、[独立设计复核](./research/a7c-user-script-delete-design-review.md)与[删除规范](../../spec/project/drizzle-user-script-delete.md)固定单绑定公共 Drizzle DELETE／prepare／run，helper 返回原生 RunResult，原 wrapper 两次 changes 表达式和通知不变。无 active 条件、预查、软删除或应用级级联；直接墓碑删除与 active-only IPC 分别保持。原生测试覆盖四类 child 级联、触发器、readonly 命中／未命中、真正 COMMIT 失败及不被主题去重掩盖的嵌套通知回滚；调用方使用合法托管 artifact 证明 null survivor 保护。永久差分可直接实施，无须再复制临时可行性服务；等待 A7b 精确集成门后激活。
+[删除研究](./research/a7c-user-script-delete-design.md)、[独立设计复核](./research/a7c-user-script-delete-design-review.md)与[删除规范](../../spec/project/drizzle-user-script-delete.md)固定单绑定公共 Drizzle DELETE／prepare／run，helper 返回原生 RunResult，原 wrapper 两次 changes 表达式和通知不变。无 active 条件、预查、软删除或应用级级联；直接墓碑删除与 active-only IPC 分别保持。原生测试覆盖四类 child 级联、触发器、readonly 命中／未命中、真正 COMMIT 失败及不被主题去重掩盖的嵌套通知回滚；调用方使用合法托管 artifact 证明 null survivor 保护。永久差分可直接实施，无须再复制临时可行性服务；A7b精确集成CI47330133203通过，现于2d04b23基线激活。
 
 ## A6g 站点列表设计（2026-12-04）
 

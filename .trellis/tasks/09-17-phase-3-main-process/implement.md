@@ -17,18 +17,19 @@
 - [x] A7a精确合并提交82d44df的CI47302591057通过，从相同树创建codex/drizzle-user-script-lists并激活本切片。
 - [x] 后端列表／共享输出／service-runtime／IPC-import-installer／update 及永久 oracle/focused/native/执行测试完成；前端纯 action-ID helper、List/Manager/InstallPage/CSS 和组件/真实 UI 测试完成。新增后端79／前端19、相关旧回归、actual native9／真实执行GM／宽窄UI2通过，首次测试准备诊断均保留。runner、规范和串行原生/UI由父代理负责。
 - [x] 独立全范围复核GO，修正唯一新告警名称长度并补回归；完整类型两套/lint、UTC275及修正后56通过。actual native9、宽窄UI2和真实执行GM通过，test:all263文件4305项／UI23及build:check通过；1227非Trellis文件和45复核包文件稳定，A7a／原断言／原D62保持。
-- [ ] 正常 hooks／立即推送、特性 CI、squash 受测树与精确集成 CI 通过后继续用户脚本写入研究。
+- [x] workae4618d正常hooks／立即推送，PR55CI47328367555通过；squash2d04b23与受测树9539db91一致，精确PR8CI47330133203通过，自动激活A7c物理删除。
 
-本阶段已通过设计和前序集成门，实施冻结并进入独立完整复核／最终全量门，尚未声称集成验收完成。最多三个活跃代理，无递归派发；全部身份匹配和文件引用保留 null 行，所有公共输入与非 null 既有校验不扩展。具体证据和首轮诊断见 [A7b 验收记录](./a7b-verification-2026-12-04.md)。
+本切片已通过本地、特性和精确合并提交上的集成门，A7c 已激活。最多三个活跃代理，无递归派发；全部身份匹配和文件引用保留 null 行，所有公共输入与非 null 既有校验不扩展。具体证据和首轮诊断见 [A7b 验收记录](./a7b-verification-2026-12-04.md)。
 
-## A7c 用户脚本物理删除计划（2026-12-04 设计 GO，待激活）
+## A7c 用户脚本物理删除计划（2026-12-04 实施 GO）
 
 - [x] 单条 DELETE 源码研究、独立设计复核和 `drizzle-user-script-delete.md` 规范完成，限定一个 helper 与原 wrapper initializer/import。
-- [ ] A7b 特性／受测合并树／精确集成 CI 全通过后，从受测合并提交激活 A7c，并冻结原 SQL／wrapper Git 来源。
-- [ ] 实施与新增独立 focused/native/caller 回归，保持其他父子写入／查询／公共类型／输入／UI；验证 raw result、双 changes、四类级联、原生 trigger/FK/commit 和全量引用清理顺序。
-- [ ] 独立完整类型／lint／相关回归、父代理串行 actual native／all／build、正常 hooks／立即 push／feature CI／受测 squash 树／精确 integration CI。
+- [x] A7b特性CI47328367555／squash2d04b23受测树9539db91／精确集成CI47330133203全通过，从该提交创建codex/drizzle-user-script-delete，已冻结原SQL／wrapper Git来源。
+- [x] 实施与新增独立 focused52／actual native12／registered caller35通过，完整类型两套／lint和新旧UTC210通过；保持其他父子写入／查询／公共类型／输入／UI，原SQL／wrapper Git来源及7处既有文件差异边界核验通过，原D62保持。
+- [x] 12-05独立完整复核GO无发现，完整类型两套／lint及UTC17文件274项通过；父代理首轮all265文件4392项、全部native/Electron/UI23及build:check通过，1232源文件与12复核文件稳定。
+- [ ] 正常 hooks／立即 push／feature CI／受测 squash 树／精确 integration CI。
 
-最多三个活跃代理，无递归派发。已批准的设计不代表原生／运行验收通过；此时不提前实施产品代码。
+最多三个活跃代理，无递归派发。核心实施代理拥有helper／wrapper／oracle／focused，新原生与调用方测试由第二实施代理负责；父代理拥有runner／规范／文档和串行实际原生／全量／构建及Git。本批本地验收已完成，远端特性及精确集成门待完成。
 
 ## A6g 站点列表执行边界（2026-12-04）
 
