@@ -1239,3 +1239,39 @@ A7c单条物理删除已通过本地和远端全部门；继续A7d隔离创建�
 ### Next Steps
 
 - A7d在精确合并提交分支继续隔离证明；首轮180秒native超时证据保留，checkpoint补齐后新库有界重跑与独立评审，产品未激活。PR8仍draft/base dev，阶段3不归档。
+
+
+## Session 35: 脚本创建集成验收并继续动态更新可行性
+<!-- trellis-session: v=2 fp=92fc5792ef06c450 -->
+
+**Date**: 2026-12-06
+**Task**: 脚本创建集成验收并继续动态更新可行性
+**Branch**: `codex/drizzle-user-script-update`
+
+### Summary
+
+A7d已完成全部本地和远端门，A7e从精确集成提交继续隔离候选证明。
+
+### Main Changes
+
+- 创建仅helper/import/原prepare-run替换，26raw绑定和27列、getter/结果忽略/事件、installer事务与文件清理保持。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `8e7d0b1` | refactor(scripts): 迁移脚本创建并保留安装事务行为 |
+| `c86143d` | refactor(scripts): 迁移脚本创建并保留安装事务行为 (#57) |
+
+### Testing
+
+- [OK] focused108/caller32/actualnative14，独立2types/lint/UTC432，首轮all267文件4532项/全部native-Electron/UI23/build通过；唯一新测试约束隔离与纯换行转换有独立证据。
+- [OK] work8e7d0b1正常hooks及立即push通过，PR57CI47525537148/squashc86143d/testedtreec0478a6c/精确PR8CI47527343796全部通过；1237源/12复核文件及原D62稳定。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7e独立源码FEASIBILITY GO后编写隔离动态UPDATE候选，实际原生/成本与独立证据仍是产品激活前置门；PR8保持草稿，阶段3不归档。

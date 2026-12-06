@@ -5,6 +5,7 @@ import type { UserScriptUpdateInput, UserScriptWriteInput } from './types'
 import { emitDataChanged, withDataChangeTransaction } from '../../../shared/dataEvents'
 import { deleteUserScriptRow } from './delete'
 import { prepareCreateUserScriptInsert } from './create'
+import { updateUserScriptRow, type UserScriptUpdateColumn } from './update'
 
 export function createScript(data: UserScriptWriteInput): string {
   const db = getDb()
@@ -49,109 +50,101 @@ export function updateScript(id: string, data: UserScriptUpdateInput): boolean {
   const db = getDb()
   const now = nowMillis()
 
-  const sets: string[] = []
+  const sets: UserScriptUpdateColumn[] = []
   const values: Array<string | number | null> = []
 
   if (data.name !== undefined) {
-    sets.push('name = ?')
+    sets.push('name')
     values.push(data.name)
   }
   if (data.description !== undefined) {
-    sets.push('description = ?')
+    sets.push('description')
     values.push(data.description)
   }
   if (data.version !== undefined) {
-    sets.push('version = ?')
+    sets.push('version')
     values.push(data.version)
   }
   if (data.match_urls_json !== undefined) {
-    sets.push('match_urls_json = ?')
+    sets.push('match_urls_json')
     values.push(data.match_urls_json)
   }
   if (data.include_rules_json !== undefined) {
-    sets.push('include_rules_json = ?')
+    sets.push('include_rules_json')
     values.push(data.include_rules_json)
   }
   if (data.exclude_rules_json !== undefined) {
-    sets.push('exclude_rules_json = ?')
+    sets.push('exclude_rules_json')
     values.push(data.exclude_rules_json)
   }
   if (data.exclude_match_rules_json !== undefined) {
-    sets.push('exclude_match_rules_json = ?')
+    sets.push('exclude_match_rules_json')
     values.push(data.exclude_match_rules_json)
   }
   if (data.grant_json !== undefined) {
-    sets.push('grant_json = ?')
+    sets.push('grant_json')
     values.push(data.grant_json)
   }
   if (data.connect_json !== undefined) {
-    sets.push('connect_json = ?')
+    sets.push('connect_json')
     values.push(data.connect_json)
   }
   if (data.noframes !== undefined) {
-    sets.push('noframes = ?')
+    sets.push('noframes')
     values.push(data.noframes ? 1 : 0)
   }
   if (data.run_at !== undefined) {
-    sets.push('run_at = ?')
+    sets.push('run_at')
     values.push(data.run_at)
   }
   if (data.update_url !== undefined) {
-    sets.push('update_url = ?')
+    sets.push('update_url')
     values.push(data.update_url)
   }
   if (data.download_url !== undefined) {
-    sets.push('download_url = ?')
+    sets.push('download_url')
     values.push(data.download_url)
   }
   if (data.last_install_url !== undefined) {
-    sets.push('last_install_url = ?')
+    sets.push('last_install_url')
     values.push(data.last_install_url)
   }
   if (data.antifeature_json !== undefined) {
-    sets.push('antifeature_json = ?')
+    sets.push('antifeature_json')
     values.push(data.antifeature_json)
   }
   if (data.icon_url !== undefined) {
-    sets.push('icon_url = ?')
+    sets.push('icon_url')
     values.push(data.icon_url)
   }
   if (data.code !== undefined) {
-    sets.push('code = ?')
+    sets.push('code')
     values.push(data.code)
   }
   if (data.file_path !== undefined) {
-    sets.push('file_path = ?')
+    sets.push('file_path')
     values.push(data.file_path)
   }
   if (data.site_ids_json !== undefined) {
-    sets.push('site_ids_json = ?')
+    sets.push('site_ids_json')
     values.push(data.site_ids_json)
   }
   if (data.enabled !== undefined) {
-    sets.push('enabled = ?')
+    sets.push('enabled')
     values.push(data.enabled ? 1 : 0)
   }
   if (data.auto_update_enabled !== undefined) {
-    sets.push('auto_update_enabled = ?')
+    sets.push('auto_update_enabled')
     values.push(data.auto_update_enabled ? 1 : 0)
   }
 
   if (sets.length === 0) return true
 
-  sets.push('updated_at = ?')
+  sets.push('updated_at')
   values.push(now)
   values.push(id)
 
-  const info = db
-    .prepare(
-      `
-    UPDATE user_scripts
-    SET ${sets.join(', ')}
-    WHERE id = ? AND deleted_at IS NULL
-  `,
-    )
-    .run(...values)
+  const info = updateUserScriptRow(db, sets, values)
   if (info.changes > 0) emitDataChanged(['scripts'])
   return info.changes > 0
 }

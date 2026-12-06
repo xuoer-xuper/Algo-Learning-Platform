@@ -39,9 +39,21 @@
 - [x] 独立最终候选／证据／成本评审GO；父代理接受有界成本、固化创建与事件窄例外规范并激活永久实施。
 - [x] 新helper、原wrapper最小替换与独立oracle冻结；focused108／旧UTC20文件292通过；首次actualnative14组／143连接关闭、真实installer／registeredIPC32项通过。独立完整复核进行中。
 - [x] 独立全范围GO，完整类型两套／lint／UTC432通过；唯一新测试PRIMARYKEY隔离修正后的native14通过。首轮all267文件4532项／UI23及build通过，1237源／12复核文件稳定（唯一独立确认的CRLF→LF转换记录保留），1232基线／原D62保持。
-- [ ] 正常hooks／立即push／特性CI、squash受测树一致与精确PR8集成CI通过，再推进下项。
+- [x] work8e7d0b1正常hooks／立即push，PR57CI47525537148通过；squashc86143d与受测树c0478a6c一致，精确PR8CI47527343796通过，从该合并提交创建codex/drizzle-user-script-update继续A7e。
 
 最多三个活跃代理，无递归。核心代理与native/caller代理文件互斥；父代理拥有runner／规范／文档／Git，保持旧测试和全部其他产品。永久测试必须区分真实COMMIT与callback失败，捕获guarded listener观察后在外断言，证明new/reused/source清理和两种IGNORE结果。无发版或阶段归档。
+
+## A7e 用户脚本普通动态更新（2026-12-06 实施 GO）
+
+- [x] 源码研究及独立FEASIBILITY GO，草案纳入真实SAVE必选字段、冻结schema不可直接触发普通UNIQUE冲突、installer update总写state三条澄清。
+- [x] 前序A7d精确合并c86143d与集成CI47527343796通过，隔离候选两套完整严格编译首轮通过；独立旧wrapper Git来源与三类候选替换核验通过。
+- [x] 完整strict2／typed及full lint、独立执行前复核与首轮实际Electron85／38／10／3通过，237连接全闭、10proof／1237源未变；12plans／32cost完成，首次lint及bundler诊断保留。
+- [x] 独立最终证据与成本复核GO，父代理接受有限非高频成本并固化drizzle-user-script-update.md，激活永久产品。
+- [x] 核心helper／最小wrapper／精确oracle冻结，focused100及相关旧19文件399、完整types2／scopedlint通过；首次永久actualnative14组／159连接全关，4执行源稳定。
+- [x] 真实SAVE／TOGGLE／普通installer43项通过；独立完整复核GO无发现，types2／full lint／UTC21文件542通过；首轮all269文件4675项／全部native-Electron／UI23和build通过，1242源／12受审文件稳定。
+- [ ] 正常hooks与立即push、特性CI／受测树／精确集成CI。
+
+核心代理拥有update helper／mutations最小替换／新oracle与focused；第二实施代理拥有新增native与真实caller测试。父代理拥有runner／README／规范／任务／Git和串行实际验证，最终复核独立，最多三个活跃代理，无递归。其他产品与旧测试保持。
 
 ## A6g 站点列表执行边界（2026-12-04）
 

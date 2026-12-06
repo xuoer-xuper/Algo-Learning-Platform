@@ -30,6 +30,10 @@
 
 A7c已通过PR56／squash64a47e3／精确CI47503619461验收。实际Electron96组原生／32接缝／12负对照／4限定DDL全部通过，239连接关闭，完整严格类型两套和来源核验通过；独立证据复核支持有界实施，父代理接受已披露的构造／trigger spool成本。仅新增create.ts helper并替换createScript原prepare/run表达式和import，以eager公共CTE保留26原始绑定及27目标列、原getDb／UUID／clock／getter顺序、忽略原生结果与无条件通知／返回ID。installer事务／文件准备与清理、其他写入及公共输入保持。执行合同见project/drizzle-user-script-create.md；真实installer／registeredIPC的parent、child、实际COMMIT失败及new/reused/source文件区别和两种IGNORE结果是永久验收门。有限DELETE-journal/autocommit测量不代表生产WAL事务端到端性能。
 
+### A7e：用户脚本普通动态更新（2026-12-06 独立证据复核通过，实施 GO）
+
+A7d已通过PR57／squashc86143d／精确CI47527343796验收。下一项只研究普通 `updateScript` 动态UPDATE，保留21字段逐项检查与第二读取、仅选中字段写入、原始参数顺序、空更新的连接／时钟行为、两次独立changes读取和通知。toggle仍直接委托，两个legacy claim路径不在本批。实际SAVE／TOGGLE和普通installer的事务、资源／state及文件清理必须保持。首轮实际Electron85原生／38接缝／10负对照／3限定DDL通过，237连接全关；完整严格类型两套、typed及full lint、12组计划／32组成本和独立最终证据复核通过。父代理接受已披露的有限非高频构造开销，按持续授权激活普通updateScript/helper及永久测试。执行合同为project/drizzle-user-script-update.md，完整产品验收仍待完成。
+
 > **2026-11-07 启动评审**：阶段2已合入dev并归档。当前schema为25表（24个应用表和迁移
 > 台账）、82个INTEGER时间列；旧计数只作历史估计。新基础代码位于`src/main/db/`，既有
 > `electron/`生命周期与repository暂留原位，不同时做目录迁移。用户已授权继续后续阶段。

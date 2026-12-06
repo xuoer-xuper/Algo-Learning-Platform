@@ -19,6 +19,7 @@
   ID binding and the unchanged native result. The mutation wrapper retains its
   two independent changes checks and scripts notification between them.
 - `create.ts`：在既有连接上提前准备公共单行 CTE 与 INSERT SELECT，按原顺序绑定二十六个原始值并写入二十七列；`deleted_at` 使用 SQL NULL，两个时间参数复用捕获的数值。
+- `update.ts`：在既有连接上用公共单行 CTE 保留动态更新的参数顺序，只 SET 本次选中的字段和 `updated_at`，直接返回原生结果。
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -64,6 +65,10 @@ file unlink follow it. Active null-ID survivors still protect shared files.
 
 创建等价限定于 frozen030 及已记录的有限 DDL 诊断。新查询增加构造和 coroutine 成本；带 trigger 时执行计划包含二十七列临时记录。隔离 DELETE-journal/autocommit 测量不代表生产 WAL 安装事务的端到端性能，详见 Trellis 创建规范和可行性报告。
 
+普通更新保留二十一个字段的逐项检查和第二次读取，全部输入读取之后才准备语句。空更新仍取库和读取时钟，随后直接返回 true，不写库或通知；非空更新保留原 ID 等值与活动条件，在通知前后独立读取两次 changes。`toggleScript` 继续委托普通更新，两个 legacy 认领路径各自保持原实现。
+
+实际 SAVE 总会传名称和站点 JSON，TOGGLE 总会传 enabled。普通 installer 更新始终写入资源与更新状态；source URL 是否定义控制父字段是否更新，URL 是否为真值控制 validators，原事务和新文件／复用文件／源文件清理规则保持。动态 CTE 增加有限构造开销，隔离成本不代表生产 WAL 事务性能或内存保证，详见 Trellis 动态更新规范。
+
 Projection compatibility covers the frozen030 27-column table. Externally added,
 missing or reordered columns can change shape/order or preparation errors compared
 with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered.
@@ -95,6 +100,14 @@ npx vitest run tests/db/user-script-create.test.ts tests/ipc/user-script-create-
 ```
 
 `pnpm test:db` 和 `pnpm test:all` 串行执行创建的实际 Electron 原生套件；专用 native 文件从 Vitest 精确排除。
+
+普通动态更新回归覆盖独立旧实现与真实保存、启停和安装调用：
+
+```powershell
+npx vitest run tests/db/user-script-update.test.ts tests/ipc/user-script-update-callers.test.ts
+```
+
+更新的专用 Electron 原生套件同样由 DB/all runner 串行执行，从 Vitest 精确排除。
 
 ```powershell
 cd algo-electron

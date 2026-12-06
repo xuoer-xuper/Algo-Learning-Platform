@@ -5,8 +5,10 @@
 A7d replaces only the native INSERT constructor in createScript after A7c
 PR56/squash64a47e3/exact integrationCI47503619461. Independent exact-candidate/evidence review grants bounded implementation GO
 on 2026-12-05. Parent accepts the measured non-hot-path costs and activates this
-contract under the maintainer standing authorization. Final product acceptance
-still requires permanent regressions and all local/feature/integration gates.
+contract under the maintainer standing authorization. Permanent regressions and
+all local/feature/integration gates passed: work8e7d0b1/PR57CI47525537148,
+squashc86143d/testedtreec0478a6c and exactPR8CI47527343796. Acceptance was
+completed on2026-12-05 and recorded on2026-12-06; Phase3 remains open.
 
 Product scope is new electron/db/repositories/userScript/create.ts and one
 import/prepare-run expression substitution in mutations.ts. Preserve all other
