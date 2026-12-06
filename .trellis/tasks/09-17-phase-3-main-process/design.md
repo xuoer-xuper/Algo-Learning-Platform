@@ -28,6 +28,12 @@
 
 A7d精确集成已通过。完整strict2／typed及full lint、旧wrapper来源、首轮actualnative85／controlled38／controls10／DDL3、237连接全闭及独立证据复核通过。父代理接受本路径已测构造成本，固化[动态更新规范](../../spec/project/drizzle-user-script-update.md)并激活永久helper／wrapper最小替换与测试。12组计划无OpenEphemeral但增加coroutine；32组有限成本不代表生产WAL安装事务、真实订阅者或峰值内存。真实SAVE固定两必选字段、TOGGLE单字段；普通installer始终写update state，sourceURL是否定义与其truthiness分支分别保留。唯一冲突只能使用标注的trigger或changedDDL诊断，不虚构普通patch可直接修改identity。
 
+## A7f 独立 legacy 认领原生保留（2026-12-06 已采纳）
+
+[实际证据](./research/a7f-user-script-legacy-claim-feasibility.md)、[独立复核](./research/a7f-user-script-legacy-claim-feasibility-review.md)和[执行规范](../../spec/project/drizzle-user-script-legacy-claim.md)固定单条原生保留。原local前缀早退、getDb／prepare／run内clock、namespace／clock／id三绑定、namespaceNULL／active谓词、两次独立changes和通知不变。没有产品、公共API、事务、schema、依赖或runner修改；legacy事务函数的两条普通UPDATE继续独立研究。
+
+首次actualnative在新run-cgrRSo中15.684秒通过11normal／3policy（8variants）／12seams／6lifecycle，25连接全关。原canonical冲突返回false，而plain抛UNIQUE；BEFORE audit在IGNORE后保留、plain/catch/prefilter均不同；AFTER内部NOTNULL后的marker也区分策略。真实WAL事务COMMIT失败和caught inner rollback保持原scope。Direct DELETE/FULL与actual WAL/NORMAL分别披露，无性能或任意DDL等价主张。独立RETENTION_GO以及A7e exactCI47633338384通过后，父核验384执行输入完全不变并登记该例外。记录变更仍经过正常hooks／立即push和特性／精确集成CI。
+
 ## A6g 站点列表设计（2026-12-04）
 
 具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。

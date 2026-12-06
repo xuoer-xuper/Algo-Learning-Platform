@@ -1,6 +1,6 @@
 # A7e 用户脚本普通动态更新验收记录
 
-2026-12-06，Asia/Shanghai。**有界可行性、独立完整复核和本地最终门已通过；正常提交推送与远端精确集成待完成。**
+2026-12-06，Asia/Shanghai。**有界可行性、独立完整复核、本地全部门、正常提交推送与远端精确集成均已完成。**
 
 ## 基线和授权
 
@@ -27,8 +27,8 @@
 - [x] 真实registered SAVE／TOGGLE／普通installer首轮43项通过，43连接全部关闭；完整测试类型与两新文件scoped lint通过。
 - [x] 独立完整实现复核GO无发现，两套完整类型、项目lint及21文件542项UTC通过；永久来源核验与既有代码保护通过。
 - [x] 首轮串行test:all269文件4675项、全部native／Electron／UI23及build通过，1242源与12受审文件保持冻结。
-- [ ] 正常hooks提交并立即push，精确特性CI通过。
-- [ ] squash树与受测树一致、主PR8精确合并提交CI通过。
+- [x] 正常hooks提交a120e3c并立即push，PR58精确特性CI47632186604通过。
+- [x] squash52eccfa树3c86222a与受测树一致，主PR8精确合并提交CI47633338384通过。
 
 ## 首次诊断与证据边界
 
@@ -51,3 +51,9 @@
 随后的 `build:check` 首轮exit0、13.48秒，打包主进程保持better-sqlite3 external检查通过。既有大chunk和运行时Drizzle资源URL提示保留，不改配置隐藏。全量后／构建后source gates均确认1242非Trellis和12受审文件稳定、原D62保持；最终精确Git／AST来源门再次通过。A7f设计独立有限实验GO仅允许ignored临时准备与之后受审原生证据，正式保留登记及产品变更等待A7e精确集成。
 
 隔离证明与新样本位于 `algo-electron/tmp/a7e-user-script-update-feasibility/`，独立复核证据位于相邻 `a7e-user-script-update-review/`。父代理执行／来源／保护证据目录沿用创建时名称 `algo-electron/tmp/a7e-user-script-update-2026-12-05/`，实际运行及永久实施日期为2026-12-06。首轮结果不覆盖，不重开已完成样本。
+
+## 远端最终验收
+
+正常提交 `a120e3c2514a25d4e72b56b6291ec67a412fe6af` 和立即push通过，pre-push完整test:ci（269文件4675项、Electron及UI23）通过。PR58的特性CI47632186604两个必需job成功，随后squash `52eccfa988ab8e7dbfe862f41f947926eaff5c08`；其父为c86143db4d4ad6ec91834571beaf78de89adbd90，tree `3c86222abc887def5c42d098e880025f9ddc76df` 与本地受测提交精确一致。主PR8的精确合并提交CI47633338384通过，仍OPEN／draft、base dev。1242非Trellis、12受审文件及原D62保持。
+
+从该合并提交创建 `codex/drizzle-legacy-claim-retention` 继续A7f有界实际证据及独立原生保留决策；A7e正式验收完成，阶段3整体仍in_progress。以上历史待验检查点已由本节收口。无版本、tag或发布动作。

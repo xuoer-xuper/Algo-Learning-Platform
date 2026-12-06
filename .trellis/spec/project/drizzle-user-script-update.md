@@ -4,8 +4,10 @@
 
 Independent exact-candidate/native/cost review grants bounded IMPLEMENTATION
 GO on2026-12-06. Parent accepts the disclosed non-hot-path costs and activates
-this contract under the maintainer standing authorization. This is not final
-product acceptance; permanent tests and all local/remote gates remain required.
+this contract under the maintainer standing authorization. Final acceptance
+completed at PR58/squash52eccfa with tested tree3c86222a and exact
+PR8 CI47633338384. Full4675/UI23/build and normal hooks/push pass;
+phase3 remains in progress.
 
 A7e concerns only ordinary updateScript and a dedicated explicit-handle helper.
 Predecessor A7d is accepted at PR57/squashc86143d with exactPR8CI47527343796.
