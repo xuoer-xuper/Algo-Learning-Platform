@@ -22,6 +22,12 @@
 
 从A7c已验收64a47e3激活永久实施。核心代理拥有helper／原wrapper最小替换／独立oracle／focused；第二实施代理拥有实际native与真实installer／registeredIPC测试；父代理拥有runner、规范、文档、串行实际原生／all／build及Git。保留原IGNORE事件／UUID返回、两次namespace读取、所有参数求值和文件生命周期，不引入存在性检查、补偿、cache、大小限制或新事务。
 
+## A7e 用户脚本动态更新设计（2026-12-06 独立证据复核通过，实施 GO）
+
+[设计草案](./research/a7e-user-script-update-design.md)与[独立源码评审](./research/a7e-user-script-update-design-review.md)限定普通updateScript与一个专用helper。候选以选中列顺序构造raw单行CTE，typed selected-only SET读取CTE标量；21个显式if、字段表达式、空更新及末尾双changes保持。原始参数最少3／最多23，输入全部读取后才prepare。现有schema、创建／删除／列表及legacy claim路径不变。
+
+A7d精确集成已通过。完整strict2／typed及full lint、旧wrapper来源、首轮actualnative85／controlled38／controls10／DDL3、237连接全闭及独立证据复核通过。父代理接受本路径已测构造成本，固化[动态更新规范](../../spec/project/drizzle-user-script-update.md)并激活永久helper／wrapper最小替换与测试。12组计划无OpenEphemeral但增加coroutine；32组有限成本不代表生产WAL安装事务、真实订阅者或峰值内存。真实SAVE固定两必选字段、TOGGLE单字段；普通installer始终写update state，sourceURL是否定义与其truthiness分支分别保留。唯一冲突只能使用标注的trigger或changedDDL诊断，不虚构普通patch可直接修改identity。
+
 ## A6g 站点列表设计（2026-12-04）
 
 具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。
