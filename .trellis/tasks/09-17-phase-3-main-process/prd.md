@@ -32,7 +32,11 @@ A7c已通过PR56／squash64a47e3／精确CI47503619461验收。实际Electron96�
 
 ### A7e：用户脚本普通动态更新（2026-12-06 独立证据复核通过，实施 GO）
 
-A7d已通过PR57／squashc86143d／精确CI47527343796验收。下一项只研究普通 `updateScript` 动态UPDATE，保留21字段逐项检查与第二读取、仅选中字段写入、原始参数顺序、空更新的连接／时钟行为、两次独立changes读取和通知。toggle仍直接委托，两个legacy claim路径不在本批。实际SAVE／TOGGLE和普通installer的事务、资源／state及文件清理必须保持。首轮实际Electron85原生／38接缝／10负对照／3限定DDL通过，237连接全关；完整严格类型两套、typed及full lint、12组计划／32组成本和独立最终证据复核通过。父代理接受已披露的有限非高频构造开销，按持续授权激活普通updateScript/helper及永久测试。执行合同为project/drizzle-user-script-update.md，完整产品验收仍待完成。
+A7d已通过PR57／squashc86143d／精确CI47527343796验收。下一项只研究普通 `updateScript` 动态UPDATE，保留21字段逐项检查与第二读取、仅选中字段写入、原始参数顺序、空更新的连接／时钟行为、两次独立changes读取和通知。toggle仍直接委托，两个legacy claim路径不在本批。实际SAVE／TOGGLE和普通installer的事务、资源／state及文件清理必须保持。首轮实际Electron85原生／38接缝／10负对照／3限定DDL通过，237连接全关；完整严格类型两套、typed及full lint、12组计划／32组成本和独立最终证据复核通过。父代理接受已披露的有限非高频构造开销，按持续授权激活普通updateScript/helper及永久测试。执行合同为project/drizzle-user-script-update.md，完整产品验收已在PR58／squash52eccfa／精确PR8CI47633338384完成，full4675／UI23／build及正常hooks、立即push通过。
+
+### A7f：独立 legacy 认领保留原生（2026-12-06 实际证据与独立复核通过）
+
+仅将 `claimLegacyScriptIdentity` 的一条 `UPDATE OR IGNORE` 登记为明确已审定的原生例外，产品原文及既有测试保持。Drizzle0.45.4公开UPDATE不能表达该冲突策略；首轮实际Electron11normal／3policy共8变体／12seams／6lifecycle通过，25连接全关。canonical UNIQUE和两个trigger诊断证明普通UPDATE、catch-false和预过滤不能完整保留原行为。独立RETENTION_GO后，父按持续推进授权采纳；A7e精确集成通过且384执行输入未变。执行合同见[独立认领规范](../../spec/project/drizzle-user-script-legacy-claim.md)。实际installer使用的 `updateScriptWithLegacyClaim` 及其两条普通UPDATE仍待单独设计，不由本例外收口。正常提交推送及本记录精确CI门仍须完成。
 
 > **2026-11-07 启动评审**：阶段2已合入dev并归档。当前schema为25表（24个应用表和迁移
 > 台账）、82个INTEGER时间列；旧计数只作历史估计。新基础代码位于`src/main/db/`，既有
@@ -51,7 +55,7 @@ A7d已通过PR57／squashc86143d／精确CI47527343796验收。下一项只研�
 ### R1 Drizzle ORM + drizzle-kit（D12，A3）
 - `src/main/db/client.ts`（`drizzle(sqlite, { schema })`，pragma WAL/foreign_keys/busy_timeout 保留）、`schema.ts`（实测25张表，时间列 `integer({ mode: 'timestamp_ms' })`，与阶段2毫秒列一致）、`migrate.ts`（安全装配后使用Drizzle migrator）。
 - 历史 001–030 作为**基线**：`drizzle/0000_baseline.sql` = 030 之后的完整 schema；已有库必须验证可信资源、连续版本/名称台账及完整物理结构，安全备份后才登记Drizzle基线，不能只检查version最大值。旧迁移保持冻结，目录迁移时移到 `src/main/db/legacy-migrations/`，供新库及未到030的旧库升级，再交给Drizzle。
-- 以原估计 249 处 `prepare()` 为调查起点，逐域改 Drizzle query builder；验收清单明确的原生例外保留，包括 A6e/A6f 的两条初始化语句。114 处 `as Row` 由 `$inferSelect` 消除；`userScript/mutations.ts` 动态 SET 用 `.set(partial)`。
+- 以原估计 249 处 `prepare()` 为调查起点，逐域改 Drizzle query builder；验收清单明确的原生例外保留，包括 A6e/A6f 的两条初始化语句和 A7f 的独立 legacy 认领 UPDATE OR IGNORE。114 处 `as Row` 由 `$inferSelect` 消除；`userScript/mutations.ts` 动态 SET 用 `.set(partial)`。
 - `initDbAtPathWithMigrationSafety` 的备份 + failure marker 包住 `migrate()`。
 - `drizzle.config.ts`；`pnpm db:generate` / `db:migrate` 脚本；`DATABASE_SCHEMA.md` 改为"schema.ts 为准 + 表说明"。
 
@@ -379,7 +383,7 @@ separate. This scope is explicitly accepted after independent design review.
 ## Acceptance Criteria
 
 - [ ] `algo-electron/electron/` 目录不存在；`src/main/` 结构与 `backend/directory-structure.md` 一致（每个域有 `types.ts` + `procedures/`）。
-- [ ] 应用查询不再使用裸`prepare`或手抄`as Row`；冻结legacy migration、schema校验、pragma和迁移恢复基础设施为明确且测试覆盖的例外。A6e/A6f 已明确保留的内置站点 UPDATE 和 INSERT OR IGNORE 也是有原生对照证据的例外，不用全局grep=0迫使不等价改写。
+- [ ] 应用查询不再使用裸`prepare`或手抄`as Row`；冻结legacy migration、schema校验、pragma和迁移恢复基础设施为明确且测试覆盖的例外。A6e/A6f 内置站点 UPDATE、INSERT OR IGNORE 和 A7f 独立 legacy 认领 UPDATE OR IGNORE 也是有原生对照证据的明确例外，不用全局grep=0迫使不等价改写。
 - [ ] 新库从零启动：legacy 001–030 → drizzle 基线 → 后续 drizzle 迁移；旧库（rc.1 + 030）启动：直接识别基线；两条路径各有测试。
 - [ ] `src/main/index.ts` < 150 行；`tab-manager.ts` < 600；`coach-orchestrator.ts` < 400；全项目无 > 700 行的非注入脚本 TS 文件（注入脚本模板与 `.d.ts` 例外清单写在守卫）。
 - [ ] 每个 `ipc/*.handler.ts` 的 handler 体 ≤ 5 行（守卫统计）。

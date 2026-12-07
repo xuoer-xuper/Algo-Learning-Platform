@@ -51,9 +51,19 @@
 - [x] 独立最终证据与成本复核GO，父代理接受有限非高频成本并固化drizzle-user-script-update.md，激活永久产品。
 - [x] 核心helper／最小wrapper／精确oracle冻结，focused100及相关旧19文件399、完整types2／scopedlint通过；首次永久actualnative14组／159连接全关，4执行源稳定。
 - [x] 真实SAVE／TOGGLE／普通installer43项通过；独立完整复核GO无发现，types2／full lint／UTC21文件542通过；首轮all269文件4675项／全部native-Electron／UI23和build通过，1242源／12受审文件稳定。
-- [ ] 正常hooks与立即push、特性CI／受测树／精确集成CI。
+- [x] worka120e3c／PR58CI47632186604／squash52eccfa／testedtree3c86222a／精确PR8CI47633338384全通过，正常hooks／立即push及源保护通过；从精确合并提交继续A7f。
 
 核心代理拥有update helper／mutations最小替换／新oracle与focused；第二实施代理拥有新增native与真实caller测试。父代理拥有runner／README／规范／任务／Git和串行实际验证，最终复核独立，最多三个活跃代理，无递归。其他产品与旧测试保持。
+
+## A7f 独立 legacy 认领原生保留（2026-12-06）
+
+- [x] 独立源码有限实验GO；完整原函数／SQL冻结、plain仅删ORIGNORE，真实2strict／typedlint／JSsyntaxlint及384来源清单通过。
+- [x] 独立PRE_NATIVE_GO后父首轮actualnative11normal／3policy8variants／12seams／6lifecycle通过，25连接全闭、384源稳定，首bundle与静态bundle一致。
+- [x] 独立最终RETENTION_GO；A7e精确集成52eccfa／CI47633338384通过，384执行输入重新核验无变化，父按持续授权采纳单条原生例外并同步规范／清单。
+- [x] 独立RECORD_GO无发现，context181／173与docs首轮通过；103本地链接有效，1242产品源／384执行输入保持。
+- [ ] 正常hooks／立即push、精确featureCI／受测树／integrationCI。
+
+产品与旧测试不变。无需为纯记录重复原生或完整all/build，正常钩子照常执行。A7g事务式legacy认领／内容更新仅源码草案，无实施授权或候选证据。最多3活跃代理、无递归。
 
 ## A6g 站点列表执行边界（2026-12-04）
 

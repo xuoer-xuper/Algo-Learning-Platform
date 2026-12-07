@@ -1275,3 +1275,39 @@ A7d已完成全部本地和远端门，A7e从精确集成提交继续隔离候�
 ### Next Steps
 
 - A7e独立源码FEASIBILITY GO后编写隔离动态UPDATE候选，实际原生/成本与独立证据仍是产品激活前置门；PR8保持草稿，阶段3不归档。
+
+
+## Session 36: 脚本动态更新集成验收并继续独立认领验证
+<!-- trellis-session: v=2 fp=18dee7c2fa2e8421 -->
+
+**Date**: 2026-12-06
+**Task**: 脚本动态更新集成验收并继续独立认领验证
+**Branch**: `codex/drizzle-legacy-claim-retention`
+
+### Summary
+
+A7e全部本地及精确远端门完成，从受测合并提交继续A7f有限实验。
+
+### Main Changes
+
+- 普通动态UPDATE迁移到公共单行CTE，保留21字段选择、3..23raw绑定、getter/no-op/两次changes及原installer事务。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a120e3c2514a25d4e72b56b6291ec67a412fe6af` | refactor(scripts): 迁移动态更新并保留字段与事务行为 |
+| `52eccfa988ab8e7dbfe862f41f947926eaff5c08` | refactor(scripts): 迁移动态更新并保留字段与事务行为 (#58) |
+
+### Testing
+
+- [OK] focused100/caller43/actualnative14，独立2types/lint/UTC542，首轮all269文件4675项/全部native-Electron/UI23/build通过，1242源和12受审文件稳定。
+- [OK] worka120e3c／PR58CI47632186604／squash52eccfa／testedtree3c86222a／精确PR8CI47633338384全部通过；正常hooks/立即push/fulltestci通过，原D62保持。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7f按独立源码有限实验GO，核对实际证据后决定standalone UPDATE OR IGNORE是否登记原生保留；事务式legacy两句UPDATE另审，PR8仍草稿，阶段3不归档。
