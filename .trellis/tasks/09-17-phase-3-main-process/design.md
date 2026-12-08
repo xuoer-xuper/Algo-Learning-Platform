@@ -1115,3 +1115,11 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ## A7j GM 值写入（后续设计，未激活）
 
 三查询设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；保留nullable返回、prepare/ID/JSON/UUID顺序，并明确optional-chain/reentrant refresh及clone失败在direct autocommit和外层事务的区别。仅在A7i精确集成CI通过后固化并实施。见[设计](./research/a7j-user-script-value-set-design.md)与[独立复核](./research/a7j-user-script-value-set-design-review.md)。
+
+## A7j GM 值写入（2026-12-08 实施 GO）
+
+执行合同为project/drizzle-user-script-value-set.md。新增value-set的id-only lookup与两个eager prepare工厂，公开普通SELECT/UPDATE/INSERT，SQL expression包bare placeholders避免Date编码。UPDATE prepare先于existing.id首次读取，通知后再次读取；INSERT六列schema顺序/重复原now，无CTE/upsert/result gate。有限永久focused/native/actualruntime；reentrant refresh可移除Map跳过clone/set，clone失败direct autocommit保留先前效果，逃逸外事务则原样回滚。
+
+## A7k 资源读取（后续设计，未激活）
+
+独立 DESIGN_GO / DRAFT_SPEC_GO 覆盖两个 SELECT、完整 13 列、原始 BLOB/时间与单一类型导出。仅在 A7j 精确集成通过并重核资源函数/schema/消费者来源后激活。见[设计](./research/a7k-resource-reads-design.md)和[独立复核](./research/a7k-resource-reads-design-review.md)。

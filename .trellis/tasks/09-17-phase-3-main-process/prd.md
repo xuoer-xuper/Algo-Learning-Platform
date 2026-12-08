@@ -425,3 +425,7 @@ A7g已通过PR60/精确CI47988710581。按独立DESIGN_GO仅迁移getUserScriptV
 ### A7i：GM 值删除（2026-12-08 实施 GO）
 
 A7h已通过PR61/精确CI48021066473。仅迁移deleteUserScriptValue的一条DELETE，保持2原始绑定、native结果与两次changes读取、通知及异常/事务。NULL/空child ID、墓碑父保持；真实runtime无论仓库boolean均清缓存，抛错则保持。独立设计和规范GO后实施；setter/其他子表/运行时产品不在本批。
+
+### A7j：GM 值写入（2026-12-08 实施 GO）
+
+A7i已通过PR62/精确CI48036493575。仅迁移setUserScriptValue的identity SELECT/UPDATE/INSERT，保持验证/序列化/取库/时钟/UUID/通知/缓存顺序和2/3/6原始绑定。nullable存储ID的原null返回如实声明string|null；仍是SQL等值NULL空更新并通知。runtime保留optional-chain及直接/外层事务差异，产品不改。独立设计与规范GO后实施。

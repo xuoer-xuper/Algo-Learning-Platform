@@ -107,3 +107,7 @@ The first focused failure was a new test expectation, retained with evidence:
 native changes stays a number in safe-integer mode, while lastInsertRowid can
 be bigint. Only that expectation was corrected; product and old tests stayed
 unchanged. Preserve the actual result instead of coercing either property.
+
+Final acceptance: workff6d9cf, PR62, featureCI48034834419,
+squash233f57c, testedtree89136edd and exact PR8CI48036493575
+all pass. A7i is integrated; Phase3 remains open.
