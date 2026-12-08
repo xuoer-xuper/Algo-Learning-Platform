@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `user-script-resource-reads.test.ts` / `user-script-resource-reads-oracle.ts`：冻结两条旧 SELECT 和 wrapper，验证完整 13 列、原始 BLOB／时间、1/2 参数及两条排序。`user-script-resource-reads-native.test.ts` 对照实际 Electron 中的 NULL／空 ID、墓碑父、只读、事务与重开行为，由 DB/all runner 串行执行并精确排除出 Vitest。
+
 - `user-script-value-set.test.ts` / `user-script-value-set-oracle.ts`：冻结旧 setter 与三条 SQL，验证 identity SELECT、普通 UPDATE／INSERT 的精确绑定和准备／取值／通知顺序。`user-script-value-set-native.test.ts` 保留 NULL／空身份、墓碑父、约束／触发器／只读及外层事务行为，由 DB/all runner 串行执行并从 Vitest 精确排除。
 
 - `user-script-value-delete.test.ts` / `user-script-value-delete-oracle.ts`：单条 GM 值 DELETE 对照冻结旧 SQL／完整 wrapper，覆盖两个原始绑定、精确原生结果、两次 changes 与事件／异常顺序。`user-script-value-delete-native.test.ts` 验证 NULL／空子 ID、墓碑父、命中／缺失的只读错误、触发器、连接和既有事务通知，由 DB/all runner 串行执行并从 Vitest 精确排除。

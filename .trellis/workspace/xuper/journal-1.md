@@ -1456,3 +1456,38 @@ A7i完整集成通过，自动启动A7j GM值写入。
 ### Next Steps
 
 - A7j按已审设计实施并完成本地/远端完整门；Phase3/PR8保持开放。
+
+
+## Session 41: GM值写入全门验收并继续资源读取
+<!-- trellis-session: v=2 fp=92aefcf7aee99e63 -->
+
+**Date**: 2026-12-08
+**Task**: GM值写入全门验收并继续资源读取
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7j完整集成通过，自动启动A7k资源读取。
+
+### Main Changes
+
+- 迁移GM值identity查询及两分支写入，保留2/3/6绑定、nullable返回和JSON/通知/缓存顺序。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f4405a6a4093a27019836c8da9c01c6c889b72df` | refactor(scripts): 迁移GM值写入并保留空身份与缓存顺序 |
+| `e74aa625451345813c64fda34088daf48279ab29` | refactor(scripts): 迁移GM值写入并保留空身份与缓存顺序 (#63) |
+
+### Testing
+
+- [OK] 独立全范围FINAL_GO、完整types/lint/永久focused/native/runtime/all/UI/build、正常hooks/PR63/精确CI48048458121通过，详情见A7j ledger。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7k资源读取按已审合同完成实现与完整验收，Phase3/PR8继续开放。

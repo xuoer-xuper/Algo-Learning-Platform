@@ -27,6 +27,8 @@
 
 - `value-set.ts`：既有连接上的 id-only 查询与两个提前准备的普通写入工厂，保留 2/3/6 原始绑定、原生结果及 SQL NULL 等值行为。
 
+- `resource-reads.ts`：既有连接上的两条资源列表查询，保留 kind 分支、1/2 原始绑定、13 列与两种排序；BLOB／三时间保持原值，ID 类型如实可空，既有 kind／encoding 类型由单一来源导出。
+
 ## 3. 封装函数
 
 - 查询：`getAllScripts()`、`getEnabledScripts()`、`getScriptById(id)`、`getScriptByIdentity(namespace, identityName)`、`getLegacyScriptByIdentityName(identityName)`。
@@ -83,7 +85,18 @@ GM 值删除同样仅按 script_id/value_key 匹配，NULL／空子 ID 和墓碑
 
 GM 值写入先校验 scriptId/key 并序列化，再取库和时间。已有记录即使 ID 为 NULL 也进入 UPDATE；prepare 先于第一次 ID 读取，run 后通知，再次读取 ID 返回，可空返回类型如实反映已有存储。缺失时才生成 UUID 并 INSERT。runtime 保留仓库之后的 optional-chain 克隆／缓存写入：重入刷新可移除 Map 并跳过克隆；克隆失败在直接自动提交时保留之前的数据库与通知效果，逃逸既有外层事务时由该事务回滚并丢弃缓冲通知。
 
+资源列表保留 NULL／空子 ID 和墓碑父资源，不归一化 BLOB、时间或 kind。runtime 继续独立处理每个脚本的资源加载错误；材料化仍按声明数量、顺序、URL、integrity 和 fetched_at 校验，require 使用原 utf8 解码，resource 使用原 base64 转换。读取兼容范围为已验收的 13 列物理 schema。
+
 ## 5. 验证入口
+
+资源读取的独立旧实现差分与实际 runtime 接线：
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-resource-reads.test.ts tests/scripts/user-script-resource-runtime.test.ts
+```
+
+专用 Electron 原生资源读取套件由 `pnpm test:db` 和 `pnpm test:all` 串行执行。
 
 GM 值写入的独立旧实现差分与实际 runtime 接线：
 

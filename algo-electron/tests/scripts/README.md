@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `user-script-resource-runtime.test.ts`：真实 runtime 与仓库验证空 ID 资源仍可材料化、require 顺序、文本／二进制输出、fetched_at 为零，以及逐脚本读取失败与无效资源的既有处理。
+
 - `user-script-value-set-runtime.test.ts`：实际 runtime 与仓库验证新增／更新、NULL-ID 空更新后的缓存行为、SQL 失败、禁用脚本、通知先于普通缓存更新，以及重入刷新跳过克隆／缓存写入。克隆失败区分直接自动提交与逃逸外层事务的回滚语义。
 
 - `user-script-value-delete-runtime.test.ts`：实际 runtime 与仓库接线验证 GM 值删除成功、仅缓存命中、原生写入失败和禁用脚本；直接同步通知时数据库已删除而缓存尚在，返回后清除缓存，generation 保持。已有外层通知作用域仍按提交时机投递。

@@ -1123,3 +1123,7 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ## A7k 资源读取（后续设计，未激活）
 
 独立 DESIGN_GO / DRAFT_SPEC_GO 覆盖两个 SELECT、完整 13 列、原始 BLOB/时间与单一类型导出。仅在 A7j 精确集成通过并重核资源函数/schema/消费者来源后激活。见[设计](./research/a7k-resource-reads-design.md)和[独立复核](./research/a7k-resource-reads-design-review.md)。
+
+## A7k 脚本资源读取（2026-12-08 实施 GO）
+
+合同为 project/drizzle-user-script-resource-reads.md；两个显式 handle helper、raw13 projection 与原 ternary。保持 frozen13 schema 范围、NULL/空ID、墓碑父、原始内容及 raw timestamps；有限独立oracle/focused/native/actualruntime，不引入新成本工程。

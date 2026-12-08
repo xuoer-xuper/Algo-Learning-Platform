@@ -976,10 +976,20 @@ No active phase is complete merely because this slice is accepted.
 - [x] helper/最小wrapper/准确nullable返回与独立oracle/focused41通过，2/3/6绑定和全部原顺序保持。
 - [x] native9/74closed与runtime11通过；精确runner/4README及旧断言保持。
 - [x] 独立FINAL_GO、完整2types/full lint/UTC271、父串行all277files4912tests/UI23/build通过；1262source/12reviewed与原D62保持。
-- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+- [x] workf4405a6正常hooks/立即push，PR63CI48046501965、squashe74aa62同受测树27dd4572、精确PR8CI48048458121通过，自动继续A7k。
 
 核心拥有helper/wrapper/oracle/focused；第二实施拥有native/runtime测试；父拥有runner/规范/记录/Git与实际验证。最多3活跃代理，无递归。
 
 ## A7k 资源读取（后续设计，未激活）
 
 独立 DESIGN_GO / DRAFT_SPEC_GO 覆盖两个 SELECT、完整 13 列、原始 BLOB/时间与单一类型导出。仅在 A7j 精确集成通过并重核资源函数/schema/消费者来源后激活。见[设计](./research/a7k-resource-reads-design.md)和[独立复核](./research/a7k-resource-reads-design-review.md)。
+
+## A7k 脚本资源读取（2026-12-08 实施 GO）
+
+- [x] 独立设计/规范GO、A7j精确集成与来源重核通过；从受测合并提交激活分支。
+- [x] helper/最小wrapper/type导出与独立oracle/focused37通过，保留raw13/2或1绑定/两排序。
+- [x] native9/12closed与runtime15通过；精确runner/4README与旧断言保持。
+- [x] 独立FINAL_GO、完整2types/full lint/UTC329、父串行all279files4964tests/UI23/build通过；1267source/12reviewed/原D62保持。
+- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+
+core拥有helper/wrapper/oracle/focused；第二实施拥有native/runtime；父拥有runner/README/spec/记录/Git及串行实际门，最多3活跃代理，无递归。
