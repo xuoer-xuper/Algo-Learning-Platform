@@ -25,6 +25,8 @@
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
+- `value-set.ts`：既有连接上的 id-only 查询与两个提前准备的普通写入工厂，保留 2/3/6 原始绑定、原生结果及 SQL NULL 等值行为。
+
 ## 3. 封装函数
 
 - 查询：`getAllScripts()`、`getEnabledScripts()`、`getScriptById(id)`、`getScriptByIdentity(namespace, identityName)`、`getLegacyScriptByIdentityName(identityName)`。
@@ -79,7 +81,18 @@ GM 值读取只按 script_id/value_key 查询，墓碑父行及 NULL/空子 ID �
 
 GM 值删除同样仅按 script_id/value_key 匹配，NULL／空子 ID 和墓碑父不改变删除范围。runtime 先校验脚本启用、调用仓库，再清除 Map 中的 key；仓库返回 false 也清除，抛错则保留。无外层通知作用域时，监听者在缓存清除前收到 scripts 通知；已有事务作用域继续在提交后投递。删除不增加 generation。
 
+GM 值写入先校验 scriptId/key 并序列化，再取库和时间。已有记录即使 ID 为 NULL 也进入 UPDATE；prepare 先于第一次 ID 读取，run 后通知，再次读取 ID 返回，可空返回类型如实反映已有存储。缺失时才生成 UUID 并 INSERT。runtime 保留仓库之后的 optional-chain 克隆／缓存写入：重入刷新可移除 Map 并跳过克隆；克隆失败在直接自动提交时保留之前的数据库与通知效果，逃逸既有外层事务时由该事务回滚并丢弃缓冲通知。
+
 ## 5. 验证入口
+
+GM 值写入的独立旧实现差分与实际 runtime 接线：
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-value-set.test.ts tests/scripts/user-script-value-set-runtime.test.ts
+```
+
+专用 Electron 原生写入套件由 `pnpm test:db` 和 `pnpm test:all` 串行执行。
 
 GM 值删除的独立旧实现差分与实际 runtime 接线：
 

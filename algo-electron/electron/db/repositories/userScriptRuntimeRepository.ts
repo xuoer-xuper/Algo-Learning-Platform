@@ -4,6 +4,11 @@ import { nowMillis } from '../../shared/time'
 import { emitDataChanged } from '../../shared/dataEvents'
 import { deleteUserScriptValueRow } from './userScript/value-delete'
 import {
+  findUserScriptValueIdentityRow,
+  prepareInsertUserScriptValueRow,
+  prepareUpdateUserScriptValueRow,
+} from './userScript/value-set'
+import {
   findUserScriptValueRow,
   listUserScriptValueRows,
   type UserScriptValueDatabaseRow,
@@ -80,41 +85,28 @@ export interface UserScriptUpdateStateInput {
   lastError?: string | null
 }
 
-export function setUserScriptValue(scriptId: string, key: string, value: unknown): string {
+export function setUserScriptValue(scriptId: string, key: string, value: unknown): string | null {
   const normalizedScriptId = requireNonEmpty(scriptId, 'scriptId')
   const normalizedKey = requireNonEmpty(key, 'key')
   const valueJson = serializeJson(value)
   const db = getDb()
   const now = nowMillis()
-  const existing = db
-    .prepare(
-      `
-    SELECT id FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .get(normalizedScriptId, normalizedKey) as { id: string } | undefined
+  const existing = findUserScriptValueIdentityRow(db, normalizedScriptId, normalizedKey)
 
   if (existing) {
-    db.prepare(
-      `
-      UPDATE user_script_values
-      SET value_json = ?, updated_at = ?
-      WHERE id = ?
-    `,
-    ).run(valueJson, now, existing.id)
+    prepareUpdateUserScriptValueRow(db).run({ valueJson, now, id: existing.id })
     emitDataChanged(['scripts'])
     return existing.id
   }
 
   const id = crypto.randomUUID()
-  db.prepare(
-    `
-    INSERT INTO user_script_values (
-      id, script_id, value_key, value_json, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?)
-  `,
-  ).run(id, normalizedScriptId, normalizedKey, valueJson, now, now)
+  prepareInsertUserScriptValueRow(db).run({
+    id,
+    scriptId: normalizedScriptId,
+    key: normalizedKey,
+    valueJson,
+    now,
+  })
   emitDataChanged(['scripts'])
   return id
 }

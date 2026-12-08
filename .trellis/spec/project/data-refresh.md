@@ -92,6 +92,14 @@ window.api.data.onChanged(handler: (payload: DataChangedPayload) => void): () =>
   topics and retains the original new/reused-file cleanup rules. Do not add a
   changes/existence gate or generalize this to new no-op writes; see
   drizzle-user-script-create.md.
+- GM value setting has a preservation-only exception: both nonthrowing INSERT
+  and UPDATE runs emit scripts without reading the native result. A found NULL
+  child ID still executes `WHERE id = ?` with null, changes no rows, emits and
+  returns null. Diagnostic IGNORE and post-lookup disappearance also retain the
+  event. Direct runtime notification precedes the optional-chain clone/cache
+  update; a reentrant refresh can remove the cache and skip both. Existing outer
+  rollback discards buffered topics. See drizzle-user-script-value-set.md;
+  do not generalize this legacy behavior to new no-op mutations.
 - Wrap the synchronous **transaction invocation**, including commit, in
   `withDataChangeTransaction`. Successful nested scopes merge into the parent;
   failed scopes discard their own changes and rethrow. The outermost successful

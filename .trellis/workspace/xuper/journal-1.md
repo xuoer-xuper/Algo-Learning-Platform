@@ -1420,3 +1420,39 @@ A7h完整集成通过，自动启动A7i单条DELETE。
 ### Next Steps
 
 - A7i单条GM值删除按已审设计实施并完成本地/远端完整门；Phase3/PR8保持开放。
+
+
+## Session 40: GM值删除全门验收并继续值写入
+<!-- trellis-session: v=2 fp=356890264ebe0703 -->
+
+**Date**: 2026-12-08
+**Task**: GM值删除全门验收并继续值写入
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7i完整集成通过，自动启动A7j GM值写入。
+
+### Main Changes
+
+- 迁移单条GM值DELETE，保留raw绑定/native结果/两次changes和通知与缓存顺序。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `ff6d9cf50792b37708d6cbeda4cd83550b95c832` | refactor(scripts): 迁移GM值删除并保留通知与缓存顺序 |
+| `233f57c1b32abb854af707fd92e73245d942643a` | refactor(scripts): 迁移GM值删除并保留通知与缓存顺序 (#62) |
+
+### Testing
+
+- [OK] 独立FINAL_GO、2types/full lint/UTC201、focused34/runtime6/native8、full4860/UI23/build、正常hooks/PR62/精确CI48036493575通过。
+- [OK] 1257source/12reviewed/原D62保持，首次新增safeIntegers预期诊断已留存。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7j按已审设计实施并完成本地/远端完整门；Phase3/PR8保持开放。

@@ -962,10 +962,24 @@ No active phase is complete merely because this slice is accepted.
 - [x] 核心helper/最小wrapper及独立oracle/focused34通过，保留两bindings/native result/双changes，33无关声明保持；新增safeIntegers断言首错及修正来源已保留。
 - [x] actualnative8/74closed与真实runtime6/6closed首轮通过，精确runner/4README及docs通过，旧断言不变。
 - [x] 独立FINAL_GO无修正；完整2types/full lint/UTC201首轮通过；父native8/74closed、首all275文件4860项/全部native-Electron/UI23和build通过；1257source/12reviewed及原D62保持。
-- [ ] 正常hooks/立即push、featureCI/受测squash树/精确integrationCI后自动下一项。
+- [x] workff6d9cf正常hooks/立即push，PR62CI48034834419通过，squash233f57c同受测树89136edd，精确PR8CI48036493575通过，自动继续A7j。
 
 核心实施拥有helper/runtime repository/oracle/focused；第二实施拥有native/runtime测试。父拥有runner/规范/记录/Git及实际验证。最多3活跃代理，无递归。
 
 ## A7j GM 值写入（后续设计，未激活）
 
 三查询设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；保留nullable返回、prepare/ID/JSON/UUID顺序，并明确optional-chain/reentrant refresh及clone失败在direct autocommit和外层事务的区别。仅在A7i精确集成CI通过后固化并实施。见[设计](./research/a7j-user-script-value-set-design.md)与[独立复核](./research/a7j-user-script-value-set-design-review.md)。
+
+## A7j GM 值写入（2026-12-08 实施 GO）
+
+- [x] 独立DESIGN_GO/DRAFT_SPEC_GO、A7i精确集成通过，固化规范并从受测提交创建codex/drizzle-user-script-value-set。
+- [x] helper/最小wrapper/准确nullable返回与独立oracle/focused41通过，2/3/6绑定和全部原顺序保持。
+- [x] native9/74closed与runtime11通过；精确runner/4README及旧断言保持。
+- [x] 独立FINAL_GO、完整2types/full lint/UTC271、父串行all277files4912tests/UI23/build通过；1262source/12reviewed与原D62保持。
+- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+
+核心拥有helper/wrapper/oracle/focused；第二实施拥有native/runtime测试；父拥有runner/规范/记录/Git与实际验证。最多3活跃代理，无递归。
+
+## A7k 资源读取（后续设计，未激活）
+
+独立 DESIGN_GO / DRAFT_SPEC_GO 覆盖两个 SELECT、完整 13 列、原始 BLOB/时间与单一类型导出。仅在 A7j 精确集成通过并重核资源函数/schema/消费者来源后激活。见[设计](./research/a7k-resource-reads-design.md)和[独立复核](./research/a7k-resource-reads-design-review.md)。

@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `user-script-value-set.test.ts` / `user-script-value-set-oracle.ts`：冻结旧 setter 与三条 SQL，验证 identity SELECT、普通 UPDATE／INSERT 的精确绑定和准备／取值／通知顺序。`user-script-value-set-native.test.ts` 保留 NULL／空身份、墓碑父、约束／触发器／只读及外层事务行为，由 DB/all runner 串行执行并从 Vitest 精确排除。
+
 - `user-script-value-delete.test.ts` / `user-script-value-delete-oracle.ts`：单条 GM 值 DELETE 对照冻结旧 SQL／完整 wrapper，覆盖两个原始绑定、精确原生结果、两次 changes 与事件／异常顺序。`user-script-value-delete-native.test.ts` 验证 NULL／空子 ID、墓碑父、命中／缺失的只读错误、触发器、连接和既有事务通知，由 DB/all runner 串行执行并从 Vitest 精确排除。
 - `user-script-value-reads.test.ts` / `user-script-value-reads-oracle.ts`：两条 GM 值读取对照独立旧 SQL/mapper，验证完整六列、原始时间、可空子 ID、精确参数、JSON 解析与错误顺序。`user-script-value-reads-native.test.ts` 通过 DB/all runner 串行验证实际 Electron/SQLite 的绑定、只读与连接行为，并从 Vitest 精确排除。
 

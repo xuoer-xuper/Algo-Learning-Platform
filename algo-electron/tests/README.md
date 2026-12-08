@@ -37,6 +37,7 @@
   - 用户脚本普通动态更新以独立旧实现对照选中字段、原始绑定、空更新及双 getter／changes 顺序；实际 Electron 和真实 SAVE／TOGGLE／installer 回归分别验证原生行为与调用链事务、文件和刷新边界。
   - GM 值 get/list 以独立旧 SQL/mapper 对照完整六列、可空子 ID、原始时间和 JSON 顺序；真实 Electron 专项与实际 runtime 接线分别覆盖原生连接及逐脚本错误隔离。
   - GM 值删除以独立旧 SQL／完整 wrapper 对照两个原始绑定、原生结果和两次 changes；真实 Electron 专项验证空子 ID、墓碑父、只读错误和事务通知，实际 runtime 接线验证成功、缺失、失败及通知与缓存清理顺序。
+  - GM 值写入以独立旧 SQL／完整 wrapper 对照 identity lookup 与两分支写入的 2/3/6 原始绑定、两次 ID 读取和 JSON／时钟／UUID 顺序；原生套件及实际 runtime 覆盖可空身份、事务、通知、克隆与缓存行为。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`
