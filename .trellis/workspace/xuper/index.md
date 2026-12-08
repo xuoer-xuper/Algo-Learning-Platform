@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 36
-- **Last Active**: 2026-12-06
+- **Total Sessions**: 37
+- **Last Active**: 2026-12-07
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1313 | Active |
+| `journal-1.md` | ~1350 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 37 | 2026-12-07 | 独立认领原生保留集成验收并继续事务更新 | `34ed6e259e08573d28ad7426b414551bfaf9f068`, `b84538507edfb830eb51d9072419ca83f65aafa5` | `codex/drizzle-transactional-legacy-update` |
 | 36 | 2026-12-06 | 脚本动态更新集成验收并继续独立认领验证 | `a120e3c2514a25d4e72b56b6291ec67a412fe6af`, `52eccfa988ab8e7dbfe862f41f947926eaff5c08` | `codex/drizzle-legacy-claim-retention` |
 | 35 | 2026-12-06 | 脚本创建集成验收并继续动态更新可行性 | `8e7d0b1`, `c86143d` | `codex/drizzle-user-script-update` |
 | 34 | 2026-12-05 | 用户脚本删除集成验收并推进创建可行性 | `d523a0a`, `64a47e3` | `codex/drizzle-user-script-create` |

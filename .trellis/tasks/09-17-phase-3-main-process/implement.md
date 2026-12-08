@@ -61,9 +61,21 @@
 - [x] 独立PRE_NATIVE_GO后父首轮actualnative11normal／3policy8variants／12seams／6lifecycle通过，25连接全闭、384源稳定，首bundle与静态bundle一致。
 - [x] 独立最终RETENTION_GO；A7e精确集成52eccfa／CI47633338384通过，384执行输入重新核验无变化，父按持续授权采纳单条原生例外并同步规范／清单。
 - [x] 独立RECORD_GO无发现，context181／173与docs首轮通过；103本地链接有效，1242产品源／384执行输入保持。
-- [ ] 正常hooks／立即push、精确featureCI／受测树／integrationCI。
+- [x] work34ed6e2／PR59CI47754378886／squashb845385／testedtreeaa89b130／精确PR8CI47756294340全部通过；正常hooks／立即push首次EPERM证据保留，同提交完整正常重试通过，1242源／384输入／原D62保持。
 
-产品与旧测试不变。无需为纯记录重复原生或完整all/build，正常钩子照常执行。A7g事务式legacy认领／内容更新仅源码草案，无实施授权或候选证据。最多3活跃代理、无递归。
+产品与旧测试不变。纯记录无需重复原生或完整all/build，正常钩子已完整通过。A7g在本批验收后按下节进入隔离可行性，产品仍待其独立实际证据门。最多3活跃代理、无递归。
+
+## A7g 事务式 legacy 认领与更新（2026-12-07 实施 GO）
+
+- [x] 前序A7f正常全门集成PR59／b845385／精确CI47756294340，从受测树创建codex/drizzle-transactional-legacy-update。
+- [x] 独立源码GO_WITH_REQUIREMENTS，采纳ignored字段不可读、原namespace负对照、两层真实COMMIT和update-service第三入口四项澄清。
+- [x] 隔离公共双helper／原wrapper／独立oracle与完整strict2／typedlint首轮通过；独立CORE_STATIC_GO确认486→490／355→359全部入口、原SQL／wrapper来源及3／4..20参数，有限probe／runner继续准备。
+- [x] 独立PRE_NATIVE_GO后父首轮actualnative55／seams32／controls8／plans4／cost3通过；真实old/candidate installer各14场景／6成本，176连接全闭、418输入稳定，首次仅static变量名误报保留。
+- [x] 独立IMPLEMENTATION_GO，父接受已测有界安装路径成本并固化drizzle-user-script-transactional-claim.md，激活最小产品迁移与永久回归。
+- [x] 最小wrapper／helper、focused76／actualnative9（77closed）／真实caller39（39closed）通过；独立FINAL_GO无发现，完整types2／lint／新旧14文件255通过；首轮all271文件、4789通过/1既有跳过／全部native-Electron／UI23及build通过，1247源／12受审文件稳定，原D62保持。
+- [ ] 正常hooks／立即push，精确featureCI／受测squash树／integrationCI后自动下一项。
+
+核心实施代理拥有legacy-claim helper／mutations最小替换／新oracle与focused；第二实施代理拥有新增native及caller测试。父拥有规范／任务／runner／README／Git与串行实际门，最终完整复核独立。最多3活跃代理、无递归。其他产品与旧测试保持。
 
 ## A6g 站点列表执行边界（2026-12-04）
 

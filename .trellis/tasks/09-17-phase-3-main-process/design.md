@@ -34,6 +34,12 @@ A7d精确集成已通过。完整strict2／typed及full lint、旧wrapper来源�
 
 首次actualnative在新run-cgrRSo中15.684秒通过11normal／3policy（8variants）／12seams／6lifecycle，25连接全关。原canonical冲突返回false，而plain抛UNIQUE；BEFORE audit在IGNORE后保留、plain/catch/prefilter均不同；AFTER内部NOTNULL后的marker也区分策略。真实WAL事务COMMIT失败和caught inner rollback保持原scope。Direct DELETE/FULL与actual WAL/NORMAL分别披露，无性能或任意DDL等价主张。独立RETENTION_GO以及A7e exactCI47633338384通过后，父核验384执行输入完全不变并登记该例外。记录变更仍经过正常hooks／立即push和特性／精确集成CI。
 
+## A7g 事务式 legacy 认领与更新设计（2026-12-07 实施 GO）
+
+[设计](./research/a7g-transactional-legacy-design.md)与[独立源码复核](./research/a7g-transactional-legacy-design-review.md)限定专用双helper：第一句eager prepare发生在clock1前；第二句selected-only单行CTE承载17可选值／clock2／id／原namespace，clock2仍在prepare前。完整原wrapper、严格单次changes和catch／transaction边界保持。保留忽略字段不可读，诊断namespace变更负对照，顶层与installer外层真实COMMIT两条门及第三个update-service入口。
+
+前序A7f已经PR59／b845385／精确CI47756294340验收。完整strict2／typedlint、精确候选来源／执行前复核、首轮actualnative55／seams32／controls8及真实WAL installer各14场景／6成本通过，176连接关闭、418输入稳定。独立IMPLEMENTATION_GO后父接受有界成本并固化[执行规范](../../spec/project/drizzle-user-script-transactional-claim.md)，激活专用helper／最小wrapper与永久回归。旧测试、schema、其他产品、用户库与原D62保持。
+
 ## A6g 站点列表设计（2026-12-04）
 
 具体边界见 [研究](./research/a6g-site-list-design.md)、[独立复核](./research/a6g-site-list-design-review.md) 和 [执行规范](../../spec/project/drizzle-site-lists.md)。采用两个零绑定 raw16 Drizzle SELECT、原 mapper body 加字符串/可空读取 overload，以及独立共享读取 schema。原查询顺序、JSON 失败顺序、全部行及 string 输入保持。凭据在首次匹配之后拒绝 NULL，不能拓宽作用域；解析器保留 adapter 兜底再拒绝 NULL 配置身份；三处 UI 使用各自 ID 规则和匿名序号 key。永久旧 SQL oracle、原生和跨层回归作为候选证明，不重复制作临时服务副本。此节授权本边界实施，尚未声称最终验收通过。

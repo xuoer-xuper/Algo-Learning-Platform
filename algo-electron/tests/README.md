@@ -177,6 +177,8 @@ npx vitest run tests/coach/arkClient.test.ts
 npx playwright test tests\ui\rendererScreenshots.pw.spec.ts --grep "narrow container"
 ```
 
+事务式 legacy 脚本认领的 focused/调用方回归可执行 `npx vitest run tests/db/user-script-legacy-claim.test.ts tests/ipc/user-script-legacy-claim-callers.test.ts`。其实际 Electron 原生套件由 `test:db` 和 `test:all` 串行执行，保持与普通 Vitest 的运行时隔离。
+
 ## 4. 新增测试规则
 
 - 行为变化必须优先补靠近变更点的测试。

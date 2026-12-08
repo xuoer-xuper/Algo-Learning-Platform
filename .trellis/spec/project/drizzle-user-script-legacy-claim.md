@@ -6,6 +6,9 @@ On2026-12-06 the parent accepts independent RETENTION_GO and retains the
 single native `UPDATE OR IGNORE` in `claimLegacyScriptIdentity` under the
 maintainer's standing authorization. A7e is integrated at52eccfa with exact
 PR8 CI47633338384 passing; all384 executed inputs remain identical after merge.
+The record is integrated at PR59/squashb845385 with tested treeaa89b130
+and exact PR8 CI47756294340 passing on2026-12-07. Normal hooks and
+full4675/UI23 push retry pass; the first EPERM log is retained, cause unproven.
 This exception is limited to that standalone function and follows it if moved.
 It does not cover either ordinary UPDATE in `updateScriptWithLegacyClaim`.
 

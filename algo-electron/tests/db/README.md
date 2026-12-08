@@ -72,6 +72,8 @@
 - `notes-content-writes.test.ts` / `notes-content-oracle.ts`：A5d单行CTE正文更新与独立原SQL对照，复用不变的A5a正文编排oracle；保留四个原始绑定、原生结果、文件/时钟/字数/SQL顺序与catch边界，成功零变更仍通知且不读changes。旧focused/原生应用观察器仅增加固定CTE识别，原断言和故障注入不变。
 - `notes-create-writes.test.ts` / `notes-create-oracle.ts`：A5e立即准备的CTE/INSERT SELECT工厂，以独立原INSERT和创建编排对照九个绑定、三次输入读取、文件先行及忽略结果语义。原生和真实应用套件追加约束/触发器/事务及实际创建文件回归，不改旧观察器；显式NULL只按030结构验收，不把SQL回滚当作文件恢复。
 
+- `user-script-legacy-claim.test.ts` / `user-script-legacy-claim-oracle.ts`：事务式 legacy 认领对照独立原函数，保留 17 字段读取、两次时钟、原 namespace、严格 changes 与空内容回滚。`user-script-legacy-claim-native.test.ts` 通过真实 Electron/SQLite 验证约束、触发器、实际 COMMIT 及嵌套事务，由 DB/all runner 串行执行并从 Vitest 精确排除。
+
 ## 3. 运行方式
 
 ```powershell

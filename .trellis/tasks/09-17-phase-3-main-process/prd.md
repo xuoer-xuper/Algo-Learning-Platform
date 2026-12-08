@@ -36,7 +36,11 @@ A7d已通过PR57／squashc86143d／精确CI47527343796验收。下一项只研�
 
 ### A7f：独立 legacy 认领保留原生（2026-12-06 实际证据与独立复核通过）
 
-仅将 `claimLegacyScriptIdentity` 的一条 `UPDATE OR IGNORE` 登记为明确已审定的原生例外，产品原文及既有测试保持。Drizzle0.45.4公开UPDATE不能表达该冲突策略；首轮实际Electron11normal／3policy共8变体／12seams／6lifecycle通过，25连接全关。canonical UNIQUE和两个trigger诊断证明普通UPDATE、catch-false和预过滤不能完整保留原行为。独立RETENTION_GO后，父按持续推进授权采纳；A7e精确集成通过且384执行输入未变。执行合同见[独立认领规范](../../spec/project/drizzle-user-script-legacy-claim.md)。实际installer使用的 `updateScriptWithLegacyClaim` 及其两条普通UPDATE仍待单独设计，不由本例外收口。正常提交推送及本记录精确CI门仍须完成。
+仅将 `claimLegacyScriptIdentity` 的一条 `UPDATE OR IGNORE` 登记为明确已审定的原生例外，产品原文及既有测试保持。Drizzle0.45.4公开UPDATE不能表达该冲突策略；首轮实际Electron11normal／3policy共8变体／12seams／6lifecycle通过，25连接全关。canonical UNIQUE和两个trigger诊断证明普通UPDATE、catch-false和预过滤不能完整保留原行为。独立RETENTION_GO后，父按持续推进授权采纳；A7e精确集成通过且384执行输入未变。执行合同见[独立认领规范](../../spec/project/drizzle-user-script-legacy-claim.md)。实际installer使用的 `updateScriptWithLegacyClaim` 及其两条普通UPDATE仍待单独设计，不由本例外收口。正常提交推送、PR59CI47754378886、squashb845385同受测树及精确PR8CI47756294340均已通过；首次pre-push EPERM与同提交完整重试记录保留。
+
+### A7g：事务式 legacy 认领与内容更新（2026-12-07 实施 GO）
+
+A7f已集成b845385且精确CI47756294340通过。只迁移updateScriptWithLegacyClaim的两条普通UPDATE，保留一个现有事务、两次时钟、17字段双读取／selected-only及未读的四设置字段、严格changes===1、空内容回滚、第二句原namespace筛选和通知／catch边界。实际installer的资源／state／文件清理、local／remote／update-service入口行为保持。独立源码评审及四项澄清已采纳；完整strict／原生55／接缝32／因果8／有限成本和真实WAL installer对照已在首轮通过，176连接关闭，418输入稳定。独立实际证据IMPLEMENTATION_GO后按持续授权进入产品实施，最终本地与远端验收仍待完成。详见[设计](./research/a7g-transactional-legacy-design.md)与[独立复核](./research/a7g-transactional-legacy-design-review.md)。
 
 > **2026-11-07 启动评审**：阶段2已合入dev并归档。当前schema为25表（24个应用表和迁移
 > 台账）、82个INTEGER时间列；旧计数只作历史估计。新基础代码位于`src/main/db/`，既有
