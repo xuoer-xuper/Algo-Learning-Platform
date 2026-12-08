@@ -6,6 +6,7 @@
 
 ## 2. 当前覆盖
 
+- `user-script-value-delete.test.ts` / `user-script-value-delete-oracle.ts`：单条 GM 值 DELETE 对照冻结旧 SQL／完整 wrapper，覆盖两个原始绑定、精确原生结果、两次 changes 与事件／异常顺序。`user-script-value-delete-native.test.ts` 验证 NULL／空子 ID、墓碑父、命中／缺失的只读错误、触发器、连接和既有事务通知，由 DB/all runner 串行执行并从 Vitest 精确排除。
 - `user-script-value-reads.test.ts` / `user-script-value-reads-oracle.ts`：两条 GM 值读取对照独立旧 SQL/mapper，验证完整六列、原始时间、可空子 ID、精确参数、JSON 解析与错误顺序。`user-script-value-reads-native.test.ts` 通过 DB/all runner 串行验证实际 Electron/SQLite 的绑定、只读与连接行为，并从 Vitest 精确排除。
 
 - `user-script-list-reads.test.ts` / `user-script-list-oracle.ts`：两条完整用户脚本列表与独立原 SQL／mapper 对照，验证二十七列、三个原始时间、零绑定、活动/启用条件、原顺序及可空 ID 行保留。

@@ -39,6 +39,7 @@ export default defineConfig({
       'tests/db/user-script-update-native.test.ts',
       'tests/db/user-script-legacy-claim-native.test.ts',
       'tests/db/user-script-value-reads-native.test.ts',
+      'tests/db/user-script-value-delete-native.test.ts',
       'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',

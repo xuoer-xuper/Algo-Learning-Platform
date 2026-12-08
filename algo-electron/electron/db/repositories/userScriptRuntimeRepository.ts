@@ -2,6 +2,7 @@ import crypto from 'node:crypto'
 import { getDb } from '../connection'
 import { nowMillis } from '../../shared/time'
 import { emitDataChanged } from '../../shared/dataEvents'
+import { deleteUserScriptValueRow } from './userScript/value-delete'
 import {
   findUserScriptValueRow,
   listUserScriptValueRows,
@@ -129,14 +130,7 @@ export function listUserScriptValues(scriptId: string): UserScriptValue[] {
 }
 
 export function deleteUserScriptValue(scriptId: string, key: string): boolean {
-  const result = getDb()
-    .prepare(
-      `
-    DELETE FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .run(scriptId, key)
+  const result = deleteUserScriptValueRow(getDb(), scriptId, key)
   if (result.changes > 0) emitDataChanged(['scripts'])
   return result.changes > 0
 }
