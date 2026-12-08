@@ -417,3 +417,7 @@ meaningful regressions, not reruns alone. See [bounded plan](./research/ci-nativ
 Maintainer clarification: native UI was disturbed by manual mouse/window movement.
 Reset ordinary fixture startup to center; preserve chart behavior and assertions.
 Keep the independently proven install recovery and interrupted-drag cleanup.
+
+### A7h：GM 值读取（2026-12-08 实施 GO）
+
+A7g已通过PR60/精确CI47988710581。按独立DESIGN_GO仅迁移getUserScriptValue/listUserScriptValues两条SELECT；保持原mapper/JSON.parse/原始时间/顺序和错误，schema-derived child id如实可空，runtime产品不改。其余子表及set/delete留后续。永久有限oracle/focused/native/runtimecaller、独立全范围review及正常本地/远端门仍待完成。

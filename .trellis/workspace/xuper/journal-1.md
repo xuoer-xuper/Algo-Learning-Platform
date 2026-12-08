@@ -1348,3 +1348,39 @@ A7f原生例外记录通过全部门，从受测合并提交继续A7g事务式�
 ### Next Steps
 
 - A7g独立源码复核后开展两条事务UPDATE隔离候选证明，通过原生及独立评审再实施；PR8草稿、阶段3不归档。
+
+
+## Session 38: 事务认领更新全门集成验收并继续GM值读取
+<!-- trellis-session: v=2 fp=b1e786fe1cad81ec -->
+
+**Date**: 2026-12-08
+**Task**: 事务认领更新全门集成验收并继续GM值读取
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7g全部门通过，自动从精确合并提交启动A7h。
+
+### Main Changes
+
+- 迁移事务内两条普通UPDATE，保持双时钟、字段读取、严格行数、回滚及通知边界。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `2d10583faa45959e645672d9df92639fa4101bf5` | refactor(scripts): 迁移事务认领并保留内容更新回滚 |
+| `30fdbaa53cb43b826ff67954cab5343cc5455be6` | refactor(scripts): 迁移事务认领并保留内容更新回滚 (#60) |
+
+### Testing
+
+- [OK] focused76/native9/caller39、独立review/完整2types/lint/UTC255、full4789pass+1skip/UI23/build/正常hooks与PR60及精确CI47988710581通过。
+- [OK] 1247source/12reviewed/原D62保持；首轮诊断均保留。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7h只迁移两条GM值SELECT与必要nullable类型，独立设计GO，按完整门推进；阶段3与PR8保持开放。

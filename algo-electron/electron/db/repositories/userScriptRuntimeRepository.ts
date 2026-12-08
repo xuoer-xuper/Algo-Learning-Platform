@@ -2,19 +2,17 @@ import crypto from 'node:crypto'
 import { getDb } from '../connection'
 import { nowMillis } from '../../shared/time'
 import { emitDataChanged } from '../../shared/dataEvents'
+import {
+  findUserScriptValueRow,
+  listUserScriptValueRows,
+  type UserScriptValueDatabaseRow,
+} from './userScript/value-reads'
 
 export type UserScriptResourceKind = 'require' | 'resource'
 export type UserScriptResourceEncoding = 'binary' | 'utf8'
 export type UserScriptUpdateStatus = 'idle' | 'checking' | 'current' | 'available' | 'error'
 
-interface UserScriptValueRow {
-  id: string
-  script_id: string
-  value_key: string
-  value_json: string
-  created_at: number
-  updated_at: number
-}
+type UserScriptValueRow = UserScriptValueDatabaseRow
 
 export interface UserScriptValue extends Omit<UserScriptValueRow, 'value_json'> {
   value: unknown
@@ -121,27 +119,12 @@ export function setUserScriptValue(scriptId: string, key: string, value: unknown
 }
 
 export function getUserScriptValue(scriptId: string, key: string): UserScriptValue | null {
-  const row = getDb()
-    .prepare(
-      `
-    SELECT * FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .get(scriptId, key) as UserScriptValueRow | undefined
+  const row = findUserScriptValueRow(getDb(), scriptId, key)
   return row ? normalizeValue(row) : null
 }
 
 export function listUserScriptValues(scriptId: string): UserScriptValue[] {
-  const rows = getDb()
-    .prepare(
-      `
-    SELECT * FROM user_script_values
-    WHERE script_id = ?
-    ORDER BY value_key ASC
-  `,
-    )
-    .all(scriptId) as UserScriptValueRow[]
+  const rows = listUserScriptValueRows(getDb(), scriptId)
   return rows.map(normalizeValue)
 }
 

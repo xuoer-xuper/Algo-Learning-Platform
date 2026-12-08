@@ -20,6 +20,7 @@
   two independent changes checks and scripts notification between them.
 - `create.ts`：在既有连接上提前准备公共单行 CTE 与 INSERT SELECT，按原顺序绑定二十六个原始值并写入二十七列；`deleted_at` 使用 SQL NULL，两个时间参数复用捕获的数值。
 - `update.ts`：在既有连接上用公共单行 CTE 保留动态更新的参数顺序，只 SET 本次选中的字段和 `updated_at`，直接返回原生结果。
+- `value-reads.ts`：为 runtime repository 的 GM 值 get/list 提供完整六列 Drizzle 读取，保留两个原始时间标量、可空子记录 ID 和 value_key 升序；原 JSON mapper 与错误顺序保持。
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
 
@@ -72,6 +73,8 @@ file unlink follow it. Active null-ID survivors still protect shared files.
 Projection compatibility covers the frozen030 27-column table. Externally added,
 missing or reordered columns can change shape/order or preparation errors compared
 with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered.
+
+GM 值读取只按 script_id/value_key 查询，墓碑父行及 NULL/空子 ID 仍返回；公共读取类型如实允许 null ID。既有运行时只消费 value_key/value，单脚本解析失败仍记录错误并保留其他脚本。等价范围限定冻结的六列 schema，外部新增列不属于显式投影承诺。
 
 ## 5. 验证入口
 

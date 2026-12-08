@@ -73,7 +73,7 @@
 - [x] 独立PRE_NATIVE_GO后父首轮actualnative55／seams32／controls8／plans4／cost3通过；真实old/candidate installer各14场景／6成本，176连接全闭、418输入稳定，首次仅static变量名误报保留。
 - [x] 独立IMPLEMENTATION_GO，父接受已测有界安装路径成本并固化drizzle-user-script-transactional-claim.md，激活最小产品迁移与永久回归。
 - [x] 最小wrapper／helper、focused76／actualnative9（77closed）／真实caller39（39closed）通过；独立FINAL_GO无发现，完整types2／lint／新旧14文件255通过；首轮all271文件、4789通过/1既有跳过／全部native-Electron／UI23及build通过，1247源／12受审文件稳定，原D62保持。
-- [ ] 正常hooks／立即push，精确featureCI／受测squash树／integrationCI后自动下一项。
+- [x] work2d10583正常hooks／立即push，PR60CI47987802244通过；squash30fdbaa与受测树ec0ad49f一致，精确PR8CI47988710581通过，自动激活A7h。
 
 核心实施代理拥有legacy-claim helper／mutations最小替换／新oracle与focused；第二实施代理拥有新增native及caller测试。父拥有规范／任务／runner／README／Git与串行实际门，最终完整复核独立。最多3活跃代理、无递归。其他产品与旧测试保持。
 
@@ -941,3 +941,17 @@ No active phase is complete merely because this slice is accepted.
 - [x] Work637c17b passed normal hooks/push and PR52CI47129128148. On2026-12-04,
   user-approved squash5c8b548 preserved testedtree852fb9c8; PR8CI47277672200
   passed247files/4058tests and UI19/19. Stage3 remains in_progress.
+
+## A7h GM 值读取（2026-12-08 实施 GO）
+
+- [x] 完整源码/消费者研究及独立DESIGN_GO，前序A7g精确集成通过，父固化规范并从受测提交切出codex/drizzle-user-script-value-reads。
+- [x] 核心helper/两query/type最小替换与独立oracle/focused27完成；首格式化/lint/来源审计通过，30无关顶层声明和原mapper保持，四份SQL精确相同。
+- [x] native10/13closed和真实runtime3/3closed首执行通过，runner/4README及docs已同步；首次命令相对exe路径未启动诊断保留，仅改绝对路径执行同bundle。
+- [x] 独立FINAL_GO、完整2types/full lint/UTC166通过；父串行native10/13closed、all273文件4820项/全部native-Electron/UI23及build通过；1252source/12reviewed和原D62保持。
+- [ ] 正常commit/立即push、featureCI/squash树/精确integrationCI后继续下一项。
+
+最多3活跃代理、无递归；实施文件互斥，父拥有runner/文档/Git与实际原生/全量门。
+
+## A7i GM 值删除（后续设计，未激活）
+
+单条DELETE设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；直接通知与外层事务缓冲范围已明确。仅在A7h精确集成CI通过后固化规范并实施，当前无A7i产品改动。见[设计](./research/a7i-user-script-value-delete-design.md)和[独立复核](./research/a7i-user-script-value-delete-design-review.md)。

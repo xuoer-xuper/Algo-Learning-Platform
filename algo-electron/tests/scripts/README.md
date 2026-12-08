@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `user-script-value-runtime.test.ts`：真实 runtime refresh 接入实际 GM 值列表 repository，验证 NULL 子 ID 的值正常水合、单脚本坏 JSON 的既有空 Map 分支、合法兄弟脚本及 generation/finally 行为。
+
 - `user-script-list-runtime.test.ts`：验证空 ID 定义保留在服务缓存、规则与文件读取顺序不变，runtime 在 child hydration 和 snapshot 入口防护、逐行告警、generation/finally 和非空 ID 校验保持；实际执行与 GM 持久化另由 Electron smoke 证明。
 - `user-script-list-import.test.ts`：验证首次 canonical／legacy 空 ID 仍胜出、副本身份规则、直接 installer 更新防护及新建／复用／源文件清理边界，保留空 ID 行的共享文件引用。
 - `user-script-list-update.test.ts`：验证逐行可空 skipped 结果的原始字段、顺序与计数，以及空 ID 分支没有状态／网络／时钟／持久化副作用；正常脚本更新与既有校验保持。
