@@ -182,3 +182,9 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7g-transactional-legacy-final-review.md", "reason": "A7g independent final whole-slice source and validation review"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7h-user-script-values-read-design.md", "reason": "A7h bounded next SELECT slice, activation after A7g exact integration"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7h-user-script-values-read-design-review.md", "reason": "Independent A7h design decision and permanent verification boundaries"}
+{"file": ".trellis/spec/project/drizzle-user-script-values.md", "reason": "Activated A7h value-read executable contract after exact predecessor CI"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7h-verification-2026-12-08.md", "reason": "A7h permanent and final acceptance ledger"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7g-post-hook-format-review.md", "reason": "A7g exact post-hook wrapping delta independently accepted before push and integration"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7i-user-script-value-delete-design.md", "reason": "A7i source-only next deletion slice; no product activation before A7h exact integration and design review"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7h-user-script-values-final-review.md", "reason": "Independent A7h FINAL_GO, full2types/lint/UTC166, retained native type fix and exact12source freeze"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7i-user-script-value-delete-design-review.md", "reason": "Independent A7i DESIGN_GO/DRAFT_SPEC_GO; direct event vs outer buffer contract; activation waits exact A7h integration"}

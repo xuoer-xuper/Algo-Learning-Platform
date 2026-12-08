@@ -1103,3 +1103,7 @@ causal probes and acceptance are in [the plan](./research/ci-native-input-recove
 Maintainer clarification: native UI was disturbed by manual mouse/window movement.
 Reset ordinary fixture startup to center; preserve chart behavior and assertions.
 Keep the independently proven install recovery and interrupted-drag cleanup.
+
+## A7h GM 值读取（2026-12-08 实施 GO）
+
+独立设计GO支持成熟公开SELECT组合直接永久实现；执行合同为project/drizzle-user-script-values.md。新value-reads helper显式使用既有handle，完整六列/两raw time；旧mapper保持，类型如实id:string|null。get2/list1绑定、value_key ASC、无父过滤/附加查询/时钟/事件。只保留冻结六列承诺；外加DDL不宣称等价。真实runtime读取键值、逐script错误与generation保持，不重建写入/COMMIT/成本矩阵。

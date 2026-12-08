@@ -2,7 +2,7 @@
 
 2026-12-07。基线 `b84538507edfb830eb51d9072419ca83f65aafa5`，分支 `codex/drizzle-transactional-legacy-update`。前序 A7f 已通过 PR59、特性 CI47754378886、squash b845385 与精确 PR8 CI47756294340 验收。
 
-**永久实现、独立完整复核及父本地全量验收均通过；正常推送、特性与精确集成 CI 待执行。** 阶段 3 保持 in_progress，主 PR8 保持 draft、base dev。
+**A7g 已完成本地、正常钩子、特性 CI、受测合并树与精确集成 CI 的全部验收，自动继续 A7h。** 阶段 3 保持 in_progress，主 PR8 保持 draft、base dev。
 
 ## 范围与契约
 
@@ -32,8 +32,8 @@
 - [x] 实际 Electron native 9/9、真实 installer/local/remote/update-service 回归 39/39 完成。
 - [x] runner、精确 native 排除、README 与任务规范同步，独立完整复核及完整 types2/lint 通过。
 - [x] 首轮串行 test:all 271 文件、4789 项通过（另1项既有跳过）、全部 native/Electron、UI23 与 build:check 通过，1247 源文件与 12 份独立复核文件稳定，原 D 工作区保护通过。
-- [ ] 正常 hooks 提交后立即完整推送，精确特性 CI 通过。
-- [ ] squash 受测树一致，主 PR8 精确集成 CI 通过；记录最终身份并自动启动下一项。
+- [x] 正常 hooks 提交后立即完整推送，精确特性 CI 通过。
+- [x] squash 受测树一致，主 PR8 精确集成 CI 通过；最终身份如下，自动启动 A7h。
 
 原 D 工作区 62 项未提交改动及其 HEAD 已按原哈希验证保留。没有使用用户库、安装/重建运行时、改版本或发布。
 
@@ -62,3 +62,16 @@
 - 本地门不代替正常hooks/立即push、精确featureCI、squash受测树一致及精确PR8集成CI；最终远端身份待追加。
 
 - 2026-12-08 续办：构建首轮35.267秒exit0，全部源哈希复核通过。准确全量计数为4789通过、1项releaseTooling既有条件跳过（合计4790）；直接Node启动缺少pnpm.exe上下文，该条保留在正常pnpm推送钩子执行。首次暂存检查发现研究设计文件末尾多余空行，提交前移除一行；未发生提交或产品修改。
+
+## 最终集成身份
+
+- Work `2d10583faa45959e645672d9df92639fa4101bf5`；PR #60，feature CI `47987802244`。
+- Squash `30fdbaa53cb43b826ff67954cab5343cc5455be6`；受测树 `ec0ad49fddae8f4476091cdde59544169060f372` 完全一致。
+- 主 PR8 精确集成 CI `47988710581` 两项 required jobs 均通过。
+- 正常提交及立即推送完整钩子通过，1247source/12reviewed与原D62保持；前文待验收状态为历史检查点。
+- 从该精确合并提交启动 A7h 用户脚本值读取，阶段3/PR8保持开放，无版本发布。
+
+## 提交钩子格式化复核（2026-12-08）
+
+正常提交的Prettier仅重排新增caller测试的一处mockResolvedValue换行；提交后哈希门在推送前发现并阻断。保留原始1247/12冻结清单，从lint-staged备份恢复精确原文，独立复核解析树、叶文本、注释及唯一文本替换一致，其余1246/11哈希不变。caller复测39/39且39连接全闭。独立GO后仅接受该文件明确before/after哈希，并执行同一提交的正常完整推送钩子；没有重写提交或改变断言。
+复核JSON SHA256 4c09421ae83b162931592bde35af0a84e0b80ba1e02793a9293f5e8034f07011；详情见 research/a7g-post-hook-format-review.md。全部原始诊断保留在A7g证据目录。
