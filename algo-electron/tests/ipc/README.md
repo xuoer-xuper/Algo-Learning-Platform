@@ -10,6 +10,7 @@
 - `user-script-delete-callers.test.ts`：验证脚本删除的 active lookup／存储 ID、路径计算／数据库删除／完整引用检查／unlink／刷新顺序、空 ID 幸存行保护及原有错误／输入边界；使用符合实际托管命名规则的合成文件。
 - `user-script-create-callers.test.ts`：通过真实 installer 与已注册脚本导入 IPC，检查 canonical／copy metadata、资源／更新状态、原更新路径、文件碰撞与 parent／child／实际 COMMIT 失败清理、两类 IGNORE 结果和 stage／刷新顺序；sender、dialog 与网络使用受控替身，不代替真实窗口安全验收。
 - `user-script-update-callers.test.ts`：通过真实 SAVE／TOGGLE 注册和普通 installer 更新，检查严格输入、选中字段、更新状态、刷新顺序及事务失败时新文件／复用文件／源文件保护；受控 sender、dialog 和网络不代替真实窗口安全验收。
+- `user-script-legacy-claim-callers.test.ts`：通过真实 installer、已注册本地/远程导入和自动更新服务，检查 legacy 认领的资源/状态/文件行为与失败回滚；受控 sender、dialog 和网络不代替真实窗口安全验收。
 - `sites-update-ipc.test.ts`：47 项真实注册函数下的导入覆盖转发、严格字段／数量上限、刷新／通知／错误 envelope 和缺失直接更新通道；仓库与 sender 替身不冒充真实数据库、传输或登录验收。
 - `sites-create-ipc.test.ts`：112 项真实注册函数／preload 替身回归，验证严格字段与 Unicode 码点上限、成功返回后刷新、错误透传及导入刷新／通知顺序；不宣称真实 sender、传输、数据库或登录验收。
 - `sites-toggle-delete-ipc.test.ts`：启停严格对象／删除字符串输入、布尔结果及错误透传，只在仓库返回 true 后刷新脚本；IPC 替身不冒充数据库内置授权或真实登录验收。

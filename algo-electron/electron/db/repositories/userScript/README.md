@@ -109,6 +109,14 @@ npx vitest run tests/db/user-script-update.test.ts tests/ipc/user-script-update-
 
 更新的专用 Electron 原生套件同样由 DB/all runner 串行执行，从 Vitest 精确排除。
 
+事务式 legacy 认领由 `legacy-claim.ts` 构造两条普通 UPDATE，保留原 wrapper 的认领、内容选择、回滚和通知顺序。独立 `claimLegacyScriptIdentity` 继续使用已审定的原生 `UPDATE OR IGNORE`。
+
+```powershell
+npx vitest run tests/db/user-script-legacy-claim.test.ts tests/ipc/user-script-legacy-claim-callers.test.ts
+```
+
+专用原生套件由 DB/all runner 串行执行，验证真实 SQLite 的冲突、触发器、实际 COMMIT 和嵌套事务；调用方回归覆盖安装器、本地/远程导入和自动更新服务。
+
 ```powershell
 cd algo-electron
 node node_modules\typescript\bin\tsc --noEmit

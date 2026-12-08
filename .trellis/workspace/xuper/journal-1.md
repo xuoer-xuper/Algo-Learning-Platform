@@ -1311,3 +1311,40 @@ A7e全部本地及精确远端门完成，从受测合并提交继续A7f有限�
 ### Next Steps
 
 - A7f按独立源码有限实验GO，核对实际证据后决定standalone UPDATE OR IGNORE是否登记原生保留；事务式legacy两句UPDATE另审，PR8仍草稿，阶段3不归档。
+
+
+## Session 37: 独立认领原生保留集成验收并继续事务更新
+<!-- trellis-session: v=2 fp=6b1792c794224387 -->
+
+**Date**: 2026-12-07
+**Task**: 独立认领原生保留集成验收并继续事务更新
+**Branch**: `codex/drizzle-transactional-legacy-update`
+
+### Summary
+
+A7f原生例外记录通过全部门，从受测合并提交继续A7g事务式认领设计。
+
+### Main Changes
+
+- 登记standalone UPDATE OR IGNORE明确例外，保留原函数及冲突与触发器语义。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `34ed6e259e08573d28ad7426b414551bfaf9f068` | docs(db): 明确认领冲突语义并保留原生更新 |
+| `b84538507edfb830eb51d9072419ca83f65aafa5` | docs(db): 明确认领冲突语义并保留原生更新 (#59) |
+
+### Testing
+
+- [OK] 独立RETENTION_GO/RECORD_GO；actual11normal/3policy8variants/12seams/6lifecycle，25连接关闭、384输入稳定。
+- [OK] work34ed6e2／PR59CI47754378886／squashb845385／testedtreeaa89b130／精确PR8CI47756294340全部通过；正常hooks及完整push4675/UI23通过，1242源和原D62保持。
+- [OK] 首次pre-push EPERM日志保留，fresh fixture单例与同提交一次正常完整重试通过；原因未证实，无产品绕过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7g独立源码复核后开展两条事务UPDATE隔离候选证明，通过原生及独立评审再实施；PR8草稿、阶段3不归档。

@@ -1,6 +1,6 @@
 # A7f 独立 legacy 认领原生保留验收
 
-2026-12-06，Asia/Shanghai。**实际有界证据与独立复核通过，父按维护者持续授权采纳单条原生保留；本记录的提交推送与远端门待完成。**
+2026-12-06，Asia/Shanghai。**实际有界证据、独立复核、正常提交推送及远端精确集成均已完成。2026-12-07完成最终验收。**
 
 ## 前序与范围
 
@@ -18,8 +18,8 @@ A7e已完成PR58／work `a120e3c2514a25d4e72b56b6291ec67a412fe6af`、特性CI476
 - [x] A7e精确集成后父逐项384输入hash不变，reviewer另核68个tracked blob与合并提交相同，首轮证据可复用。
 - [x] 父采纳并登记[单函数执行规范](../../spec/project/drizzle-user-script-legacy-claim.md)，同步迁移清单、PRD、设计与计划，产品保持。
 - [x] 独立RECORD_GO无发现，首轮docs／context通过；103本地链接有效，181／173上下文无缺失重复；1242产品源及384执行输入保持。
-- [ ] 正常hooks提交、立即push、精确特性CI通过。
-- [ ] squash树与受测树一致、主PR8精确集成CI通过。
+- [x] 正常hooks提交34ed6e2后立即推送；首次pre-push EPERM证据保留，同提交一次正常完整重试通过，PR59精确特性CI47754378886通过。
+- [x] squashb845385与受测树aa89b130一致，主PR8精确集成CI47756294340通过。
 
 ## 关键因果与限制
 
@@ -43,3 +43,11 @@ Drizzle0.45.4公开SQLite UPDATE无冲突策略接口；本实验没有构造完
 | 独立最终报告 | `86fa51012ae1c79390c7fbba0177d3ba4abe653f665fd5fbe5340dddea17a027` |
 
 首次native前修正NULL-ID样本的namespace、成功全27列／child断言、实际pragma及hash失败时先写evidence；来源哈希差异明确为摘录末尾LF，历史／基线／当前函数原文相同。首轮native没有失败或修复重跑。原D HEAD20ee62c及62项未提交内容始终保留，未接触用户库或窗口位置。
+
+## 远端最终验收与推送诊断（2026-12-07）
+
+work34ed6e2／PR59CI47754378886／squashb845385／testedtreeaa89b130／精确PR8CI47756294340全部通过。正常提交 `34ed6e259e08573d28ad7426b414551bfaf9f068`，squash `b84538507edfb830eb51d9072419ca83f65aafa5`，受测树 `aa89b130f7efa523f026aeea5d31d514e558d811`，squash父为52eccfa988ab8e7dbfe862f41f947926eaff5c08。特性与精确集成均为两个必需job成功，主PR8仍OPEN／draft、base dev。1242产品源、384实际证明输入以及原D62保持。
+
+首次立即push在既有resolve-upgrade的gap-pending-history用例遇到Windows EPERM rename，位置为migration-checkpoint.ts:274，结果268文件／4674项通过、1项失败。失败发生于替换测试marker，既有afterEach已清除该fixture，保留push.log；没有可用marker字节或持有者证据。新fixture单例复测通过（1通过、81未选），随后不修改源码、测试或提交的一次正常完整push重试通过：269文件4675项、全部Electron及UI23，456.890秒。此前A4a同类记录已核读；准确原因仍UNKNOWN，不能将通过重试称为修复。没有删旧marker、吞错、补retry或跳过钩子。
+
+原始日志、单例JSON、rename-failure-diagnosis-first.json、push-retry-first.log/JSON及远端身份保存在ignored tmp/a7f-legacy-claim-retention-2026-12-06/。从精确合并提交创建 `codex/drizzle-transactional-legacy-update` 继续A7g事务式legacy认领／更新设计。阶段3整体仍in_progress，不创建版本、tag或发布。
