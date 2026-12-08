@@ -421,3 +421,7 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ### A7h：GM 值读取（2026-12-08 实施 GO）
 
 A7g已通过PR60/精确CI47988710581。按独立DESIGN_GO仅迁移getUserScriptValue/listUserScriptValues两条SELECT；保持原mapper/JSON.parse/原始时间/顺序和错误，schema-derived child id如实可空，runtime产品不改。其余子表及set/delete留后续。永久有限oracle/focused/native/runtimecaller、独立全范围review及正常本地/远端门仍待完成。
+
+### A7i：GM 值删除（2026-12-08 实施 GO）
+
+A7h已通过PR61/精确CI48021066473。仅迁移deleteUserScriptValue的一条DELETE，保持2原始绑定、native结果与两次changes读取、通知及异常/事务。NULL/空child ID、墓碑父保持；真实runtime无论仓库boolean均清缓存，抛错则保持。独立设计和规范GO后实施；setter/其他子表/运行时产品不在本批。

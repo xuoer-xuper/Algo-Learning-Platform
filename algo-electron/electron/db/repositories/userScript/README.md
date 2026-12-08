@@ -20,6 +20,7 @@
   two independent changes checks and scripts notification between them.
 - `create.ts`：在既有连接上提前准备公共单行 CTE 与 INSERT SELECT，按原顺序绑定二十六个原始值并写入二十七列；`deleted_at` 使用 SQL NULL，两个时间参数复用捕获的数值。
 - `update.ts`：在既有连接上用公共单行 CTE 保留动态更新的参数顺序，只 SET 本次选中的字段和 `updated_at`，直接返回原生结果。
+- `value-delete.ts`：在既有连接上按 script_id/value_key 删除 GM 值，保留两个原始绑定和原生结果；wrapper 独立读取两次 changes 并在其间按原条件通知。
 - `value-reads.ts`：为 runtime repository 的 GM 值 get/list 提供完整六列 Drizzle 读取，保留两个原始时间标量、可空子记录 ID 和 value_key 升序；原 JSON mapper 与错误顺序保持。
 - `mutations.ts`：脚本创建、部分更新、启停、删除、legacy canonical 身份认领和导入链路的事务边界。
 - `../userScriptRepository.ts`：兼容导出口，外部调用方继续从原路径 import。
@@ -76,7 +77,18 @@ with the original SELECT-star/rest mapper; arbitrary modified DDL is not covered
 
 GM 值读取只按 script_id/value_key 查询，墓碑父行及 NULL/空子 ID 仍返回；公共读取类型如实允许 null ID。既有运行时只消费 value_key/value，单脚本解析失败仍记录错误并保留其他脚本。等价范围限定冻结的六列 schema，外部新增列不属于显式投影承诺。
 
+GM 值删除同样仅按 script_id/value_key 匹配，NULL／空子 ID 和墓碑父不改变删除范围。runtime 先校验脚本启用、调用仓库，再清除 Map 中的 key；仓库返回 false 也清除，抛错则保留。无外层通知作用域时，监听者在缓存清除前收到 scripts 通知；已有事务作用域继续在提交后投递。删除不增加 generation。
+
 ## 5. 验证入口
+
+GM 值删除的独立旧实现差分与实际 runtime 接线：
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-value-delete.test.ts tests/scripts/user-script-value-delete-runtime.test.ts
+```
+
+专用 Electron 原生删除套件由 `pnpm test:db` 和 `pnpm test:all` 串行执行。
 
 Focused point-read regressions and the independent original SQL/mapper oracle:
 

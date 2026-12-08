@@ -948,10 +948,24 @@ No active phase is complete merely because this slice is accepted.
 - [x] 核心helper/两query/type最小替换与独立oracle/focused27完成；首格式化/lint/来源审计通过，30无关顶层声明和原mapper保持，四份SQL精确相同。
 - [x] native10/13closed和真实runtime3/3closed首执行通过，runner/4README及docs已同步；首次命令相对exe路径未启动诊断保留，仅改绝对路径执行同bundle。
 - [x] 独立FINAL_GO、完整2types/full lint/UTC166通过；父串行native10/13closed、all273文件4820项/全部native-Electron/UI23及build通过；1252source/12reviewed和原D62保持。
-- [ ] 正常commit/立即push、featureCI/squash树/精确integrationCI后继续下一项。
+- [x] workadba3b2正常hooks/立即push，PR61CI48019353308通过，squashd76f8a1同受测树850f4c89，精确PR8CI48021066473通过，自动继续A7i。
 
 最多3活跃代理、无递归；实施文件互斥，父拥有runner/文档/Git与实际原生/全量门。
 
 ## A7i GM 值删除（后续设计，未激活）
 
 单条DELETE设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；直接通知与外层事务缓冲范围已明确。仅在A7h精确集成CI通过后固化规范并实施，当前无A7i产品改动。见[设计](./research/a7i-user-script-value-delete-design.md)和[独立复核](./research/a7i-user-script-value-delete-design-review.md)。
+
+## A7i GM 值删除（2026-12-08 实施 GO）
+
+- [x] 独立DESIGN_GO/DRAFT_SPEC_GO、A7h精确集成通过、固化规范并从受测提交建codex/drizzle-user-script-value-delete。
+- [x] 核心helper/最小wrapper及独立oracle/focused34通过，保留两bindings/native result/双changes，33无关声明保持；新增safeIntegers断言首错及修正来源已保留。
+- [x] actualnative8/74closed与真实runtime6/6closed首轮通过，精确runner/4README及docs通过，旧断言不变。
+- [x] 独立FINAL_GO无修正；完整2types/full lint/UTC201首轮通过；父native8/74closed、首all275文件4860项/全部native-Electron/UI23和build通过；1257source/12reviewed及原D62保持。
+- [ ] 正常hooks/立即push、featureCI/受测squash树/精确integrationCI后自动下一项。
+
+核心实施拥有helper/runtime repository/oracle/focused；第二实施拥有native/runtime测试。父拥有runner/规范/记录/Git及实际验证。最多3活跃代理，无递归。
+
+## A7j GM 值写入（后续设计，未激活）
+
+三查询设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；保留nullable返回、prepare/ID/JSON/UUID顺序，并明确optional-chain/reentrant refresh及clone失败在direct autocommit和外层事务的区别。仅在A7i精确集成CI通过后固化并实施。见[设计](./research/a7j-user-script-value-set-design.md)与[独立复核](./research/a7j-user-script-value-set-design-review.md)。

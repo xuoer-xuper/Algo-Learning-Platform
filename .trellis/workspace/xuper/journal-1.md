@@ -1384,3 +1384,39 @@ A7g全部门通过，自动从精确合并提交启动A7h。
 ### Next Steps
 
 - A7h只迁移两条GM值SELECT与必要nullable类型，独立设计GO，按完整门推进；阶段3与PR8保持开放。
+
+
+## Session 39: GM值读取全门验收并继续值删除
+<!-- trellis-session: v=2 fp=1d387fb145c1f23c -->
+
+**Date**: 2026-12-08
+**Task**: GM值读取全门验收并继续值删除
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7h完整集成通过，自动启动A7i单条DELETE。
+
+### Main Changes
+
+- 迁移两条GM值读取，保留raw时间/解析顺序/可空child身份及runtime行为。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `adba3b266d588716ba787bf3dfc3ee4822818890` | refactor(scripts): 迁移GM值读取并保留解析与空身份行为 |
+| `d76f8a1a57248333c0201f61d02376784f62fee1` | refactor(scripts): 迁移GM值读取并保留解析与空身份行为 (#61) |
+
+### Testing
+
+- [OK] 独立FINAL_GO、2types/full lint/UTC166、focused27/runtime3/native10、full4820/UI23/build、正常hooks/PR61/精确CI48021066473通过。
+- [OK] 1252source/12reviewed/原D62保持，首次诊断已留存。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7i单条GM值删除按已审设计实施并完成本地/远端完整门；Phase3/PR8保持开放。

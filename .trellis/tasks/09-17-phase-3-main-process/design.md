@@ -1107,3 +1107,11 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ## A7h GM 值读取（2026-12-08 实施 GO）
 
 独立设计GO支持成熟公开SELECT组合直接永久实现；执行合同为project/drizzle-user-script-values.md。新value-reads helper显式使用既有handle，完整六列/两raw time；旧mapper保持，类型如实id:string|null。get2/list1绑定、value_key ASC、无父过滤/附加查询/时钟/事件。只保留冻结六列承诺；外加DDL不宣称等价。真实runtime读取键值、逐script错误与generation保持，不重建写入/COMMIT/成本矩阵。
+
+## A7i GM 值删除（2026-12-08 实施 GO）
+
+执行合同为project/drizzle-user-script-value-delete.md。新增显式handle helper，公开DELETE/两个bare placeholders/原native RunResult；仅替换wrapper initializer及import，保持两次changes与事件。直接同步通知先于runtime删Map，外层dataEvents作用域继续延迟到提交。有限永久oracle/focused/native/actualruntime证据，不建新成本工程。
+
+## A7j GM 值写入（后续设计，未激活）
+
+三查询设计及draft spec获独立DESIGN_GO/DRAFT_SPEC_GO；保留nullable返回、prepare/ID/JSON/UUID顺序，并明确optional-chain/reentrant refresh及clone失败在direct autocommit和外层事务的区别。仅在A7i精确集成CI通过后固化并实施。见[设计](./research/a7j-user-script-value-set-design.md)与[独立复核](./research/a7j-user-script-value-set-design-review.md)。

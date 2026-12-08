@@ -111,3 +111,7 @@ and prior source are preserved. First all273files/4820tests, all native/Electron
 UI23 and build:check pass. 1252 sources and12 reviewed files remain frozen;
 original D workspace is unchanged. Normal hooks and exact remote integration
 remain separate acceptance gates.
+
+Final acceptance: workadba3b2, PR61, featureCI48019353308,
+squashd76f8a1, testedtree850f4c89 and exact PR8CI48021066473
+all pass. A7h is integrated; Phase3 remains open.

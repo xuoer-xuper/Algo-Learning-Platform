@@ -2,13 +2,13 @@
 
 2026-12-08，基线 `30fdbaa53cb43b826ff67954cab5343cc5455be6`，分支 `codex/drizzle-user-script-value-reads`。A7g PR60及精确CI47988710581已通过。
 
-**永久实现、独立终审与本地全量验收通过；正常钩子、特性与精确集成 CI 待完成。**
+**A7h 本地、正常钩子、特性 CI、受测合并树和精确集成 CI 全部通过，自动推进 A7i。**
 
 范围仅get/list值读取、schema-derived真实可空ID、raw2时间及原JSON mapper；setter/delete及其他子表产品保持。详见[设计](./research/a7h-user-script-values-read-design.md)、[独立设计复核](./research/a7h-user-script-values-read-design-review.md)、[规范](../../spec/project/drizzle-user-script-values.md)。
 
 - [x] helper/最小query与type替换、独立oracle/focused27、native10/13closed、runtimecaller3/3closed。
 - [x] 完整2types/lint、独立whole-slice复核、串行native/all/UI/build。
-- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integrationCI。
+- [x] 正常hooks/立即push、精确featureCI/受测squash树/精确integrationCI。
 
 父证据在ignored `algo-electron/tmp/a7h-user-script-values-2026-12-08/`；基线1247源文件与原D62保护已保留。
 
@@ -36,3 +36,11 @@
 - 串行 `pnpm run build:check`：9.788秒，exit0，打包主进程外置原生依赖检查通过。
 - 两门后1252源/12reviewed哈希稳定，原D62项及HEAD保持。正常hooks、立即push、精确feature/squash-tree/integration门待执行。
 - A7i删除设计及draft spec已独立GO，直接通知/外层缓冲边界明确，当前无A7i产品激活。
+
+## 最终集成身份
+
+- Work `adba3b266d588716ba787bf3dfc3ee4822818890`；PR #61，feature CI `48019353308`。
+- Squash `d76f8a1a57248333c0201f61d02376784f62fee1`，受测树 `850f4c89abd80cf707bed38820df2012e4475506` 完全一致。
+- 主 PR8 精确合并提交 CI `48021066473` 两项 required jobs 通过。
+- 正常提交及立即完整推送钩子通过；1252source/12reviewed和原D62保持。
+- 前文待验收为历史检查点；从此精确合并提交启动A7i，Phase3/PR8继续开放。
