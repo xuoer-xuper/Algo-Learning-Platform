@@ -2,38 +2,36 @@ import crypto from 'node:crypto'
 import { getDb } from '../connection'
 import { nowMillis } from '../../shared/time'
 import { emitDataChanged } from '../../shared/dataEvents'
+import { deleteUserScriptValueRow } from './userScript/value-delete'
+import {
+  findUserScriptValueIdentityRow,
+  prepareInsertUserScriptValueRow,
+  prepareUpdateUserScriptValueRow,
+} from './userScript/value-set'
+import {
+  findUserScriptValueRow,
+  listUserScriptValueRows,
+  type UserScriptValueDatabaseRow,
+} from './userScript/value-reads'
+import {
+  listUserScriptResourceRows,
+  listUserScriptResourceRowsByKind,
+  type UserScriptResourceDatabaseRow as UserScriptResource,
+  type UserScriptResourceEncoding,
+  type UserScriptResourceKind,
+} from './userScript/resource-reads'
 
-export type UserScriptResourceKind = 'require' | 'resource'
-export type UserScriptResourceEncoding = 'binary' | 'utf8'
+export type {
+  UserScriptResourceKind,
+  UserScriptResourceEncoding,
+  UserScriptResourceDatabaseRow as UserScriptResource,
+} from './userScript/resource-reads'
 export type UserScriptUpdateStatus = 'idle' | 'checking' | 'current' | 'available' | 'error'
 
-interface UserScriptValueRow {
-  id: string
-  script_id: string
-  value_key: string
-  value_json: string
-  created_at: number
-  updated_at: number
-}
+type UserScriptValueRow = UserScriptValueDatabaseRow
 
 export interface UserScriptValue extends Omit<UserScriptValueRow, 'value_json'> {
   value: unknown
-}
-
-export interface UserScriptResource {
-  id: string
-  script_id: string
-  resource_kind: UserScriptResourceKind
-  resource_key: string
-  declaration_order: number
-  source_url: string
-  content_blob: Uint8Array | null
-  content_encoding: UserScriptResourceEncoding
-  content_type: string | null
-  integrity: string | null
-  fetched_at: number | null
-  created_at: number
-  updated_at: number
 }
 
 export interface UserScriptResourceWriteInput {
@@ -81,79 +79,44 @@ export interface UserScriptUpdateStateInput {
   lastError?: string | null
 }
 
-export function setUserScriptValue(scriptId: string, key: string, value: unknown): string {
+export function setUserScriptValue(scriptId: string, key: string, value: unknown): string | null {
   const normalizedScriptId = requireNonEmpty(scriptId, 'scriptId')
   const normalizedKey = requireNonEmpty(key, 'key')
   const valueJson = serializeJson(value)
   const db = getDb()
   const now = nowMillis()
-  const existing = db
-    .prepare(
-      `
-    SELECT id FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .get(normalizedScriptId, normalizedKey) as { id: string } | undefined
+  const existing = findUserScriptValueIdentityRow(db, normalizedScriptId, normalizedKey)
 
   if (existing) {
-    db.prepare(
-      `
-      UPDATE user_script_values
-      SET value_json = ?, updated_at = ?
-      WHERE id = ?
-    `,
-    ).run(valueJson, now, existing.id)
+    prepareUpdateUserScriptValueRow(db).run({ valueJson, now, id: existing.id })
     emitDataChanged(['scripts'])
     return existing.id
   }
 
   const id = crypto.randomUUID()
-  db.prepare(
-    `
-    INSERT INTO user_script_values (
-      id, script_id, value_key, value_json, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?)
-  `,
-  ).run(id, normalizedScriptId, normalizedKey, valueJson, now, now)
+  prepareInsertUserScriptValueRow(db).run({
+    id,
+    scriptId: normalizedScriptId,
+    key: normalizedKey,
+    valueJson,
+    now,
+  })
   emitDataChanged(['scripts'])
   return id
 }
 
 export function getUserScriptValue(scriptId: string, key: string): UserScriptValue | null {
-  const row = getDb()
-    .prepare(
-      `
-    SELECT * FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .get(scriptId, key) as UserScriptValueRow | undefined
+  const row = findUserScriptValueRow(getDb(), scriptId, key)
   return row ? normalizeValue(row) : null
 }
 
 export function listUserScriptValues(scriptId: string): UserScriptValue[] {
-  const rows = getDb()
-    .prepare(
-      `
-    SELECT * FROM user_script_values
-    WHERE script_id = ?
-    ORDER BY value_key ASC
-  `,
-    )
-    .all(scriptId) as UserScriptValueRow[]
+  const rows = listUserScriptValueRows(getDb(), scriptId)
   return rows.map(normalizeValue)
 }
 
 export function deleteUserScriptValue(scriptId: string, key: string): boolean {
-  const result = getDb()
-    .prepare(
-      `
-    DELETE FROM user_script_values
-    WHERE script_id = ? AND value_key = ?
-  `,
-    )
-    .run(scriptId, key)
+  const result = deleteUserScriptValueRow(getDb(), scriptId, key)
   if (result.changes > 0) emitDataChanged(['scripts'])
   return result.changes > 0
 }
@@ -221,25 +184,9 @@ export function listUserScriptResources(
   kind?: UserScriptResourceKind,
 ): UserScriptResource[] {
   const rows = kind
-    ? getDb()
-        .prepare(
-          `
-        SELECT * FROM user_script_resources
-        WHERE script_id = ? AND resource_kind = ?
-        ORDER BY declaration_order ASC, id ASC
-      `,
-        )
-        .all(scriptId, kind)
-    : getDb()
-        .prepare(
-          `
-        SELECT * FROM user_script_resources
-        WHERE script_id = ?
-        ORDER BY resource_kind ASC, declaration_order ASC, id ASC
-      `,
-        )
-        .all(scriptId)
-  return rows as UserScriptResource[]
+    ? listUserScriptResourceRowsByKind(getDb(), scriptId, kind)
+    : listUserScriptResourceRows(getDb(), scriptId)
+  return rows
 }
 
 export function deleteUserScriptResources(scriptId: string): number {

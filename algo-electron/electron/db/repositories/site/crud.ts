@@ -2,30 +2,33 @@ import { emitDataChanged } from '../../../shared/dataEvents'
 import crypto from 'node:crypto'
 import { getDb } from '../../connection'
 import { nowMillis } from '../../../shared/time'
-import type { SiteConfigData, SiteConfigRow } from './types'
+import type { SiteConfigData, SiteConfigReadData } from './types'
 import { rowToSite } from './types'
+import { findSiteDetailRow } from './detail'
+import { listAllSiteRows, listEnabledSiteRows } from './lists'
+import { toggleSiteRow, deleteCustomSiteRow } from './toggle-delete'
+import { prepareCreateSiteInsert } from './create'
+import { prepareSiteUpdate } from './update'
 
-export function getAllSites(): SiteConfigData[] {
+export function getAllSites(): SiteConfigReadData[] {
   const db = getDb()
-  const rows = db
-    .prepare('SELECT * FROM site_configs ORDER BY is_builtin DESC, name ASC')
-    .all() as SiteConfigRow[]
+  const rows = listAllSiteRows(db)
   return rows.map(rowToSite)
 }
 
-export function getEnabledSites(): SiteConfigData[] {
+export function getEnabledSites(): SiteConfigReadData[] {
   const db = getDb()
-  const rows = db
-    .prepare('SELECT * FROM site_configs WHERE enabled = 1 ORDER BY name ASC')
-    .all() as SiteConfigRow[]
+  const rows = listEnabledSiteRows(db)
   return rows.map(rowToSite)
 }
 
 export function getSiteById(id: string): SiteConfigData | null {
   const db = getDb()
-  const row = db.prepare('SELECT * FROM site_configs WHERE id = ?').get(id) as
-    SiteConfigRow | undefined
-  return row ? rowToSite(row) : null
+  const row = findSiteDetailRow(db, id)
+  if (!row) return null
+  const storedId = row.id
+  if (storedId === null) throw new Error('Site detail equality query returned a null id')
+  return rowToSite({ ...row, id: storedId })
 }
 
 export function createSite(data: Omit<SiteConfigData, 'isBuiltin'>): string {
@@ -33,27 +36,27 @@ export function createSite(data: Omit<SiteConfigData, 'isBuiltin'>): string {
   const now = nowMillis()
   const id = data.id || crypto.randomUUID()
 
-  db.prepare(
-    `
-    INSERT INTO site_configs (id, name, domains_json, home_url, enabled, problem_url_patterns_json, submit_url_patterns_json, login_url_patterns_json, login_username_selectors_json, login_password_selectors_json, cookie_policy, adapter, is_builtin, created_at, updated_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
-  `,
-  ).run(
+  prepareCreateSiteInsert(db).run({
     id,
-    data.name,
-    JSON.stringify(data.domains),
-    data.homeUrl,
-    data.enabled ? 1 : 0,
-    data.problemUrlPatterns ? JSON.stringify(data.problemUrlPatterns) : null,
-    data.submitUrlPatterns ? JSON.stringify(data.submitUrlPatterns) : null,
-    data.loginUrlPatterns ? JSON.stringify(data.loginUrlPatterns) : null,
-    data.loginUsernameSelectors ? JSON.stringify(data.loginUsernameSelectors) : null,
-    data.loginPasswordSelectors ? JSON.stringify(data.loginPasswordSelectors) : null,
-    data.cookiePolicy ?? null,
-    data.adapter ?? null,
+    name: data.name,
+    domainsJson: JSON.stringify(data.domains),
+    homeUrl: data.homeUrl,
+    enabled: data.enabled ? 1 : 0,
+    problemUrlPatternsJson: data.problemUrlPatterns
+      ? JSON.stringify(data.problemUrlPatterns)
+      : null,
+    submitUrlPatternsJson: data.submitUrlPatterns ? JSON.stringify(data.submitUrlPatterns) : null,
+    loginUrlPatternsJson: data.loginUrlPatterns ? JSON.stringify(data.loginUrlPatterns) : null,
+    loginUsernameSelectorsJson: data.loginUsernameSelectors
+      ? JSON.stringify(data.loginUsernameSelectors)
+      : null,
+    loginPasswordSelectorsJson: data.loginPasswordSelectors
+      ? JSON.stringify(data.loginPasswordSelectors)
+      : null,
+    cookiePolicy: data.cookiePolicy ?? null,
+    adapter: data.adapter ?? null,
     now,
-    now,
-  )
+  })
 
   emitDataChanged(['sites'])
   return id
@@ -67,30 +70,29 @@ export function updateSite(id: string, data: Partial<SiteConfigData>): boolean {
 
   const merged = { ...existing, ...data }
 
-  db.prepare(
-    `
-    UPDATE site_configs SET
-      name = ?, domains_json = ?, home_url = ?, enabled = ?,
-      problem_url_patterns_json = ?, submit_url_patterns_json = ?,
-      login_url_patterns_json = ?, login_username_selectors_json = ?, login_password_selectors_json = ?,
-      cookie_policy = ?, adapter = ?, updated_at = ?
-    WHERE id = ?
-  `,
-  ).run(
-    merged.name,
-    JSON.stringify(merged.domains),
-    merged.homeUrl,
-    merged.enabled ? 1 : 0,
-    merged.problemUrlPatterns ? JSON.stringify(merged.problemUrlPatterns) : null,
-    merged.submitUrlPatterns ? JSON.stringify(merged.submitUrlPatterns) : null,
-    merged.loginUrlPatterns ? JSON.stringify(merged.loginUrlPatterns) : null,
-    merged.loginUsernameSelectors ? JSON.stringify(merged.loginUsernameSelectors) : null,
-    merged.loginPasswordSelectors ? JSON.stringify(merged.loginPasswordSelectors) : null,
-    merged.cookiePolicy ?? null,
-    merged.adapter ?? null,
+  prepareSiteUpdate(db).run({
+    name: merged.name,
+    domainsJson: JSON.stringify(merged.domains),
+    homeUrl: merged.homeUrl,
+    enabled: merged.enabled ? 1 : 0,
+    problemUrlPatternsJson: merged.problemUrlPatterns
+      ? JSON.stringify(merged.problemUrlPatterns)
+      : null,
+    submitUrlPatternsJson: merged.submitUrlPatterns
+      ? JSON.stringify(merged.submitUrlPatterns)
+      : null,
+    loginUrlPatternsJson: merged.loginUrlPatterns ? JSON.stringify(merged.loginUrlPatterns) : null,
+    loginUsernameSelectorsJson: merged.loginUsernameSelectors
+      ? JSON.stringify(merged.loginUsernameSelectors)
+      : null,
+    loginPasswordSelectorsJson: merged.loginPasswordSelectors
+      ? JSON.stringify(merged.loginPasswordSelectors)
+      : null,
+    cookiePolicy: merged.cookiePolicy ?? null,
+    adapter: merged.adapter ?? null,
     now,
     id,
-  )
+  })
 
   emitDataChanged(['sites'])
   return true
@@ -99,16 +101,14 @@ export function updateSite(id: string, data: Partial<SiteConfigData>): boolean {
 export function toggleSite(id: string, enabled: boolean): boolean {
   const db = getDb()
   const now = nowMillis()
-  const result = db
-    .prepare('UPDATE site_configs SET enabled = ?, updated_at = ? WHERE id = ?')
-    .run(enabled ? 1 : 0, now, id)
+  const result = toggleSiteRow(db, id, enabled, now)
   if (result.changes > 0) emitDataChanged(['sites'])
   return result.changes > 0
 }
 
 export function deleteSite(id: string): boolean {
   const db = getDb()
-  const result = db.prepare('DELETE FROM site_configs WHERE id = ? AND is_builtin = 0').run(id)
+  const result = deleteCustomSiteRow(db, id)
   if (result.changes > 0) emitDataChanged(['sites'])
   return result.changes > 0
 }

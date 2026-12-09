@@ -123,15 +123,15 @@ function persistScriptRecord(
   if (sourceUrl !== undefined) content.last_install_url = sourceUrl
 
   if (decision.action === 'update' && decision.existing) {
+    const scriptId = decision.existing.id
+    if (scriptId === null) {
+      throw new Error('同身份脚本缺少 ID，无法更新；请另存为本地副本。')
+    }
     const updated = claimLegacy
-      ? updateScriptWithLegacyClaim(
-          decision.existing.id,
-          decision.identity.namespace ?? '',
-          content,
-        )
-      : updateScript(decision.existing.id, content)
+      ? updateScriptWithLegacyClaim(scriptId, decision.identity.namespace ?? '', content)
+      : updateScript(scriptId, content)
     if (!updated) throw new Error('User script update failed')
-    return decision.existing.id
+    return scriptId
   }
 
   return createScript({

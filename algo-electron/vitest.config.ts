@@ -24,10 +24,29 @@ export default defineConfig({
       'tests/db/dailyStatsPerformance.test.ts',
       'tests/db/migrationSafety.test.ts',
       'tests/db/migrationInterruption.test.ts',
+      'tests/db/drizzleMigrationInterruption.test.ts',
+      'tests/db/recovery-scratch-cleanup-native.test.ts',
       'tests/db/repositories.test.ts',
+      'tests/db/site-detail-native.test.ts',
+      'tests/db/site-toggle-delete-native.test.ts',
+      'tests/db/site-create-native.test.ts',
+      'tests/db/site-update-native.test.ts',
+      'tests/db/site-list-native.test.ts',
+      'tests/db/user-script-detail-native.test.ts',
+      'tests/db/user-script-list-native.test.ts',
+      'tests/db/user-script-delete-native.test.ts',
+      'tests/db/user-script-create-native.test.ts',
+      'tests/db/user-script-update-native.test.ts',
+      'tests/db/user-script-legacy-claim-native.test.ts',
+      'tests/db/user-script-value-reads-native.test.ts',
+      'tests/db/user-script-value-delete-native.test.ts',
+      'tests/db/user-script-value-set-native.test.ts',
+      'tests/db/user-script-resource-reads-native.test.ts',
+      'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',
       'tests/electron/userScriptRuntimeSmoke.test.ts',
+      'tests/electron/user-script-list-runtime-smoke.test.ts',
     ],
     environment: 'node',
     // Testing Library 的默认 1s 轮询预算低于本仓库的运行环境（覆盖率插桩 + forks 池
@@ -75,7 +94,7 @@ export default defineConfig({
       // （实测 64.47/60.09/61.66/67.20）→ 现在这档。每次都是补完测试就把门跟上，
       // 因为留着空隙会让"覆盖率掉了"变成看不见的事，和棘轮预算高于实际同类。
       //
-      // 留 2 点而不是更多：这个数字是**下界**——9 个真实 Electron 套件不在
+      // 留 2 点而不是更多：这个数字是**下界**——真实 Electron 套件不在
       // Vitest 里（见上面 exclude 的说明与 QUALITY_HARDENING_PLAN.md §10.1），
       // 所以余量只需吸收重构噪声，不需要替那部分留位置。
       thresholds: {

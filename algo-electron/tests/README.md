@@ -28,10 +28,22 @@
   - OJ 提交 bridge 和 postMessage 转发。
 - `db/`
   - 数据迁移辅助逻辑和 repository 临时数据库读写测试。
+  - 笔记路径查询、标题/类型/正文更新、删除及创建以独立旧 SQL 差分验证；原生 repository 门补充实际绑定、触发器和事务行为。
+  - 站点列表以独立旧 SQL／mapper 对照十六列原始值、零参数、排序和可空 ID；真实 Electron 原生套件与凭据、parser、脚本、三个界面的回归分别验证查询等价和有界无效 ID 操作。
+  - 用户脚本点查以独立旧 SQL／mapper 对照二十七列原始值、三列原始时间、严格布尔和精确参数；真实 Electron 原生套件验证命名空间、可空身份查询和连接行为，调用方回归验证代码查看、编辑、删除与更新边界。
+  - 用户脚本列表以独立旧 SQL／mapper 对照完整行、活动筛选、排序和零参数；可空消费者回归覆盖首次身份选择、运行时权限、导入清理、更新计数、共享文件引用和界面动作。
+  - 用户脚本物理删除以独立原 SQL／wrapper 对照单绑定和原生结果；实际 Electron 检查四类级联、trigger／事务提交失败，IPC 回归检查数据库删除之后的全量引用与文件清理顺序。
+  - 用户脚本创建以独立原 SQL／完整 wrapper 对照二十六个原始绑定、二十七列和字段求值顺序；实际 Electron 验证原生错误／事务／结果，真实 installer 与已注册 IPC 回归验证资源、文件清理以及 stage／刷新顺序。
+  - 用户脚本普通动态更新以独立旧实现对照选中字段、原始绑定、空更新及双 getter／changes 顺序；实际 Electron 和真实 SAVE／TOGGLE／installer 回归分别验证原生行为与调用链事务、文件和刷新边界。
+  - GM 值 get/list 以独立旧 SQL/mapper 对照完整六列、可空子 ID、原始时间和 JSON 顺序；真实 Electron 专项与实际 runtime 接线分别覆盖原生连接及逐脚本错误隔离。
+  - GM 值删除以独立旧 SQL／完整 wrapper 对照两个原始绑定、原生结果和两次 changes；真实 Electron 专项验证空子 ID、墓碑父、只读错误和事务通知，实际 runtime 接线验证成功、缺失、失败及通知与缓存清理顺序。
+  - GM 值写入以独立旧 SQL／完整 wrapper 对照 identity lookup 与两分支写入的 2/3/6 原始绑定、两次 ID 读取和 JSON／时钟／UUID 顺序；原生套件及实际 runtime 覆盖可空身份、事务、通知、克隆与缓存行为。
+  - 脚本资源读取对照独立旧 SQL／完整 wrapper，验证 13 列原值、1/2 绑定、kind 分支与原排序；原生和实际 runtime 验证 BLOB／时间、空身份与材料化及逐脚本错误边界。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`
   - Electron 应用启动 smoke test，以及 Vitest Electron test-double 的薄壳契约测试。
+  - 隔离的真实笔记存储测试覆盖文件路径编排、正文/创建的文件先行与事务部分效果，并证明标题/类型元数据更新不修改 Markdown 或附件；沿用受检临时目录和退出后父进程清理。
 - `downloads/`
   - 受控下载路径、DownloadManager 结果状态和 `.user.js` 安装请求路由。
 - `diagnostics/`
@@ -48,6 +60,7 @@
   - Renderer 初始入口体积和重型依赖按需 chunk 检查。
 - `scripts/`
   - 用户脚本 metadata 解析和 match/include 规则。
+  - 可空列表的 service/runtime、导入和更新检查边界；真实 Electron 另验正常脚本在空 ID 行旁仍可执行并使用获准 GM 能力。
 - `security/`
   - `.env`、本地数据库、日志和高置信 Cookie/header 明文模式检查。
 - `submissions/`
@@ -167,6 +180,8 @@ pnpm run test:all
 npx vitest run tests/coach/arkClient.test.ts
 npx playwright test tests\ui\rendererScreenshots.pw.spec.ts --grep "narrow container"
 ```
+
+事务式 legacy 脚本认领的 focused/调用方回归可执行 `npx vitest run tests/db/user-script-legacy-claim.test.ts tests/ipc/user-script-legacy-claim-callers.test.ts`。其实际 Electron 原生套件由 `test:db` 和 `test:all` 串行执行，保持与普通 Vitest 的运行时隔离。
 
 ## 4. 新增测试规则
 

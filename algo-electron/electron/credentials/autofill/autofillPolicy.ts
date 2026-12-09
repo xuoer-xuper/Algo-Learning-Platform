@@ -1,4 +1,4 @@
-import type { SiteConfigData } from '../../db/repositories/siteRepository'
+import type { SiteConfigReadData } from '../../db/repositories/siteRepository'
 
 export const DEFAULT_USERNAME_SELECTORS = [
   'input[autocomplete="username"]',
@@ -16,7 +16,7 @@ export const DEFAULT_PASSWORD_SELECTORS = [
 ] as const
 
 export interface CredentialAutofillTarget {
-  siteId: string
+  siteId: string | null
   usernameSelectors: string[]
   passwordSelectors: string[]
 }
@@ -24,7 +24,7 @@ export interface CredentialAutofillTarget {
 export function resolveCredentialAutofillTarget(
   rawUrl: string,
   site: Pick<
-    SiteConfigData,
+    SiteConfigReadData,
     | 'id'
     | 'enabled'
     | 'domains'

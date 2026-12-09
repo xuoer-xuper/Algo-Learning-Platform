@@ -41,6 +41,7 @@ Algo Learning Platform 是本地优先的个人算法学习平台。核心数据
 - `CookieVault` 负责按站点提取、保存和查询 Cookie 元数据。
 - Renderer 只能读取 Cookie 安全摘要，不得读取 Cookie value。
 - Cookie value 不写普通日志、不进 `sync_queue`、不进学习数据 JSON、不进安卓只读接口。
+- 站点列表保留已有 NULL ID。此类行不发起 Cookie 摘要查询；凭据捕获／填充在首个站点匹配后停止，不改选其他站点，也不把 NULL 转成代表全库范围的 undefined。账户中心原有一次全局脱敏摘要读取保持独立。
 
 ## 6. Renderer 本地能力边界
 

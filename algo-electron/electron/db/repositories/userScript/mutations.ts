@@ -3,6 +3,14 @@ import { getDb } from '../../connection'
 import { nowMillis } from '../../../shared/time'
 import type { UserScriptUpdateInput, UserScriptWriteInput } from './types'
 import { emitDataChanged, withDataChangeTransaction } from '../../../shared/dataEvents'
+import { deleteUserScriptRow } from './delete'
+import { prepareCreateUserScriptInsert } from './create'
+import { updateUserScriptRow, type UserScriptUpdateColumn } from './update'
+import {
+  prepareLegacyUserScriptClaim,
+  updateClaimedUserScriptContent,
+  type LegacyUserScriptContentColumn,
+} from './legacy-claim'
 
 export function createScript(data: UserScriptWriteInput): string {
   const db = getDb()
@@ -12,53 +20,33 @@ export function createScript(data: UserScriptWriteInput): string {
   const identityName = data.identity_name ?? data.name
   const autoUpdateEnabled = data.auto_update_enabled ?? namespace?.startsWith('local:') !== true
 
-  db.prepare(
-    `
-    INSERT INTO user_scripts (
-      id, name, namespace, identity_name, description, version,
-      match_urls_json, include_rules_json, exclude_rules_json,
-      exclude_match_rules_json, grant_json, connect_json, noframes,
-      run_at, update_url, download_url, last_install_url,
-      antifeature_json, icon_url, code, file_path, site_ids_json, enabled,
-      auto_update_enabled, created_at, updated_at, deleted_at
-    )
-    VALUES (
-      ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?, ?, ?,
-      ?, ?, ?, ?,
-      ?, ?, ?,
-      NULL
-    )
-  `,
-  ).run(
+  prepareCreateUserScriptInsert(db).run({
     id,
-    data.name,
+    name: data.name,
     namespace,
     identityName,
-    data.description,
-    data.version,
-    data.match_urls_json,
-    data.include_rules_json ?? '[]',
-    data.exclude_rules_json ?? '[]',
-    data.exclude_match_rules_json ?? '[]',
-    data.grant_json ?? '[]',
-    data.connect_json ?? '[]',
-    data.noframes ? 1 : 0,
-    data.run_at ?? 'document-idle',
-    data.update_url ?? null,
-    data.download_url ?? null,
-    data.last_install_url ?? null,
-    data.antifeature_json ?? '[]',
-    data.icon_url ?? null,
-    data.code,
-    data.file_path || null,
-    data.site_ids_json || null,
-    data.enabled ? 1 : 0,
-    autoUpdateEnabled ? 1 : 0,
+    description: data.description,
+    version: data.version,
+    matchUrlsJson: data.match_urls_json,
+    includeRulesJson: data.include_rules_json ?? '[]',
+    excludeRulesJson: data.exclude_rules_json ?? '[]',
+    excludeMatchRulesJson: data.exclude_match_rules_json ?? '[]',
+    grantJson: data.grant_json ?? '[]',
+    connectJson: data.connect_json ?? '[]',
+    noframes: data.noframes ? 1 : 0,
+    runAt: data.run_at ?? 'document-idle',
+    updateUrl: data.update_url ?? null,
+    downloadUrl: data.download_url ?? null,
+    lastInstallUrl: data.last_install_url ?? null,
+    antifeatureJson: data.antifeature_json ?? '[]',
+    iconUrl: data.icon_url ?? null,
+    code: data.code,
+    filePath: data.file_path || null,
+    siteIdsJson: data.site_ids_json || null,
+    enabled: data.enabled ? 1 : 0,
+    autoUpdateEnabled: autoUpdateEnabled ? 1 : 0,
     now,
-    now,
-  )
+  })
   emitDataChanged(['scripts'])
   return id
 }
@@ -67,109 +55,101 @@ export function updateScript(id: string, data: UserScriptUpdateInput): boolean {
   const db = getDb()
   const now = nowMillis()
 
-  const sets: string[] = []
+  const sets: UserScriptUpdateColumn[] = []
   const values: Array<string | number | null> = []
 
   if (data.name !== undefined) {
-    sets.push('name = ?')
+    sets.push('name')
     values.push(data.name)
   }
   if (data.description !== undefined) {
-    sets.push('description = ?')
+    sets.push('description')
     values.push(data.description)
   }
   if (data.version !== undefined) {
-    sets.push('version = ?')
+    sets.push('version')
     values.push(data.version)
   }
   if (data.match_urls_json !== undefined) {
-    sets.push('match_urls_json = ?')
+    sets.push('match_urls_json')
     values.push(data.match_urls_json)
   }
   if (data.include_rules_json !== undefined) {
-    sets.push('include_rules_json = ?')
+    sets.push('include_rules_json')
     values.push(data.include_rules_json)
   }
   if (data.exclude_rules_json !== undefined) {
-    sets.push('exclude_rules_json = ?')
+    sets.push('exclude_rules_json')
     values.push(data.exclude_rules_json)
   }
   if (data.exclude_match_rules_json !== undefined) {
-    sets.push('exclude_match_rules_json = ?')
+    sets.push('exclude_match_rules_json')
     values.push(data.exclude_match_rules_json)
   }
   if (data.grant_json !== undefined) {
-    sets.push('grant_json = ?')
+    sets.push('grant_json')
     values.push(data.grant_json)
   }
   if (data.connect_json !== undefined) {
-    sets.push('connect_json = ?')
+    sets.push('connect_json')
     values.push(data.connect_json)
   }
   if (data.noframes !== undefined) {
-    sets.push('noframes = ?')
+    sets.push('noframes')
     values.push(data.noframes ? 1 : 0)
   }
   if (data.run_at !== undefined) {
-    sets.push('run_at = ?')
+    sets.push('run_at')
     values.push(data.run_at)
   }
   if (data.update_url !== undefined) {
-    sets.push('update_url = ?')
+    sets.push('update_url')
     values.push(data.update_url)
   }
   if (data.download_url !== undefined) {
-    sets.push('download_url = ?')
+    sets.push('download_url')
     values.push(data.download_url)
   }
   if (data.last_install_url !== undefined) {
-    sets.push('last_install_url = ?')
+    sets.push('last_install_url')
     values.push(data.last_install_url)
   }
   if (data.antifeature_json !== undefined) {
-    sets.push('antifeature_json = ?')
+    sets.push('antifeature_json')
     values.push(data.antifeature_json)
   }
   if (data.icon_url !== undefined) {
-    sets.push('icon_url = ?')
+    sets.push('icon_url')
     values.push(data.icon_url)
   }
   if (data.code !== undefined) {
-    sets.push('code = ?')
+    sets.push('code')
     values.push(data.code)
   }
   if (data.file_path !== undefined) {
-    sets.push('file_path = ?')
+    sets.push('file_path')
     values.push(data.file_path)
   }
   if (data.site_ids_json !== undefined) {
-    sets.push('site_ids_json = ?')
+    sets.push('site_ids_json')
     values.push(data.site_ids_json)
   }
   if (data.enabled !== undefined) {
-    sets.push('enabled = ?')
+    sets.push('enabled')
     values.push(data.enabled ? 1 : 0)
   }
   if (data.auto_update_enabled !== undefined) {
-    sets.push('auto_update_enabled = ?')
+    sets.push('auto_update_enabled')
     values.push(data.auto_update_enabled ? 1 : 0)
   }
 
   if (sets.length === 0) return true
 
-  sets.push('updated_at = ?')
+  sets.push('updated_at')
   values.push(now)
   values.push(id)
 
-  const info = db
-    .prepare(
-      `
-    UPDATE user_scripts
-    SET ${sets.join(', ')}
-    WHERE id = ? AND deleted_at IS NULL
-  `,
-    )
-    .run(...values)
+  const info = updateUserScriptRow(db, sets, values)
   if (info.changes > 0) emitDataChanged(['scripts'])
   return info.changes > 0
 }
@@ -180,7 +160,7 @@ export function toggleScript(id: string, enabled: boolean): boolean {
 
 export function deleteScript(id: string): boolean {
   const db = getDb()
-  const info = db.prepare('DELETE FROM user_scripts WHERE id = ?').run(id)
+  const info = deleteUserScriptRow(db, id)
   if (info.changes > 0) emitDataChanged(['scripts'])
   return info.changes > 0
 }
@@ -217,104 +197,86 @@ export function updateScriptWithLegacyClaim(
 
   const db = getDb()
   const transaction = db.transaction(() => {
-    const claim = db
-      .prepare(
-        `
-      UPDATE user_scripts
-      SET namespace = ?, updated_at = ?
-      WHERE id = ?
-        AND namespace IS NULL
-        AND deleted_at IS NULL
-    `,
-      )
-      .run(namespace, nowMillis(), id)
+    const claim = prepareLegacyUserScriptClaim(db).run(namespace, nowMillis(), id)
     if (claim.changes !== 1) throw new Error('Legacy userscript identity is no longer available')
 
-    const sets: string[] = []
+    const sets: LegacyUserScriptContentColumn[] = []
     const values: Array<string | number | null> = []
     if (data.description !== undefined) {
-      sets.push('description = ?')
+      sets.push('description')
       values.push(data.description)
     }
     if (data.version !== undefined) {
-      sets.push('version = ?')
+      sets.push('version')
       values.push(data.version)
     }
     if (data.match_urls_json !== undefined) {
-      sets.push('match_urls_json = ?')
+      sets.push('match_urls_json')
       values.push(data.match_urls_json)
     }
     if (data.include_rules_json !== undefined) {
-      sets.push('include_rules_json = ?')
+      sets.push('include_rules_json')
       values.push(data.include_rules_json)
     }
     if (data.exclude_rules_json !== undefined) {
-      sets.push('exclude_rules_json = ?')
+      sets.push('exclude_rules_json')
       values.push(data.exclude_rules_json)
     }
     if (data.exclude_match_rules_json !== undefined) {
-      sets.push('exclude_match_rules_json = ?')
+      sets.push('exclude_match_rules_json')
       values.push(data.exclude_match_rules_json)
     }
     if (data.grant_json !== undefined) {
-      sets.push('grant_json = ?')
+      sets.push('grant_json')
       values.push(data.grant_json)
     }
     if (data.connect_json !== undefined) {
-      sets.push('connect_json = ?')
+      sets.push('connect_json')
       values.push(data.connect_json)
     }
     if (data.noframes !== undefined) {
-      sets.push('noframes = ?')
+      sets.push('noframes')
       values.push(data.noframes ? 1 : 0)
     }
     if (data.run_at !== undefined) {
-      sets.push('run_at = ?')
+      sets.push('run_at')
       values.push(data.run_at)
     }
     if (data.update_url !== undefined) {
-      sets.push('update_url = ?')
+      sets.push('update_url')
       values.push(data.update_url)
     }
     if (data.download_url !== undefined) {
-      sets.push('download_url = ?')
+      sets.push('download_url')
       values.push(data.download_url)
     }
     if (data.last_install_url !== undefined) {
-      sets.push('last_install_url = ?')
+      sets.push('last_install_url')
       values.push(data.last_install_url)
     }
     if (data.antifeature_json !== undefined) {
-      sets.push('antifeature_json = ?')
+      sets.push('antifeature_json')
       values.push(data.antifeature_json)
     }
     if (data.icon_url !== undefined) {
-      sets.push('icon_url = ?')
+      sets.push('icon_url')
       values.push(data.icon_url)
     }
     if (data.code !== undefined) {
-      sets.push('code = ?')
+      sets.push('code')
       values.push(data.code)
     }
     if (data.file_path !== undefined) {
-      sets.push('file_path = ?')
+      sets.push('file_path')
       values.push(data.file_path)
     }
 
     if (sets.length === 0) throw new Error('Imported userscript update has no content changes')
-    sets.push('updated_at = ?')
+    sets.push('updated_at')
     values.push(nowMillis())
     values.push(id)
 
-    const update = db
-      .prepare(
-        `
-      UPDATE user_scripts
-      SET ${sets.join(', ')}
-      WHERE id = ? AND deleted_at IS NULL AND namespace = ?
-    `,
-      )
-      .run(...values, namespace)
+    const update = updateClaimedUserScriptContent(db, sets, values, namespace)
     if (update.changes !== 1) throw new Error('Legacy userscript update failed')
     emitDataChanged(['scripts'])
   })
