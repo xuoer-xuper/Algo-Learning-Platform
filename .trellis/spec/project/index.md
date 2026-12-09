@@ -54,6 +54,7 @@ which today.
 | [drizzle-user-script-values.md](./drizzle-user-script-values.md) | A7h nullable GM value rows, raw timestamps, JSON mapping and runtime consumer | After A7g exact integration, before value-read changes |
 | [drizzle-user-script-value-delete.md](./drizzle-user-script-value-delete.md) | A7i single GM value DELETE, raw native result, events and runtime cache order | After A7h exact integration, before value deletion changes |
 | [drizzle-user-script-value-set.md](./drizzle-user-script-value-set.md) | A7j GM value identity lookup and writes, nullable return, raw bindings and cache order | After A7i exact integration, before value setter changes |
+| [drizzle-user-script-resource-reads.md](./drizzle-user-script-resource-reads.md) | A7k resource raw13 reads, BLOB/time values, nullable identity and original kind/order | After A7j exact integration, before resource reads changes |
 | [config-normalization-protection.md](./config-normalization-protection.md) | Verified raw config backup, staged automatic normalization and safe failure diagnostics | When changing config load/writeback or its backup helper |
 | [release-evidence.md](./release-evidence.md) | Release identity, artifact evidence and guarded publication lifecycle | When changing release scripts, packaging or publication gates |
 | [upgrade-recovery.md](./upgrade-recovery.md) | Verified migration checkpoints, interruption and explicit resolution | When changing database initialization, backup, restore or maintenance startup |

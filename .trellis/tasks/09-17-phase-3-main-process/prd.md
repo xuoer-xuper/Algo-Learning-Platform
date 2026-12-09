@@ -429,3 +429,7 @@ A7h已通过PR61/精确CI48021066473。仅迁移deleteUserScriptValue的一条DE
 ### A7j：GM 值写入（2026-12-08 实施 GO）
 
 A7i已通过PR62/精确CI48036493575。仅迁移setUserScriptValue的identity SELECT/UPDATE/INSERT，保持验证/序列化/取库/时钟/UUID/通知/缓存顺序和2/3/6原始绑定。nullable存储ID的原null返回如实声明string|null；仍是SQL等值NULL空更新并通知。runtime保留optional-chain及直接/外层事务差异，产品不改。独立设计与规范GO后实施。
+
+### A7k：脚本资源读取（2026-12-08 实施 GO）
+
+仅迁移 listUserScriptResources 两条 SELECT，保留 kind 先分支、2/1 原始绑定、完整13列/两排序和原始 BLOB/三时间。schema-derived ID 如实可空；既有 kind/encoding 单一类型导出。runtime 产品和其加载/材料化错误阶段保持。前序精确集成、独立设计/规范及来源重核全部通过。

@@ -192,3 +192,7 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/a7i-verification-2026-12-08.md", "reason": "A7i permanent/final acceptance ledger"}
 {"file": ".trellis/spec/project/drizzle-user-script-value-set.md", "reason": "Activated A7j identity lookup/eager write/null-return/cache contracts after exact predecessor acceptance"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/a7j-verification-2026-12-08.md", "reason": "A7j permanent/final acceptance ledger"}
+{"file": ".trellis/spec/project/drizzle-user-script-resource-reads.md", "reason": "Activated A7k raw resource query/type/runtime contracts"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7k-verification-2026-12-08.md", "reason": "A7k permanent and remote acceptance ledger"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7k-resource-reads-design.md", "reason": "A7k reviewed raw13 projection, types and runtime read behavior"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7k-resource-reads-design-review.md", "reason": "A7k independent design/spec GO and finite verification boundary"}

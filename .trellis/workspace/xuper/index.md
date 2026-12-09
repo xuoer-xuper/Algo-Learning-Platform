@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 40
+- **Total Sessions**: 41
 - **Last Active**: 2026-12-08
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1458 | Active |
+| `journal-1.md` | ~1493 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 41 | 2026-12-08 | GM值写入全门验收并继续资源读取 | `f4405a6a4093a27019836c8da9c01c6c889b72df`, `e74aa625451345813c64fda34088daf48279ab29` | `refactor/drizzle` |
 | 40 | 2026-12-08 | GM值删除全门验收并继续值写入 | `ff6d9cf50792b37708d6cbeda4cd83550b95c832`, `233f57c1b32abb854af707fd92e73245d942643a` | `refactor/drizzle` |
 | 39 | 2026-12-08 | GM值读取全门验收并继续值删除 | `adba3b266d588716ba787bf3dfc3ee4822818890`, `d76f8a1a57248333c0201f61d02376784f62fee1` | `refactor/drizzle` |
 | 38 | 2026-12-08 | 事务认领更新全门集成验收并继续GM值读取 | `2d10583faa45959e645672d9df92639fa4101bf5`, `30fdbaa53cb43b826ff67954cab5343cc5455be6` | `refactor/drizzle` |

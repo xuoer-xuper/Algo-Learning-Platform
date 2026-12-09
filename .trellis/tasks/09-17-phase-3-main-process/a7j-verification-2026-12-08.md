@@ -8,7 +8,7 @@
 
 - [x] helper/最小wrapper/oracle/focused/native/runtimecaller。
 - [x] 独立FINAL_GO、完整2types/full lint、related/native/all/UI/build。
-- [ ] 正常hooks/立即push、精确featureCI/squash树/integrationCI。
+- [x] 正常hooks/立即push、精确featureCI/squash树/integrationCI。
 
 父证据algo-electron/tmp/a7j-user-script-value-set-2026-12-08；基线1257source与原D62冻结。
 
@@ -23,3 +23,7 @@
 - 1262source/12reviewed稳定；原D62文件及HEAD保持；runner/4README与文档/格式检查通过。
 - 首次诊断：独立检查首次命令编排在 shell 执行前出现 JavaScript 语法错误，未执行命令或修改文件；修正调用后继续。UTC 相关测试子进程 exit 0、17 文件 271 项通过，完整日志与 JSON 保存后，Python 控制台按 GBK 打印勾号失败，外层命令 exit 1；原始证据及单独诊断保留，后续命令显式使用 UTF-8，未重跑已通过的测试。产品测试、首轮全量及 UI 没有失败。
 - 正常hooks/立即push、精确featureCI/受测squash树/精确PR8CI尚待完成。
+
+## 最终集成验收
+
+**A7j 全门验收通过。** Work `f4405a6a4093a27019836c8da9c01c6c889b72df`，PR #63 / feature CI `48046501965`；squash `e74aa625451345813c64fda34088daf48279ab29` 与受测树 `27dd4572bf3baaa73d7b05701b8901b1732f9153` 完全一致，精确 PR8 CI `48048458121` 通过。正常 hooks / 立即 push 和原 D62/HEAD 保持已核验；前文待验收为历史检查点。自动继续 A7k；Phase3/PR8 保持开放。
