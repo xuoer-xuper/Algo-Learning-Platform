@@ -106,8 +106,8 @@
 - [x] 研究并评审组合迁移/恢复契约，记录`research/release-hardening-sync-design.md`。
 - [x] 合并代码与回归，覆盖已发布v2.0.1 checkpoint、Drizzle baseline/pending失败/中断/明确恢复。
 - [x] 独立复核、frozen install、全量test:all（206文件1967用例/UI11）、build:win通过；
-  合并提交57690f6正常hooks推送，PR15 CI44025304964全绿并以merge317cd9f合入Drizzle；
-  PR8集成CI44025992234全绿，dev/master及已发布tag不变。
+      合并提交57690f6正常hooks推送，PR15 CI44025304964全绿并以merge317cd9f合入Drizzle；
+      PR8集成CI44025992234全绿，dev/master及已发布tag不变。
 - [x] PR #8目标已恢复dev（发行合并自动删除dev曾导致改向master），仍draft；同步PR须保留祖先。
 - 不在这片修改题目删除/DTO政策、目录布局、版本、已发布tag或Release；不把整个阶段3标完成。
 
@@ -124,10 +124,10 @@
 - 顶层统计为删除COMMIT后独立重算；嵌套时是inner savepoint后仍在外层事务中，不能发明aftercommit调度。
 - [x] 最小生产改写与原SQL差分回归，覆盖非法时间/NULL/空ID/缺父行/实际commit与savepoint/后续日期统计失败。
 - [x] 独立复核、上海/纽约各41删除用例、test:db30文件341用例/native17、
-  test:all206文件2005用例/UI11及build:check通过。
+      test:all206文件2005用例/UI11及build:check通过。
 - [x] 正常hooks提交dcd8991并立即推送；PR16 CI44049450301全绿，
-  2026-11-19 squash85b95dc合回Drizzle；PR8集成CI44505395427全绿。
-  PR8仍draft/base dev，dev/master及已发布版本不变。
+      2026-11-19 squash85b95dc合回Drizzle；PR8集成CI44505395427全绿。
+      PR8仍draft/base dev，dev/master及已发布版本不变。
 
 ## 已验收切片 A2e：Omnibox最近访问候选（2026-11-19）
 
@@ -144,11 +144,11 @@
 - [x] 独立设计预检通过（`research/a2e-problem-reads-review.md`），允许第二管线实施。
 - [x] 第二管线Drizzle查询与冻结原完整函数oracle完成，第一管线/排序去重不变。
 - [x] 差分覆盖64范围、匹配/转义、tombstones、null/empty IDs、0/null毫秒、
-  只读/事务可见性/关闭重开/无通知；保留当前函数未转换部分的NULL ID行为。
+      只读/事务可见性/关闭重开/无通知；保留当前函数未转换部分的NULL ID行为。
 - [x] 独立代码复核无新增问题，focused60/60、typecheck/lint及test:db374/native19通过。
 - [x] test:all206文件2038用例、UI11/native19、架构/打包/docs/安全/性能全门及build:check通过。
 - [x] 正常hooks提交82a0163并立即推送，PR17 CI44521575932全绿后squash0927213合回Drizzle；
-  PR8集成CI44522362714全绿。PR8保持draft/base dev，不发版、不归档阶段3。
+      PR8集成CI44522362714全绿。PR8保持draft/base dev，不发版、不归档阶段3。
 
 ## A5e Execution Boundary (2026-11-28)
 
@@ -169,19 +169,19 @@
 - Explicit non-goals: all three full reads, public types/IPC/UI behavior, physical
   schema/history, storage compensation, directory move, release and phase archive.
 - [x] Actual-native matrix197/zero differences, corrected strict candidate types
-  and independent review; disclosed trigger spool/cost accepted without cache.
+      and independent review; disclosed trigger spool/cost accepted without cache.
 - [x] Parent frozen030/IGNORE0/factory contracts and implementation GO persisted.
 - [x] Disjoint implementation: core75+IPC12, six-suite338 pass; native88/realapp44
-  first run pass; source freeze836. Only one expression/import changes service.
+      first run pass; source freeze836. Only one expression/import changes service.
 - [x] Independent review fixes one test getter return annotation after TS2322;
-  both full types/lint/format and UTC11files439 pass. No runtime/assertion fix.
-  Old197native/50app-top/43app-runTests ASTs and66protected originals retained.
+      both full types/lint/format and UTC11files439 pass. No runtime/assertion fix.
+      Old197native/50app-top/43app-runTests ASTs and66protected originals retained.
 - [x] Parent serial DB46files1372/native88/realapp44, full231files3127/UI16 and
-  build:check pass first run. All836source and66protected originals preserved;
-  D62dirty/HEAD20ee62c and dev/master/v2.0.1 unchanged. No installer acceptance.
+      build:check pass first run. All836source and66protected originals preserved;
+      D62dirty/HEAD20ee62c and dev/master/v2.0.1 unchanged. No installer acceptance.
 - [x] Work8e02ad3 normal hooks/immediatepush; PR38CI46152514921 passes,
-  squashf27cb67 matches testedtree3129dc17 and PR8CI46153057040 passes.
-  PR8 stays draft/base dev; no release/archive.
+      squashf27cb67 matches testedtree3129dc17 and PR8CI46153057040 passes.
+      PR8 stays draft/base dev; no release/archive.
 
 Cap3 total. A5d remains frozen; retain original protected hashes and their two
 historical observer exceptions, adding three exact A5d helper/oracle/test hashes.
@@ -196,15 +196,15 @@ integration. Existing A5f source846 and70original protected hashes remain the
 baseline; retain exact checks and record only the new approved recovery delta.
 
 - [x] Reject sync3/100 after first actual-native controlled EPERM failure;
-  preserve immutable candidate source/bundle/evidence and deterministic150pass.
+      preserve immutable candidate source/bundle/evidence and deterministic150pass.
 - [x] Core worker: exact private awaited cleanup/call-site delta, original49
-  resolver cases plus33new including deferred boundary;7files172 pass.
+      resolver cases plus33new including deferred boundary;7files172 pass.
 - [x] Native worker: separate actual Electron controlled-lock suite/helper;
-  parent owns DB-runner registration and Vitest exclusion, no old test edits.
+      parent owns DB-runner registration and Vitest exclusion, no old test edits.
 - [x] First actual async native control passes with EBUSY negative cases and
-  causal error/scheduled retry/release/success/fulfillment; no root-cause claim.
+      causal error/scheduled retry/release/success/fulfillment; no root-cause claim.
 - [x] Parent: actual-native proof, retained incident inventory and independent
- 377focused/full review; actual pnpmDB1495/all3365+UI18/build pass on848snapshot.
+      377focused/full review; actual pnpmDB1495/all3365+UI18/build pass on848snapshot.
 - [x] Normal hooks/immediate push, accepted feature squash and PR8 integrationCI.
 
 Work9a61baf passes ordinary hooks and full test:ci. First immediate push fails141
@@ -224,20 +224,20 @@ not a guaranteed wall-clock bound or proof of the original OS interference cause
   Query/service owns raw reads/fallback; shared/preload/NoteList owns truthful
   outputs and minimal action/key/label safety. No schema/input/storage repair.
 - [x] Candidate strict/native241/230 zero differences and independent review;
-  preserve diagnostic wrong TEXT-affinity expectation failure separately.
+      preserve diagnostic wrong TEXT-affinity expectation failure separately.
 - [x] Parent persists full scope, frozen030 qualification, batch/path/keyboard/
-  schema and exact protected observer/type exceptions; implementation GO.
+      schema and exact protected observer/type exceptions; implementation GO.
 - [x] Correct the UTF-16 design assumption after actual Zod4.6.7 equivalence
-  failure/independent source review. Parent accepts bounded pure code-point
-  counting with unchanged IPC and new boundary/component/native UI coverage.
+      failure/independent source review. Parent accepts bounded pure code-point
+      counting with unchanged IPC and new boundary/component/native UI coverage.
 - [x] Disjoint backend and frontend implementation; append native/app cases after
-  a worker slot frees. Parent registration3-to0 and docs/protected accounting.
+      a worker slot frees. Parent registration3-to0 and docs/protected accounting.
 - [x] Independent full review, both types/lint/UTC730 focused callers/protected
-  ASTs; amended code-point ID policy and corrected explicit-undefined coverage.
+      ASTs; amended code-point ID policy and corrected explicit-undefined coverage.
 - [x] Parent serial native93/app48/DB1495/full3365/UI18/build with stable848
-  source hashes,70protected originals and retained failed evidence.
+      source hashes,70protected originals and retained failed evidence.
 - [x] Ordinary hooks/immediate push, PR40CI46246688818/squash50e3581 and
-  PR8CI46247614712 pass. Original D/evidence/hashes unchanged; no release/archive.
+      PR8CI46247614712 pass. Original D/evidence/hashes unchanged; no release/archive.
 
 Historical HOLD2026-11-29: native93/realapp48, DB48files1462, notesUI2 and build pass;
 846source hashes stable. Full237files3331tests/1conditional skip passes, but first
@@ -265,15 +265,15 @@ hosted feature/integration checks pass; only this bounded slice is integrated.
 - [x] Freeze exact candidate, typed/raw/native evidence and independent review.
 - [x] Persist exact helper/service/invariant/frozen030/security scope before code.
 - [x] Core: detail.ts/crud substitution, independent site-detail-oracle.ts and
-  site-detail-reads.test.ts/site-detail-callers.test.ts. Preserve all other code.
+      site-detail-reads.test.ts/site-detail-callers.test.ts. Preserve all other code.
 - [x] Second worker: new site-detail-native.test.ts and sites-detail-ipc.test.ts;
-  no existing native-suite edits. Use production helper/oracle after core freeze.
+      no existing native-suite edits. Use production helper/oracle after core freeze.
 - [x] Parent: exact2focusedDB/1native registration and exclusion; docs/protected.
 - [x] Independent pinned22types/lint/UTC254; exact new-static-test removal only.
-  Actualnative10, DB1570 before one static removal, full240files3473/native93+
-  new10/app48/UI18/build pass on amended854snapshot. Failed full log retained.
+      Actualnative10, DB1570 before one static removal, full240files3473/native93+
+      new10/app48/UI18/build pass on amended854snapshot. Failed full log retained.
 - [x] Workfe94a4d normal hooks/immediate push; PR42CI46260979127 passes,
-  squash881d809 matches testedtree469ab9ca and PR8CI46261969655 passes.
+      squash881d809 matches testedtree469ab9ca and PR8CI46261969655 passes.
 
 No list/nullability/security/credential/create/import policy change, no release,
 phase completion or archive. Actual parent native commands are serialized.
@@ -286,26 +286,26 @@ Governing contract: project/drizzle-site-toggle-delete.md. Old reports marked
 NOTGO remain historical checkpoints, superseded only for the exact two writes.
 
 - [x] Static two-statement inventory and independent precheck: no concrete
-  static incompatibility in the proposed public APIs; no execution evidence.
+      static incompatibility in the proposed public APIs; no execution evidence.
 - [x] After A6a integration, freeze the exact candidate and independent original
-  SQL/services. Keep toggle3bind/delete1bind+literal0, clock-before-prepare,
-  truthiness-after-prepare, untouched RunResult and both changes reads.
+      SQL/services. Keep toggle3bind/delete1bind+literal0, clock-before-prepare,
+      truthiness-after-prepare, untouched RunResult and both changes reads.
 - [x] Compile both complete strict programs and run fresh contained actual
-  Electron/native differential matrices/negative controls before design GO.
+      Electron/native differential matrices/negative controls before design GO.
 - [x] Independently review exact candidate/evidence, then persist approval and
-  disjoint implementation/test ownership. Do not infer GO from this precheck.
+      disjoint implementation/test ownership. Do not infer GO from this precheck.
 - [x] Core: exact helper/crud plus independent oracle and93focused regressions;
-  both complete strict programs/scoped lint/format and5files212regressions pass.
+      both complete strict programs/scoped lint/format and5files212regressions pass.
 - [x] Second worker: dedicated native15groups and strict IPC57 regressions,
-  no old edits. One negative-control TS2322 authoring failure retained/fixed.
+      no old edits. One negative-control TS2322 authoring failure retained/fixed.
 - [x] Parent: exact DB/native registrations and exclusion, docs/spec/protection;
-  original854only3exact deltas, prior70 and retained/D inventories pass.
+      original854only3exact deltas, prior70 and retained/D inventories pass.
 - [x] Independent implementation review has no blocker; both full strict programs,
-  full lint and UTC9files289regressions pass. First parent actual native15 passes.
+      full lint and UTC9files289regressions pass. First parent actual native15 passes.
 - [x] Parent first serial native15/DB51files1662/full242files3623/UI18/build
-  pass on859stable source hashes. Original854/prior70/retained inventories pass.
+      pass on859stable source hashes. Original854/prior70/retained inventories pass.
 - [x] Work602d1bb passes normal hooks/immediatepush; PR44CI46585702241 passes,
-  squashb5307b3 retains testedtreea40871b5 exactly.
+      squashb5307b3 retains testedtreea40871b5 exactly.
 - [x] PR8integrationCI46587063065 passes; draft/base dev unchanged.
 
 Preserve SQL-only builtin deletion protection, native FK cascade/sites-only
@@ -315,29 +315,29 @@ site/list/security/policy or main-layout work is part of this candidate.
 ### A6c Site Creation: Integrated Acceptance
 
 - [x] Initial create-only inventory and independent source review; parent applies
-  precise catch/UUID/full-lint wording clarifications, without source changes.
+      precise catch/UUID/full-lint wording clarifications, without source changes.
 - [x] Continuation2026-12-01 authorizes research/a6c-site-create-candidate.md
-  for isolated exact proof only;859original files frozen at integrated1d9b093.
+      for isolated exact proof only;859original files frozen at integrated1d9b093.
 - [x] Freeze exact eager14bind candidate and independent original oracle;
-  worker and independent reviewer pass both complete strict programs. Parent
-  verifies original Git1d9b093 snapshots and both full oracle bodies; nine typed
-  hashes remain exact. First authoring/missing-oracle compiler failure retained.
+      worker and independent reviewer pass both complete strict programs. Parent
+      verifies original Git1d9b093 snapshots and both full oracle bodies; nine typed
+      hashes remain exact. First authoring/missing-oracle compiler failure retained.
 - [x] First actual native219differentals/56controlled/11negative/6qualifiedDDL
-  proves original getter/JSON/UUID/clock/preparation/result/sites/id and actual
-  COMMIT behavior; copied IPC seam remains controlled. Retain site-specific
-  plans/cost and changed-DDL differences; explicitNULL is not universal omission.
+      proves original getter/JSON/UUID/clock/preparation/result/sites/id and actual
+      COMMIT behavior; copied IPC seam remains controlled. Retain site-specific
+      plans/cost and changed-DDL differences; explicitNULL is not universal omission.
 - [x] Independent evidence review recommends bounded GO; parent explicitly
-  accepts measured construction/trigger/internal-FK work and frozen030 omitted
-  column qualification in project/drizzle-site-create.md before production edits.
+      accepts measured construction/trigger/internal-FK work and frozen030 omitted
+      column qualification in project/drizzle-site-create.md before production edits.
 - [x] Disjoint core111/oracle and native15/IPC112 implementation, parent exact
-  registrations/docs/protected accounting. No old tests/observer changes.
+      registrations/docs/protected accounting. No old tests/observer changes.
 - [x] Independent final review, both full types/lint and UTC503 pass; first
-  actual native15/DB52files1773/app48 pass with864stable source hashes.
+      actual native15/DB52files1773/app48 pass with864stable source hashes.
 - [x] First actual pnpm test:all244files3846/no skips/native93+10+15+15/app48/
-  UI18 and build:check pass on864stable sources. Protected/D/evidence intact.
+      UI18 and build:check pass on864stable sources. Protected/D/evidence intact.
 - [x] Work818ed99 normal hooks/immediatepush, PR46CI46621173352 and squash
-  458840c with exact testedtree80e80abe; PR8CI46623007913 passes. PR8 remains
-  open/draft/base dev; no PR8-to-dev/master or release authorization.
+      458840c with exact testedtree80e80abe; PR8CI46623007913 passes. PR8 remains
+      open/draft/base dev; no PR8-to-dev/master or release authorization.
 
 Only A6c is accepted. Both lists/update/two seed statements and other phase3
 work remain separate. No release or phase archive.
@@ -345,36 +345,36 @@ work remain separate. No release or phase archive.
 ### A6d Site Update: Accepted Integration
 
 - [x] Source-only inventory proposes updateSite's one UPDATE next; public API,
-  dual-handle acquisition, full spread/prepare order, raw13binding/result/events,
-  import and absent direct-update IPC boundaries are recorded in research.
+      dual-handle acquisition, full spread/prepare order, raw13binding/result/events,
+      import and absent direct-update IPC boundaries are recorded in research.
 - [x] Independent static review finds no blocker in the proposed direction;
-  complete compiler-gate wording is corrected in research, no product change.
-  This is not exact-candidate or implementation GO.
+      complete compiler-gate wording is corrected in research, no product change.
+      This is not exact-candidate or implementation GO.
 - [x] Continuation2026-12-01 authorizes isolated exact feasibility at476444a;
-  research/a6d-site-update-candidate.md records ownership and mandatory gates.
+      research/a6d-site-update-candidate.md records ownership and mandatory gates.
 - [x] Freeze exact eager public candidate and independent original UPDATE/
-  current-service/import oracles; worker and independent reviewer pass both
-  complete strict programs first try. Parent Git476444a provenance and32typed
-  artifact hashes pass;864original sources stay unchanged.
+      current-service/import oracles; worker and independent reviewer pass both
+      complete strict programs first try. Parent Git476444a provenance and32typed
+      artifact hashes pass;864original sources stay unchanged.
 - [x] Independent pre-run review approves frozen probe4754dd after probe-only
-  control/trigger/savepoint proof fixes; typed16 remain exact. Parent first
-  bundle/syntax pass and freeze224bundle/14pre-run artifacts. Timing is bounded
-  to none/AFTER, with all4trigger-state plans, not all-trigger latency proof.
+      control/trigger/savepoint proof fixes; typed16 remain exact. Parent first
+      bundle/syntax pass and freeze224bundle/14pre-run artifacts. Timing is bounded
+      to none/AFTER, with all4trigger-state plans, not all-trigger latency proof.
 - [x] Parent executes actual-native255/controlled36/unsafe17/DDL6 plus4plans and
-  12cost configurations. First harness expectation FAIL554fixtures retained;
-  independently approved new probe passes with614closed fixtures. Typed16 exact.
+      12cost configurations. First harness expectation FAIL554fixtures retained;
+      independently approved new probe passes with614closed fixtures. Typed16 exact.
 - [x] Independent final review recommends bounded GO; parent explicitly accepts
-  construction/import regressions and frozen030 limits in seven-section spec.
+      construction/import regressions and frozen030 limits in seven-section spec.
 - [x] Permanent143focused/47IPC/native16 implemented with original oracle and
-  unchanged old tests. Independent strict2/fullLint/UTC682 and final review pass.
-  First native15/16FAIL from test readback observation is retained448closed;
-  exact assertion-order correction independently reviewed, second16/16PASS457closed.
+      unchanged old tests. Independent strict2/fullLint/UTC682 and final review pass.
+      First native15/16FAIL from test readback observation is retained448closed;
+      exact assertion-order correction independently reviewed, second16/16PASS457closed.
 - [x] First actual DB53files1916 plus prior native93/10/15/15, new16 and app48 pass;
-  immutable869source snapshot verifies with only approved new-test assertion move.
+      immutable869source snapshot verifies with only approved new-test assertion move.
 - [x] First actual full246files4036 without skips, native/app suites, UI18 and
-  build:check pass;869source/original/protected/retained evidence is unchanged.
+      build:check pass;869source/original/protected/retained evidence is unchanged.
 - [x] Work4347ba2 passes ordinary hooks/immediatepush; PR48CI46655560818 passes,
-  squashb64134e matches testedtree315c33c2 exactly; PR8CI46657156617 passes.
+      squashb64134e matches testedtree315c33c2 exactly; PR8CI46657156617 passes.
 
 Only new site/update.ts and one import/prepare-run expression in crud.ts are
 approved now, plus new focused/oracle/native/IPC tests and exact registrations.
@@ -389,23 +389,23 @@ protected source. Concurrency stays at most3total; no recursive delegation.
 ### A6e：临时库对照完成，已决定保留原生 UPDATE
 
 - [x] Inventory the remaining two lists and two seed constructors; prefer the
-  seed COALESCE UPDATE alone for the next binding-representability decision.
+      seed COALESCE UPDATE alone for the next binding-representability decision.
 - [x] Independent static review confirms the UPDATE-only decision direction;
-  complete production/tests strict and full-lint gate wording is corrected.
-  No representation, qualification, executable candidate or product GO follows.
+      complete production/tests strict and full-lint gate wording is corrected.
+      No representation, qualification, executable candidate or product GO follows.
 - [x] Trace the pinned public UPDATE builder through placeholder filling to
-  native execution. No supported way to pass through the original binding
-  object was identified. Both ordinary paths ignore unused properties; the
-  distinguishing cases are ownership, value binding and which error occurs
-  first. The current caller creates the object itself, after the INSERT.
+      native execution. No supported way to pass through the original binding
+      object was identified. Both ordinary paths ignore unused properties; the
+      distinguishing cases are ownership, value binding and which error occurs
+      first. The current caller creates the object itself, after the INSERT.
 - [x] Continue the reviewed private-payload option **for an isolated experiment
-  only** at `5fa1dd7`. Preserve and distinguish the one-object/eight-argument
-  outcomes; do not claim arbitrary-object parity or approve a product change.
+      only** at `5fa1dd7`. Preserve and distinguish the one-object/eight-argument
+      outcomes; do not claim arbitrary-object parity or approve a product change.
 - [x] Freeze a Git-derived native oracle, ordered candidate and service, run
-  both complete strict programs and full lint; compare on fresh native DBs.
-  Record differential state/errors/events, DDL, plan and separate prepare,
-  reuse and seven-site startup costs. Independently review before any decision
-  on the product. Do not commit, merge, release or archive this slice.
+      both complete strict programs and full lint; compare on fresh native DBs.
+      Record differential state/errors/events, DDL, plan and separate prepare,
+      reuse and seven-site startup costs. Independently review before any decision
+      on the product. Do not commit, merge, release or archive this slice.
 
 - [x] 维护者于 2026-12-02 采纳独立复核建议：正式代码保留原生 SQLite UPDATE，不实施候选，不再把这条语句列为待迁移项。见[中文实验报告](./research/a6e-seed-experiment.md)和[中文独立复核](./research/a6e-seed-experiment-review.md)。
 
@@ -467,20 +467,20 @@ storage repair or changed request policy is implied. Phase3 remains in_progress.
 - Gap: one content UPDATE remains native; preserve original four raw binds and
   file-first service behavior using a public scalar CTE, not plain reordered SET.
 - [x] Actual-native feasibility92, candidate strict types and independent design
-  precheck accepted; explicit helper/event/catch and two observer exceptions
-  persisted. PR8CI46110868010 passes; parent GO2026-11-28, cap3 total.
+      precheck accepted; explicit helper/event/catch and two observer exceptions
+      persisted. PR8CI46110868010 passes; parent GO2026-11-28, cap3 total.
 - [x] Worker1 helper/one substitution/tiny oracle/focused tests+approved observer;
-  worker2 append-only native/app cases+approved observer, unchanged runner.
+      worker2 append-only native/app cases+approved observer, unchanged runner.
 - [x] Parent one focused registration, exact5-to4 ratchet, README/context sync;
-  scoped lint/format, docs/architecture22 and initial native81/realapp36 pass.
+      scoped lint/format, docs/architecture22 and initial native81/realapp36 pass.
 - [x] Independent complete review finds no issues/fixes; prior187native/40app AST
-  statements retained except approved classifiers; both types/lint/format and
-  UTC9files352 pass. Protected62exact+1authorized file retains original hashes.
+      statements retained except approved classifiers; both types/lint/format and
+      UTC9files352 pass. Protected62exact+1authorized file retains original hashes.
 - [x] Parent serial DB45files1297/native81/realapp36, full229files3040/UI16 and
-  build:check pass first run;832source hashes/protected/D62dirty preserved.
+      build:check pass first run;832source hashes/protected/D62dirty preserved.
 - [x] Work640c557 normal commit/immediate push; PR36CI46131000311 passes,
-  squashf169848 matches tested tree and PR8CI46131596412 passes. PR8 stays
-  draft/base dev, no release/archive.
+      squashf169848 matches tested tree and PR8CI46131596412 passes. PR8 stays
+      draft/base dev, no release/archive.
 
 Create and three full-row reads remain; no public type/IPC/UI/schema/history or
 dual-store repair. Earlier A5c NOTGO is superseded only for this reviewed content
@@ -506,18 +506,18 @@ native proof, independent review and governing approval; acceptance is pending.
 - Gap: final notes DELETE remains native; convert only this statement, preserving
   lookup/missing short-circuit, files-first effects and native results/events.
 - [x] Research/independent precheck accepted; explicit-handle DELETE and original
-  service/batch/native semantics persisted. Content remains separately deferred.
+      service/batch/native semantics persisted. Content remains separately deferred.
 - [x] PR8CI46106465603 passes; parent GO2026-11-28, cap3 total.
 - [x] Worker1 helper/substitution/tiny independent oracle/focused suite; worker2
-  native/app additions only, reusing previous deletion cases and unchanged runner.
+      native/app additions only, reusing previous deletion cases and unchanged runner.
 - [x] Parent focused registration, exact6-to5 ratchet and README/spec/context sync;
-  scoped runner lint/format, docs and architecture22/22 pass.
+      scoped runner lint/format, docs and architecture22/22 pass.
 - [x] Independent review fixes only authorized A5a DELETE observer qualifier;
-  UTC8files309/both types/lint/format pass; prior native/app ASTs preserved.
+      UTC8files309/both types/lint/format pass; prior native/app ASTs preserved.
 - [x] Final DB44files1254/native75/realapp34, full228files2997/UI16/build pass;
- 829source hashes stable,59protected exact+1approved observer/D62dirty preserved.
+      829source hashes stable,59protected exact+1approved observer/D62dirty preserved.
 - [x] Workdbc50d7 normal hooks/immediatepush; PR34CI46108945322 passes,
-  squashf1a5d5d same tested tree; PR8CI46109392717 passes.
+      squashf1a5d5d same tested tree; PR8CI46109392717 passes.
 
 DELETE is integrated; no content/create/full reads, IPC/UI,
 schema/history/storage repair, release or phase archive. Phase3 remains active.
@@ -531,19 +531,19 @@ contracts. Do not weaken existing trace tests or infer broad notes approval.
 - Gap: title/type metadata UPDATEs still use native SQL. Convert only query
   construction, preserving native bindings/results and all service orchestration.
 - [x] Independent research/precheck accepted; parent persists explicit-DB write
-  exception, raw BOTH SET placeholders, RunResult/two-changes-read contracts,
-  disjoint test ownership and actual-driver acceptance before implementation.
+      exception, raw BOTH SET placeholders, RunResult/two-changes-read contracts,
+      disjoint test ownership and actual-driver acceptance before implementation.
 - [x] Handoff PR8CI46101370107 passes; parent GO2026-11-28, cap3 total.
 - [x] Worker1: explicit helpers/two substitutions, independent old oracle and
-  focused differential suite. Worker2: native/app additions only, preserving
-  previous groups and existing isolated runner lifecycle.
+      focused differential suite. Worker2: native/app additions only, preserving
+      previous groups and existing isolated runner lifecycle.
 - [x] Parent: focused DB registration, exact8-to6 SQL ratchet and README/spec sync.
 - [x] Independent full-diff review fixes two test typings; both types/lint/format
-  and UTC7files261 pass. No production finding; prior native/app ASTs preserved.
+      and UTC7files261 pass. No production finding; prior native/app ASTs preserved.
 - [x] Parent final DB43files1206/native71/realapp32, full227files2949/UI16 and
-  build pass. All826source/57protected hashes and original D62dirty preserved.
+      build pass. All826source/57protected hashes and original D62dirty preserved.
 - [x] Work8a32133 normal hooks/immediatepush; PR33CI46105693154 green,
-  squash26be448 same tested tree; PR8CI46106465603 green.
+      squash26be448 same tested tree; PR8CI46106465603 green.
 
 No other notes/full-read/IPC/UI/storage repair, release or phase archive. A5a
 handoff work6189c5a/PR32CI46100897809/squash41ef2e6 has identical tested tree.
@@ -556,22 +556,22 @@ Phase3 and parent remain in_progress; PR8 stays draft/base dev.
 - Gap: four identical native file-path lookups still require handwritten row
   assertions; convert only those reads to a shared public-builder query.
 - [x] Inventory and independent precheck accepted; governing docs/spec persist
-  explicit-handle row return, damaged-DDL diagnostic qualification, real-app
-  native harness and parent-owned runner/config/ratchet decisions before GO.
+      explicit-handle row return, damaged-DDL diagnostic qualification, real-app
+      native harness and parent-owned runner/config/ratchet decisions before GO.
 - [x] Worker1: helper/four call sites, frozen old lookup/method/batch oracle,
-  focused differential regression and append-only native query groups.
+      focused differential regression and append-only native query groups.
 - [x] Worker2: isolated actual Electron/SQLite/storage/protocol test; only the new
-  notes-file-path-storage.test.ts file, coordinated oracle imports if needed.
+      notes-file-path-storage.test.ts file, coordinated oracle imports if needed.
 - [x] Parent: dedicated notes runner with split ESM to defer transitive externals
-  and checked workspace cleanup after child exit; unchanged coach, DB registrations, exact
-  Vitest exclusion/ratchet12-to8 and repository/notes/test READMEs.
+      and checked workspace cleanup after child exit; unchanged coach, DB registrations, exact
+      Vitest exclusion/ratchet12-to8 and repository/notes/test READMEs.
 - [x] Independent full review; both typechecks/lint and UTC6files164 focused/
-  callers pass, original AST/native preservation and runner ownership verified.
+      callers pass, original AST/native preservation and runner ownership verified.
 - [x] Parent serial native65/realapp21, DB42files1109, full226files2852/UI16 and
-  build pass;823source hashes and53protected paths stable, original D62dirty intact.
+      build pass;823source hashes and53protected paths stable, original D62dirty intact.
 - [x] Work0e4054a passes normal hooks/immediate push; PR31CI46099297905 passes,
-  squasheafbed7 has the same tested tree, PR8CI46099803141 passes. Keep PR8draft/
-  base dev, no release or phase archive.
+      squasheafbed7 has the same tested tree, PR8CI46099803141 passes. Keep PR8draft/
+      base dev, no release or phase archive.
 
 No full-row/type/IPC/UI/other notes writes or dual-store fixes in A5a. Later
 notes slices still require bounded design review; phase3 remains in_progress.
@@ -586,18 +586,18 @@ acceptance. No A5b production code is included in this handoff.
 - Branch codex/drizzle-stats-recompute starts at A4c squashaacbff0 after
   PR28CI45978229533 and PR8CI45979282462 pass. Parent GO2026-11-27.
 - [x] Independent design/reconciliation review and explicit parent acceptance of
-  runtime frozen030 compatibility, late NULL failure, notification exceptions
-  and A4d/R1 exact-path freeze with a separate future R2 relocation gate.
+      runtime frozen030 compatibility, late NULL failure, notification exceptions
+      and A4d/R1 exact-path freeze with a separate future R2 relocation gate.
 - [x] Runtime worker: new recompute-runtime.ts, import-only recompute.ts change,
-  frozen independent old cores/wrappers oracle, focused differential/native tests
-  and verify.mjs registrations for both focused and historical guard files.
+      frozen independent old cores/wrappers oracle, focused differential/native tests
+      and verify.mjs registrations for both focused and historical guard files.
 - [x] Historical-guard worker: stats-recompute-history.test.ts pins accepted-base
-  bytes/direct execution graph and migration-only explicit-DB independence.
+      bytes/direct execution graph and migration-only explicit-DB independence.
 - [x] Independent complete review, both typechecks/lint and caller regressions.
 - [x] Parent serial DB41files1046/native60, full225files2789/UI16 and build pass;
-  unchanged warmed benchmark0.97ms<50ms, history/recovery and819source/D hashes.
+      unchanged warmed benchmark0.97ms<50ms, history/recovery and819source/D hashes.
 - [x] Work78f33b9 passes normal hooks/immediate push; PR29CI45989652010 passes,
-  squashfb0dd45 has the same tested tree; PR8CI45991420238 passes.
+      squashfb0dd45 has the same tested tree; PR8CI45991420238 passes.
 
 R2 entry requires a separately approved historical-island relocation plan; exit
 requires exact change accounting, graph/history/recovery equivalence and final
@@ -612,17 +612,17 @@ is this plan/design/PRD and project/drizzle-notes-file-path.md, not research alo
 - Branch codex/drizzle-insight-lists starts at squash93c0df2 after A4b2
   featureCI45955883109 and PR8CI45958456569 pass. Parent GO2026-11-27.
 - [x] Independent precheck and explicit parent acceptance of nullable outputs,
-  joined revisit ID witness and bounded Dashboard key/URL-action policy.
+      joined revisit ID witness and bounded Dashboard key/URL-action policy.
 - [x] DB: four reads/internal types, frozen SQL oracle/differential suite,
-  native repository groups and DB runner registration.
+      native repository groups and DB runner registration.
 - [x] Consumer: three output ID schemas, indexed dashboard types/required tuple,
-  tagged keys and focused schema/component/AI regressions.
+      tagged keys and focused schema/component/AI regressions.
 - [x] Independent full-slice review, both typechecks/lint and focused callers;
-  two native-test assertion defects fixed without changing production behavior.
+      two native-test assertion defects fixed without changing production behavior.
 - [x] Parent serial DB985/native52, full223files2728/UI16 and build pass;
-  all815 source hashes plus original D62dirty/schema/030 unchanged.
+      all815 source hashes plus original D62dirty/schema/030 unchanged.
 - [x] Work54f0c25 normal hooks/immediate push; PR28CI45978229533 passes,
-  squashaacbff0 has the same tested tree; PR8CI45979282462 passes.
+      squashaacbff0 has the same tested tree; PR8CI45979282462 passes.
 
 Recompute A4d follows its separately accepted boundary above. Phase3 stays active.
 
@@ -632,41 +632,41 @@ Recompute A4d follows its separately accepted boundary above. Phase3 stays activ
 - Active branch codex/drizzle-streak starts at squash4d60368; A4b1 feature and
   PR8 integration CI passed before implementation GO on2026-11-25.
 - [x] Independent precheck approved; parent accepts unchanged streak output and
-  exact per-argument day validation/clock order with stats-local nullable guards.
+      exact per-argument day validation/clock order with stats-local nullable guards.
 - [x] Implement only streak SELECT and dayDiff; independent old loop/helper
-  oracle,78 differential cases/four native groups and DB runner registration.
+      oracle,78 differential cases/four native groups and DB runner registration.
 - [x] Independent full-slice review has no findings/fixes; both types/lint/format,
-  UTC8files280 and other three zones80 each pass; original AST/SQL confirmed.
+      UTC8files280 and other three zones80 each pass; original AST/SQL confirmed.
 - [x] DB854/native48, full219files2568/UI16 and build:check pass; four-zone
-  streak78 each,810 source hashes and original D62dirty unchanged.
+      streak78 each,810 source hashes and original D62dirty unchanged.
 - [x] Workc45e86f passed normal hooks; bounded UI incident investigation then one
-  unchanged push retry green. PR27CI45955883109/squash93c0df2 and PR8CI45958456569
-  pass; tested tree identical. See A4b2 verification and prepush incident review.
+      unchanged push retry green. PR27CI45955883109/squash93c0df2 and PR8CI45958456569
+      pass; tested tree identical. See A4b2 verification and prepush incident review.
 
 ## A4b1 Native UI Blocker (2026-11-23)
 
 - [x] Actual CDP stacks and independent review identify router burst-effect misuse;
-  parent approves bounded direct-update/native-snapshot split, not warning filters.
+      parent approves bounded direct-update/native-snapshot split, not warning filters.
 - [x] Implement only ShellRouter lifecycle fix and transition tests; original-source
-  regression proof, both typechecks and scopedlint, independent review.
+      regression proof, both typechecks and scopedlint, independent review.
 - [x] Re-run exact native daily spec with final line-animation screenshots, then
-  full/native/build gates with fresh source snapshot before ordinary commit/push.
+      full/native/build gates with fresh source snapshot before ordinary commit/push.
 
 ## A4b1 Execution Boundary (2026-11-20)
 
 - Branch codex/drizzle-daily-trends, baseA4a squashac7478d after both CI gates.
 - [x] Independent precheck and explicit parent acceptance of nullable read types
-  and limited chart safety exception, not full old-UI equivalence.
+      and limited chart safety exception, not full old-UI equivalence.
 - [x] DB worker: trends.ts four reads, frozen oracle/differential suite, native
-  repository groups and verify.mjs DB registration; exact clock/prepare retained.
+      repository groups and verify.mjs DB registration; exact clock/prepare retained.
 - [x] Contract/UI worker: three local_day output schemas, DailyActiveStat alias/
-  AI shared type, ordinal TrendPanel axes/labels and schema/AI/loader/component/
-  real UI regressions. No loader/runtime exporter/privacy rewrite.
+      AI shared type, ordinal TrendPanel axes/labels and schema/AI/loader/component/
+      real UI regressions. No loader/runtime exporter/privacy rewrite.
 - [x] Independent full cross-layer review, both typechecks/lint/focused regressions.
 - [x] Parent serial native/full/build, chart point/Tooltip UI assertions and visual
-  screenshot inspection, stable source/D hashes. Preserve data/inputs/versions.
+      screenshot inspection, stable source/D hashes. Preserve data/inputs/versions.
 - [x] Work66760b6 normal hooks/immediate push; PR26CI45606492783 passed,
-  squash4d60368 has the same tested tree; PR8CI45608688612 passed.
+      squash4d60368 has the same tested tree; PR8CI45608688612 passed.
 
 Streak A4b2, list A4c and historical-aware recompute A4d remain separate. This
 boundary does not approve their implementation or complete the parent phase.
@@ -680,16 +680,16 @@ boundary does not approve their implementation or complete the parent phase.
   stats-basic-reads-oracle.ts, stats-basic-reads.test.ts, native repository cases
   and DB runner registration. Parent owns spec/docs/task/Git and serial gates.
 - [x] Full A4 inventory and independent A4a precheck approved; parent records
-  raw aggregate/time, native overflow and unchanged public contract before coding.
+      raw aggregate/time, native overflow and unchanged public contract before coding.
 - [x] Three reads implemented with43 independent differential and4 native groups;
-  INTEGER overflow seeds exact literals/typeof. Per-read full state/ledger checked.
+      INTEGER overflow seeds exact literals/typeof. Per-read full state/ledger checked.
 - [x] Independent review fixes native fixture-only migration-clock comparison;
-  no product findings. Both typechecks/lint and5files103 focused tests pass.
+      no product findings. Both typechecks/lint and5files103 focused tests pass.
 - [x] Corrected test:db677/native40, test:all2364/UI14 and build:check pass;
- 802product/config/test hashes and original D62dirty unchanged.
+      802product/config/test hashes and original D62dirty unchanged.
 - [x] Worke98da9b normal hooks; initial prepush Windows EPERM investigated without
-  source change,3x49focused and fullhook retry green. PR25CI44725568294/squash
-  ac7478d/PR8CI44728103063 green; tested trees identical.
+      source change,3x49focused and fullhook retry green. PR25CI44725568294/squash
+      ac7478d/PR8CI44728103063 green; tested trees identical.
 
 A4b nullable daily keys, A4c nullable insight IDs and A4d historical migration-aware
 recompute remain separately designed work; no silent scope expansion.
@@ -704,15 +704,15 @@ recompute remain separately designed work; no silent scope expansion.
   suite, native repository cases and DB runner registration. Parent owns metadata,
   spec/docs, serial global/native/UI/build gates and Git; reviewer owns evidence.
 - [x] Independent A3b2 design approved; parent records explicit accepted boundary
-  before implementation. A3b1 must finish feature/integration CI first.
+      before implementation. A3b1 must finish feature/integration CI first.
 - [x] Two mutations implemented;77 frozen-oracle differential cases and6 native
-  groups cover status/day/raw-value/iterator/prepare/trigger/transaction branches.
+      groups cover status/day/raw-value/iterator/prepare/trigger/transaction branches.
 - [x] Independent complete-diff review no findings/fixes; both typechecks/scoped
-  lint and6files175 focused/caller tests pass; oracle AST/SQL verified.
+      lint and6files175 focused/caller tests pass; oracle AST/SQL verified.
 - [x] Serial test:db634/native36, test:all2321/UI14 and build:check pass;800
-  source hashes/D62dirty stable. Real deferred-FK COMMIT and UTC/NewYork77 each pass.
+      source hashes/D62dirty stable. Real deferred-FK COMMIT and UTC/NewYork77 each pass.
 - [x] Workeb5103f normal hooks/immediate push, PR24CI44691480140 green;
-  squashfa13260 same tested tree; PR8CI44692300627 green.
+      squashfa13260 same tested tree; PR8CI44692300627 green.
 
 A4 statistics and later domains/layout remain unfinished. Do not archive phase3.
 
@@ -726,16 +726,16 @@ A4 statistics and later domains/layout remain unfinished. Do not archive phase3.
   submission-upsert differential tests, native repository cases and DB suite list.
 - Parent owns accepted boundary/task/spec/README, serial gates, Git/handoff.
 - [x] Research and independent precheck approved supported030 scope; parent
-  explicitly accepts it and records excluded DDL/view differences, startup/count
-  guard limits and damaged-column diagnostic spelling differences before coding.
+      explicitly accepts it and records excluded DDL/view differences, startup/count
+      guard limits and damaged-column diagnostic spelling differences before coding.
 - [x] Prepared lookup/INSERT and original ordering/raw-time/duplicate/IGNORE
-  semantics implemented with independent40 differential and4 native cases.
+      semantics implemented with independent40 differential and4 native cases.
 - [x] Independent full-diff check: no actionable issues or product fixes; both
-  typechecks/scoped lint and oracle/trace/caller-focused regressions pass.
+      typechecks/scoped lint and oracle/trace/caller-focused regressions pass.
 - [x] Parent test:db557/native30, test:all2244/UI14, build:check pass; all798
-  product/test hashes and original D62dirty preserved.
+      product/test hashes and original D62dirty preserved.
 - [x] Work6674920 normal hooks/immediate push; PR23CI44684516349 green,
-  squash1a39af0 into Drizzle; tested tree identical and PR8CI44685222637 green.
+      squash1a39af0 into Drizzle; tested tree identical and PR8CI44685222637 green.
 
 A3b2 updateFirstAc/recompute and later domains/layout remain unfinished.
 
@@ -752,15 +752,15 @@ A3b2 updateFirstAc/recompute and later domains/layout remain unfinished.
 - Parent owns specs/task/README/architecture docs, serial full/native/UI/build
   gates, Git and handoff. Workers preserve other owned edits; no recursive agents.
 - [x] Research and independent precheck approve all4 reads; fixed AC literal must
-  preserve the exact original aggregate parameter count and native failure limit.
+      preserve the exact original aggregate parameter count and native failure limit.
 - [x] Implement four reads, schema-derived full rows/alias, nullable timeline and
-  internal Map policy; independent43-case SQL oracle and native3 new cases.
+      internal Map policy; independent43-case SQL oracle and native3 new cases.
 - [x] Independent full-diff check found no issues;5 files192 focused tests and
-  both typechecks/scoped lint pass. No product/test changes during final gates.
+      both typechecks/scoped lint pass. No product/test changes during final gates.
 - [x] Parent test:db517/native26, test:all2204/UI14, build:check serially pass;
-  all796 product/test hashes and original D62dirty baseline unchanged.
+      all796 product/test hashes and original D62dirty baseline unchanged.
 - [x] Work1e46732 normal hooks/immediate push; PR22CI44680385928 green and
-  squash001e23a into Drizzle. PR8CI44681049295 green, draft/base dev unchanged.
+      squash001e23a into Drizzle. PR8CI44681049295 green, draft/base dev unchanged.
 
 No A3b writes, later domain queries, main-layout/splits or release work in A3a.
 
@@ -779,13 +779,13 @@ No A3b writes, later domain queries, main-layout/splits or release work in A3a.
 - Parent owns task/spec/architecture docs, serial global/native/UI/build gates,
   Git integration and handoff. Workers must not revert each other's edits.
 - [x] Research and independent design precheck establish typed LIMIT placeholders,
-  exact route-predicate sharing, persistent accessible explanation and tuple keys.
+      exact route-predicate sharing, persistent accessible explanation and tuple keys.
 - [x] Implement bounded DB/output-type and UI/helper changes with independent tests.
 - [x] Independent full-diff check: no findings; both typechecks/lint and9 files161 tests pass.
 - [x] Parent test:db474/native23, test:all2157/UI14, build:check pass; responsive
-  invalid-ID screenshots inspected. Original D62 dirty hashes unchanged.
+      invalid-ID screenshots inspected. Original D62 dirty hashes unchanged.
 - [x] Work377cf4f normal hooks/immediate push; PR21CI44675893865 green, squash
-  6c42a38 into Drizzle. PR8CI44676609924 green; draft/base dev, no release/archive.
+      6c42a38 into Drizzle. PR8CI44676609924 green; draft/base dev, no release/archive.
 
 Then continue submission and stats queries using separately reviewed boundaries.
 The remaining main-layout/splits and later phases are not completed by A2g.
@@ -803,17 +803,17 @@ The remaining main-layout/splits and later phases are not completed by A2g.
   omnibox differential cases; real Electron repository coverage; DB suite list,
   affected README and contract tests. Parent owns task/spec/docs and full gates.
 - [x] Independent design precheck approved; SQL-bound identity projection is
-  required (not JS input replacement), and existing embedded submission ID schema
-  becomes nullable. See `research/a2f-nullable-contract-review.md`.
+      required (not JS input replacement), and existing embedded submission ID schema
+      becomes nullable. See `research/a2f-nullable-contract-review.md`.
 - [x] Implement and compare raw rows/errors/events, null/empty/literal IDs,
-  tombstones, ordering/limits, raw instants and lifecycle against frozen SQL.
+      tombstones, ordering/limits, raw instants and lifecycle against frozen SQL.
 - [x] Independent code check found no actionable issues; both typechecks/lint,
-  independent focused156 and native22 passed. `test:db`31 files433 tests passed.
+      independent focused156 and native22 passed. `test:db`31 files433 tests passed.
 - [x] Parent `test:db`433/native22, `test:all`2104/UI11, `build:check` passed.
 - [x] Work4cef9ea正常hooks立即推送；PR19CI44657463867通过，squash2112734
-  合回Drizzle。PR8集成CI44658098990全绿。
+      合回Drizzle。PR8集成CI44658098990全绿。
 - [x] PR19 merged into Drizzle; PR8 remains draft/base dev. Session19 and this
-  handoff record bounded completion without archiving phase3 or changing v2.0.1.
+      handoff record bounded completion without archiving phase3 or changing v2.0.1.
 
 A2f deferred recent-list nullable-ID actions; the A2g boundary above now governs them.
 No active phase is complete merely because this slice is accepted.
@@ -851,7 +851,7 @@ No active phase is complete merely because this slice is accepted.
 
 - [x] 只转换 `problem/overview.ts` 四条查询，保留同步输出、日期边界、现有tombstone语义及零值。
 - [x] `problemOverview.test.ts`覆盖空库、nullable ID计数、distinct/day边界、tombstone、epoch0、
-  毫秒、旧SQL结果对照、关闭重开与无写入/无通知；接入test:db并补原生ABI用例。
+      毫秒、旧SQL结果对照、关闭重开与无写入/无通知；接入test:db并补原生ABI用例。
 - [x] 独立复核、typecheck/lint、test:db、test:all；更新领域README及规范。
 - [x] 提交`3869fe2`已推送，CI `42375070997`两项全绿；最新build:win也通过。
 
@@ -860,12 +860,12 @@ No active phase is complete merely because this slice is accepted.
 ## 已验收切片 A2b：按平台题号查找ID
 
 - [x] 只转换 `findProblemIdByPlatformKey` 的单条SELECT；原string/null接口已经覆盖nullable ID，
-  保留empty-string ID、大小写敏感、精确绑定和deleted_at=0过滤，不改其他queries/mutations。
+      保留empty-string ID、大小写敏感、精确绑定和deleted_at=0过滤，不改其他queries/mutations。
 - [x] 对照原SQL测试命中/缺失/平台key不匹配、引号/通配符字面量、NULL/空ID、tombstone、
-  只读/无通知/关闭重开；独立复核通过，DB25文件/172用例及原生14/14通过。
+      只读/无通知/关闭重开；独立复核通过，DB25文件/172用例及原生14/14通过。
 - [x] 提交`5b13d85`已推送，CI `42379159788`全绿；上轮日志提交已随UI诊断推送。
 - [x] upsert已研究/独立复核bound-null策略可保留现有行为；DTO读查询政策仍未决定。
-  null-ID UPDATE不更新但仍通知，不能悄悄改成isNull/按平台key更新或conflict-upsert。
+      null-ID UPDATE不更新但仍通知，不能悄悄改成isNull/按平台key更新或conflict-upsert。
 
 ## 已验收切片 A2c：题目 upsert
 
@@ -891,6 +891,7 @@ No active phase is complete merely because this slice is accepted.
 - [x] 诊断独立提交`a8f093e`正常推送，CI `42378532852`全绿，同时带上未推送日志提交`7d35ed0`。
 
 ## PR A：Drizzle（`refactor/drizzle`，约 4 天）
+
 - [x] Drizzle依赖、`drizzle.config.ts`、`src/main/db/client.ts`、`schema.ts`（25表，A0先验证）。
 - [x] schema代码经`drizzle-kit generate`生成基线，与030结构验证后固定；A1安全`migrate.ts`三路径引导及Drizzle-only pending备份 + 测试。
 - [ ] 逐域改写查询（顺序：problem → submission → stats → notes → site → user-script → credential → cookie → coach → rating → ai → backup），保留 A6e/A6f 两条初始化语句及其他已明确的原生例外；每域改完跑 `pnpm vitest run tests/db tests/<域>`。
@@ -900,6 +901,7 @@ No active phase is complete merely because this slice is accepted.
 - 验证：`pnpm test:all`；三份 fixture 库启动。commit 拆分按域。
 
 ## PR B：目录迁移 + kebab-case（`refactor/main-layout`，约 3 天，零逻辑变更）
+
 - [ ] 写迁移脚本 `scripts/migrate-main-layout.mjs`：按 design §1 域映射表 `git mv` + 重命名 kebab-case + 批量改 import 路径（用 `ts-morph` 或 `tsc` 报错驱动修正）。
 - [ ] `vite.config.ts`、`electron-builder.json5`、`tsconfig*.json`、`vitest.config.ts`、`tests/architecture` 路径常量、`tests/packaging` 白名单同步。
 - [ ] 测试文件同步 `git mv` 到 `tests/unit/services/{domain}/`（临时，阶段 5 再分 lib/procedures）。
@@ -908,6 +910,7 @@ No active phase is complete merely because this slice is accepted.
 - 验证：`git diff -M90% --stat` 全是 rename；`pnpm test:all`。单 commit `refactor(main): 主进程迁到 src/main 模板布局并统一 kebab-case`。
 
 ## PR C：拆分与收敛（`refactor/main-split`，约 3 天）
+
 - [ ] `index.ts` / `bootstrap-services.ts` / `app-context.ts` / `create-shell-window.ts` / `shell-shortcuts.ts`；守卫禁模块级 `let`。
 - [ ] procedures 化：为每个 handler 建 procedure 文件（先脚本生成骨架，再把 handler 体移入）；3 个胖 handler 主体下沉；handler 体 ≤ 5 行守卫。
 - [ ] TabManager 五分（design §5），每步跑 `tests/browser`。
@@ -918,10 +921,12 @@ No active phase is complete merely because this slice is accepted.
 - 验证：行数守卫；jscpd < 2%；`pnpm test:all` + `pnpm build:win`。commit 按拆分对象。
 
 ## Review Gates
+
 - 每PR验证后squash合入dev；发版遵守项目master/release-it规则，需要单独授权，不在dev自动打alpha tag。
 - 阶段结束安装包在 rc.1 userData 升级启动 + 七站手测提交监测（红线 §6）。
 
 ## Rollback
+
 - PR A：revert 代码，数据不受影响（同 schema）。
 - PR B：revert 单 commit 即整体回退。
 - PR C：按拆分对象 commit，可单独 revert。
@@ -929,18 +934,18 @@ No active phase is complete merely because this slice is accepted.
 ## CI/native input recovery (2026-12-03)
 
 - [x] User authorizes fixing the three recorded failures; isolate from PR51 on
-  codex/ci-native-input-recovery. [Plan](./research/ci-native-input-recovery.md).
+      codex/ci-native-input-recovery. [Plan](./research/ci-native-input-recovery.md).
 - [x] Confirm installation error handling and reproduce bounded transient recovery.
 - [x] Reproduce pointer capture loss and verify cleanup without duplicate commits.
 - [x] Maintainer identifies manual input/window movement; controlled input reproduces
-  Tooltip clearing. Center normal fixtures and retain all daily contracts; original
-  daily/drag3/3 and new native capture-loss1/1 pass. No chart-product repair.
+      Tooltip clearing. Center normal fixtures and retain all daily contracts; original
+      daily/drag3/3 and new native capture-loss1/1 pass. No chart-product repair.
 - [x] Independent cross-review, focused/full/native/UI19/build gates and spec
-  synchronization pass. Final full247files/4058tests; startup-cleanup test delta
-  rechecked with test types, scoped lint and actual native1/1.
+      synchronization pass. Final full247files/4058tests; startup-cleanup test delta
+      rechecked with test types, scoped lint and actual native1/1.
 - [x] Work637c17b passed normal hooks/push and PR52CI47129128148. On2026-12-04,
-  user-approved squash5c8b548 preserved testedtree852fb9c8; PR8CI47277672200
-  passed247files/4058tests and UI19/19. Stage3 remains in_progress.
+      user-approved squash5c8b548 preserved testedtree852fb9c8; PR8CI47277672200
+      passed247files/4058tests and UI19/19. Stage3 remains in_progress.
 
 ## A7h GM 值读取（2026-12-08 实施 GO）
 
@@ -1000,8 +1005,21 @@ core拥有helper/wrapper/oracle/focused；第二实施拥有native/runtime；父
 - [x] helper/最小wrapper与独立oracle/focused36通过，保留单绑定、原生结果与两次changes读取；一条用例钉住交给原生驱动的SQL原文，8个有限反例同时运行产品实现。
 - [x] native8（62连接全关）/caller16通过；精确runner/Vitest排除/4README与全部旧断言保持。
 - [x] 独立只读复核GO（M1路由断言、L1反例接入产品已修）、完整2types/full lint/架构22/安全/文档、父串行all/UI23/build通过。
-- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+- [x] workbc612a7/6a8b662正常hooks/立即push首轮通过，PR65CI49079259778、squasha91bf58同受测树2de2f581、精确PR8CI49080217088通过；继续A7m。
 
 2026-12-13接续中断的实施：上一会话只留下helper、oracle、最小wrapper与父代理的登记，被登记的三个测试文件缺失，本次按合同补齐；实测数字、变异表与首次失败见[验收台账](./a7l-verification-2026-12-09.md)。
 
 core拥有helper/wrapper/oracle/focused；第二实施拥有native/caller；父拥有runner/README/spec/记录/Git及串行实际门，最多3活跃代理，无递归。
+
+## A7m 脚本资源 upsert（2026-12-13 实施）
+
+- [x] 以A7l squash a91bf58为基线；合同为 project/drizzle-user-script-resource-upsert.md，冻结旧wrapper与三条SQL。
+- [x] 共享差分夹具 tests/db/user-script-runtime-fixture.ts；helper为三个急切准备的显式handle工厂；wrapper只换查找调用与两处语句；公共返回类型如实可空。
+- [x] focused/native/caller通过；runner/Vitest排除/4README登记。
+- [x] 独立只读复核GO（MEDIUM2/LOW3/NIT4已在交付前落地）；原生套件改用共享夹具 tests/db/user-script-runtime-native-fixture.ts；九个变异三层实测；完整2types/full lint/架构/安全/文档通过。
+- [x] 父串行all/UI/build：最终树上 all 283文件5057项、30次Electron原生执行、UI23，build:check通过；受测代码树指纹门前后一致。
+- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后继续主机权限。
+
+交接（2026-12-13，按开发者指示本会话做完A7m即停）：下一切片为主机权限（grant/revoke/markUsed/has/list 共五条语句），从A7m的squash提交开分支；合同按 project/drizzle-user-script-resource-upsert.md 的七段格式新写，设计与设计复核不再单列；差分用 tests/db/user-script-runtime-fixture.ts，原生用 tests/db/user-script-runtime-native-fixture.ts，Drizzle语句原文在oracle模块里只留一份。A7m的远端验收结果由下一切片的提交回填到台账。
+
+本切片起不再为每个切片复制差分夹具：runtime repository 的后续切片复用 tests/db/user-script-runtime-fixture.ts（Vitest 差分）与 tests/db/user-script-runtime-native-fixture.ts（真实 Electron），installer 调用方复用 tests/scripts/user-script-install-fixture.ts。复核与实测数字见[验收台账](./a7m-verification-2026-12-13.md)。

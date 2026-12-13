@@ -6,6 +6,10 @@
 
 ## 2. 当前覆盖
 
+- `user-script-resource-upsert.test.ts` / `user-script-resource-upsert-oracle.ts`：冻结旧 wrapper 的身份查询、UPDATE 与 INSERT，验证 3/9/13 原始绑定、校验顺序、时钟／UUID 时机、空子 ID 的零行更新、软删除父脚本不被过滤、未修剪的 scriptId/key/sourceUrl 绑定、两个分支的失败、约束与触发器结果、事务缓冲，并钉住交给原生驱动的三条 Drizzle 语句（语句原文在 oracle 模块里只有一份）。`user-script-resource-upsert-native.test.ts` 对照实际 Electron 中两种资源、空子 ID、软删除父脚本、UNIQUE／外键／触发器 ABORT／IGNORE、事务与重开行为，同样钉住语句原文，由 DB/all runner 串行执行并精确排除出 Vitest。
+- `user-script-runtime-fixture.ts`：runtime repository 切片共用的差分夹具（非测试文件）。同一场景在相同的基线库上分别对冻结 oracle 与产品实现运行，比较结果、调用轨迹、事件、语句形状与绑定以及整库状态；同时保留交给原生驱动的 SQL 原文供路由断言，并提供不参与记录的观察读取。
+- `user-script-runtime-native-fixture.ts`：runtime repository 切片共用的真实 Electron 夹具（非测试文件，不依赖 Vitest）。套件开始时生成一份冻结模板库；每个场景在模板副本上对冻结 oracle 与产品各运行一次，固定时钟并记录 UUID 请求、通知、语句形状／原文与绑定，比较列出的各表整表状态，结束时证明全部句柄已关闭。
+
 - `user-script-resource-delete.test.ts` / `user-script-resource-delete-oracle.ts`：冻结旧 DELETE 和 wrapper，验证原始单绑定、原生结果、计数与通知顺序。`user-script-resource-delete-native.test.ts` 对照实际 Electron 中多资源／空 ID／墓碑父、触发器、只读、事务与重开行为，由 DB/all runner 串行执行并精确排除出 Vitest。
 
 - `user-script-resource-reads.test.ts` / `user-script-resource-reads-oracle.ts`：冻结两条旧 SELECT 和 wrapper，验证完整 13 列、原始 BLOB／时间、1/2 参数及两条排序。`user-script-resource-reads-native.test.ts` 对照实际 Electron 中的 NULL／空 ID、墓碑父、只读、事务与重开行为，由 DB/all runner 串行执行并精确排除出 Vitest。

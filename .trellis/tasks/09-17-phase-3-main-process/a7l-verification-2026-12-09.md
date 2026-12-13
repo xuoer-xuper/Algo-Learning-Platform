@@ -2,14 +2,14 @@
 
 基线 `acdbdbef38bdf9ed4b6c28d3faa99f45fc622b09`（A7k squash）；runtime 仓库 blob `4eee61908eb87522e9e7eee7139b09eaa1c1d64f`。
 
-**永久实现、独立复核与本地全量验收通过；正常钩子与精确远端验收待完成。**
+**全门验收通过。**
 
 合同为[规范](../../spec/project/drizzle-user-script-resource-delete.md)，依据[设计](./research/a7l-resource-delete-design.md)及[独立设计复核](./research/a7l-resource-delete-design-review.md)。
 
 - [x] helper/wrapper/oracle/focused/native/caller。
 - [x] 完整 2types/lint/架构/安全/文档、native/all/UI/build。
 - [x] 独立全范围只读复核：GO（有条件），条件项已修。
-- [ ] 正常hooks/立即push/特性CI/受测squash树/精确集成CI。
+- [x] 正常hooks/立即push/特性CI/受测squash树/精确集成CI。
 
 ## 中断与接续（2026-12-13）
 
@@ -63,3 +63,9 @@
 2. "复制结果/缓存计数"反例首轮未检出：冻结 oracle 拿到的是原生结果而不是事后翻转的代理。改为新旧路径共用同一个带代理的语句后，三种错误实现均被检出。
 3. caller 首轮 4 项失败：种子给了两条相同声明顺序的资源；事件监听器自身的观察查询混入了语句记录，且 `SELECT <列> FROM` 的表名解析错误。改为前置预备观察语句、按 `from` 定位表名后通过。
 4. `typecheck:tests` 首轮 8 处错误：`unknown` 结果未收窄、`as const` 联合缺少可选字段、带注解的对象字面量多出 `scriptId`。仅调整测试类型后通过；另有一处漏导入 `describe`。
+
+## 最终集成验收（2026-12-13）
+
+**A7l 全门验收通过。** 工作提交 `bc612a7`（切片）与 `6a8b662`（会话日志）；PR #65 / 特性 CI `49079259778`；squash `a91bf5895ef1b52a6ffd1c4e95b40ba857d8ce81` 的树 `2de2f5814da5efb059f07b14fa4c5bc61cb5b63d` 与本地受测树完全一致，父提交为 A7k 的 `acdbdbe`；PR #8 在该提交上的集成 CI `49080217088` 通过。
+
+正常钩子首轮即通过：提交钩子完成 lint-staged、两套类型检查与 commitlint；推送钩子在推送前完整执行 `test:ci`（281 文件、5016 项、UI 23）。上文各处"待完成"为历史检查点。A7l 已集成，继续 A7m 资源 upsert；Phase 3 与 PR #8 保持开放。

@@ -40,6 +40,7 @@
   - GM 值写入以独立旧 SQL／完整 wrapper 对照 identity lookup 与两分支写入的 2/3/6 原始绑定、两次 ID 读取和 JSON／时钟／UUID 顺序；原生套件及实际 runtime 覆盖可空身份、事务、通知、克隆与缓存行为。
   - 脚本资源读取对照独立旧 SQL／完整 wrapper，验证 13 列原值、1/2 绑定、kind 分支与原排序；原生和实际 runtime 验证 BLOB／时间、空身份与材料化及逐脚本错误边界。
   - 脚本资源删除对照独立旧 SQL／完整 wrapper，验证原始单绑定、原生结果和两次 changes 读取；真实替换／installer 回归保护部分写入、通知和文件清理顺序。
+  - 脚本资源 upsert 以共享差分夹具对照独立旧 wrapper 的身份查询、UPDATE 与 INSERT，验证 3/9/13 原始绑定、校验先后、时钟／UUID 顺序、空子 ID 的零行更新、软删除父脚本不被过滤、未修剪的绑定、两个分支的失败、约束与触发器结果，并钉住交给原生驱动的三条 Drizzle 语句；共享原生夹具上的 Electron 套件与真实替换／installer 验证写入字节、通知缓冲与句柄生命周期。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`

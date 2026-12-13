@@ -43,6 +43,7 @@ export default defineConfig({
       'tests/db/user-script-value-set-native.test.ts',
       'tests/db/user-script-resource-reads-native.test.ts',
       'tests/db/user-script-resource-delete-native.test.ts',
+      'tests/db/user-script-resource-upsert-native.test.ts',
       'tests/electron/notes-file-path-storage.test.ts',
       'tests/electron/ojSubmissionBridgeSmoke.test.ts',
       'tests/electron/startupSmoke.test.ts',

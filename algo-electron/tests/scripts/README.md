@@ -6,6 +6,9 @@
 
 ## 2. 当前覆盖
 
+- `user-script-resource-upsert-callers.test.ts`：真实资源替换验证两种资源的字节与元数据原样入库、先删后插带来的新 ID 与时间、缺省字段的原生默认值，以及带空白的 scriptId／source URL 原样入库；公共 upsert 的原地更新分支与真实 installer 的创建→更新往返验证读取一致性与提交后单次通知。
+- `user-script-install-fixture.ts`：installer 调用方共用的真实库夹具（非测试文件），提供固定时钟、临时目录、导入决策、源文件与不参与语句记录的事件观察。
+
 - `user-script-resource-delete-callers.test.ts`：真实资源替换验证空替换、逐项处理与失败后的部分效果；真实 installer 以旧资源命中删除失败，验证事务／通知以及新建和复用目标文件的清理边界。
 
 - `user-script-resource-runtime.test.ts`：真实 runtime 与仓库验证空 ID 资源仍可材料化、require 顺序、文本／二进制输出、fetched_at 为零，以及逐脚本读取失败与无效资源的既有处理。
