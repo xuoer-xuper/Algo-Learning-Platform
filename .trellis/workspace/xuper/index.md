@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 42
-- **Last Active**: 2026-12-09
+- **Total Sessions**: 43
+- **Last Active**: 2026-12-13
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1528 | Active |
+| `journal-1.md` | ~1566 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 43 | 2026-12-13 | 脚本资源删除接续实施与本地验收 | `bc612a7` | `codex/drizzle-user-script-resource-delete` |
 | 42 | 2026-12-09 | 资源读取全门验收并继续资源删除 | `3fd7510b41fdbee67c4341f5eef5fa7f84dc1ee0`, `acdbdbef38bdf9ed4b6c28d3faa99f45fc622b09` | `refactor/drizzle` |
 | 41 | 2026-12-08 | GM值写入全门验收并继续资源读取 | `f4405a6a4093a27019836c8da9c01c6c889b72df`, `e74aa625451345813c64fda34088daf48279ab29` | `refactor/drizzle` |
 | 40 | 2026-12-08 | GM值删除全门验收并继续值写入 | `ff6d9cf50792b37708d6cbeda4cd83550b95c832`, `233f57c1b32abb854af707fd92e73245d942643a` | `refactor/drizzle` |
