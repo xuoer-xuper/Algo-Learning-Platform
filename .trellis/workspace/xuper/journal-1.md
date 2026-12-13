@@ -1564,3 +1564,42 @@ A7k完整集成通过，自动启动A7l资源删除。
 ### Next Steps
 
 - 正常hooks/立即push，特性CI、受测squash树与精确PR8集成CI通过后，从合并提交继续资源upsert（A7m）。
+
+
+## Session 44: 脚本资源 upsert 实施与本地验收
+<!-- trellis-session: v=2 fp=6f7f547ccce88a26 -->
+
+**Date**: 2026-12-13
+**Task**: 脚本资源 upsert 实施与本地验收
+**Branch**: `codex/drizzle-user-script-resource-upsert`
+
+### Summary
+
+在 A7l squash 上完成 A7m 资源 upsert 的迁移与本地验收：引入三个共享测试夹具替代逐切片复制，独立复核 GO 且意见全部落地，最终树完整门与 build 通过。
+
+### Main Changes
+
+- 仅迁移 upsertUserScriptResource 的身份查询、UPDATE 与 INSERT；helper 以裸占位符急切准备三条语句，wrapper 只换查找调用与两处语句位置，公共返回类型如实放宽为可空。
+- 新增共享夹具：Vitest 差分夹具、真实 Electron 夹具（记录 UUID 请求、通知时序与语句原文）与 installer 夹具，runtime 后续切片直接复用；Drizzle 语句原文在 oracle 模块只留一份。
+- 同步规范、迁移状态、implement 清单、验收台账与四处 README，并带上 A7l 的远端验收回填。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `24a74f2` | refactor(scripts): 迁移脚本资源 upsert 并保留原始绑定与通知顺序 |
+
+### Testing
+
+- [OK] [OK] 独立只读复核 GO（无 BLOCKER/HIGH）：MEDIUM 2、LOW 3、NIT 4 已在交付前落地。
+- [OK] [OK] 九个变异三层实测：复核指出的按活跃父脚本过滤（focused 21 / native 6）与 sourceUrl 被 trim（三层各 1）在修复前三层全绿，修复后均被抓住。
+- [OK] [OK] focused 35、Electron 原生 7（28 个连接全关）、caller 6；两套 TypeScript、lint、架构 22/22、安全、文档通过。
+- [OK] [OK] 最终树 test:all 283 文件 5057 项、30 次 Electron 原生执行、UI 23；build:check 通过；受测代码树指纹门前后一致。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 正常 hooks 立即 push，特性 CI、受测 squash 树与精确 PR8 集成 CI 通过后，从合并提交继续主机权限切片（五条语句），复用本切片的三个夹具。

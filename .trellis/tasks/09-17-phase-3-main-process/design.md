@@ -1131,3 +1131,7 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ## A7l 脚本资源删除（2026-12-09 实施 GO）
 
 合同为project/drizzle-user-script-resource-delete.md。显式handle helper返回原生RunResult，wrapper仅import/initializer替换；维持单个原始绑定与两次changes访问，直接replacement无新增事务，persistUserScriptInstall沿用既有事务/事件/文件边界。有限oracle/focused/native/caller验证。
+
+## A7m 脚本资源 upsert（2026-12-13）
+
+合同为 project/drizzle-user-script-resource-upsert.md。三个急切准备的显式handle工厂（id-only查找、UPDATE、INSERT），占位符以sql包裹以绑定原始数值/BLOB；SET/INSERT列序由schema决定并与原SQL一致。新增共享差分夹具tests/db/user-script-runtime-fixture.ts与installer夹具tests/scripts/user-script-install-fixture.ts，后续runtime repository切片复用。

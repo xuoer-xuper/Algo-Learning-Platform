@@ -21,6 +21,11 @@ import {
   type UserScriptResourceEncoding,
   type UserScriptResourceKind,
 } from './userScript/resource-reads'
+import {
+  prepareFindUserScriptResourceIdentityRow,
+  prepareInsertUserScriptResourceRow,
+  prepareUpdateUserScriptResourceRow,
+} from './userScript/resource-upsert'
 
 export type {
   UserScriptResourceKind,
@@ -122,7 +127,8 @@ export function deleteUserScriptValue(scriptId: string, key: string): boolean {
   return result.changes > 0
 }
 
-export function upsertUserScriptResource(input: UserScriptResourceWriteInput): string {
+// Returns null only when a legacy row with a NULL child ID already occupies this identity.
+export function upsertUserScriptResource(input: UserScriptResourceWriteInput): string | null {
   const scriptId = requireNonEmpty(input.scriptId, 'scriptId')
   const key = requireNonEmpty(input.key, 'key')
   const sourceUrl = requireNonEmpty(input.sourceUrl, 'sourceUrl')
@@ -132,14 +138,11 @@ export function upsertUserScriptResource(input: UserScriptResourceWriteInput): s
 
   const db = getDb()
   const now = nowMillis()
-  const existing = db
-    .prepare(
-      `
-    SELECT id FROM user_script_resources
-    WHERE script_id = ? AND resource_kind = ? AND resource_key = ?
-  `,
-    )
-    .get(scriptId, input.kind, key) as { id: string } | undefined
+  const existing = prepareFindUserScriptResourceIdentityRow(db).get({
+    scriptId,
+    kind: input.kind,
+    key,
+  })
   const content =
     input.content === undefined || input.content === null ? null : Buffer.from(input.content)
   const values = [
@@ -154,28 +157,36 @@ export function upsertUserScriptResource(input: UserScriptResourceWriteInput): s
   ] as const
 
   if (existing) {
-    db.prepare(
-      `
-      UPDATE user_script_resources
-      SET declaration_order = ?, source_url = ?, content_blob = ?,
-          content_encoding = ?, content_type = ?, integrity = ?, fetched_at = ?, updated_at = ?
-      WHERE id = ?
-    `,
-    ).run(...values, existing.id)
+    prepareUpdateUserScriptResourceRow(db).run({
+      declarationOrder: values[0],
+      sourceUrl: values[1],
+      content: values[2],
+      contentEncoding: values[3],
+      contentType: values[4],
+      integrity: values[5],
+      fetchedAt: values[6],
+      now: values[7],
+      id: existing.id,
+    })
     emitDataChanged(['scripts'])
     return existing.id
   }
 
   const id = crypto.randomUUID()
-  db.prepare(
-    `
-    INSERT INTO user_script_resources (
-      id, script_id, resource_kind, resource_key, declaration_order,
-      source_url, content_blob, content_encoding, content_type, integrity,
-      fetched_at, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `,
-  ).run(id, scriptId, input.kind, key, ...values.slice(0, 7), now, now)
+  prepareInsertUserScriptResourceRow(db).run({
+    id,
+    scriptId,
+    kind: input.kind,
+    key,
+    declarationOrder: values[0],
+    sourceUrl: values[1],
+    content: values[2],
+    contentEncoding: values[3],
+    contentType: values[4],
+    integrity: values[5],
+    fetchedAt: values[6],
+    now,
+  })
   emitDataChanged(['scripts'])
   return id
 }

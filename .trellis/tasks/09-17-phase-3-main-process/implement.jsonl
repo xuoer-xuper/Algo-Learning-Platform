@@ -208,3 +208,5 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/a7l-verification-2026-12-09.md", "reason": "A7l permanent and remote acceptance ledger"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7l-resource-delete-design.md", "reason": "A7l finite reviewed design and source provenance"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7l-resource-delete-design-review.md", "reason": "Independent A7l design/spec approval and activation conditions"}
+{"file": ".trellis/spec/project/drizzle-user-script-resource-upsert.md", "reason": "A7m resource upsert contract: identity lookup, UPDATE and INSERT"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7m-verification-2026-12-13.md", "reason": "A7m permanent and remote acceptance ledger"}

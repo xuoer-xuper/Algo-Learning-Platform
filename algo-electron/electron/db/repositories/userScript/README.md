@@ -31,6 +31,8 @@
 
 - `resource-delete.ts`：既有连接上的单条资源删除，保留 scriptId 原始绑定与原生 RunResult；wrapper 保持两次 changes 读取、条件通知与原始数字返回。
 
+- `resource-upsert.ts`：既有连接上的 id-only 身份查询与两个提前准备的写入工厂，保留 3/9/13 原始绑定、与 SQL NULL 等值的零行更新和原生结果；SET／INSERT 的列序由 schema 决定，与原 SQL 一致。
+
 ## 3. 封装函数
 
 - 查询：`getAllScripts()`、`getEnabledScripts()`、`getScriptById(id)`、`getScriptByIdentity(namespace, identityName)`、`getLegacyScriptByIdentityName(identityName)`。
@@ -91,7 +93,18 @@ GM 值写入先校验 scriptId/key 并序列化，再取库和时间。已有记
 
 资源删除仅按 script_id 匹配，包含两种资源、NULL／空子 ID 和墓碑父资源。直接 replacement 继续先删再逐项写入，失败保留既有部分效果；真实 installer 沿用现有事务／通知／文件清理顺序。
 
+资源 upsert 先校验 scriptId/key/sourceUrl 与声明顺序，再取库和时钟。身份按 script_id/kind/key 只查 id，只读资源表，软删除的父脚本既不隐藏已有资源也不阻止插入；绑定保留未修剪的 scriptId/key/sourceUrl 原文。已有记录即使 ID 为 NULL 也走 UPDATE（与 NULL 等值不命中任何行，空字符串 ID 则命中自身），prepare 先于绑定求值，run 后通知并返回存储 ID，可空返回类型如实反映已有存储；两个分支的失败都在各自的 run 处原样抛出且不通知。缺失时才生成 UUID 并 INSERT，created_at／updated_at 复用同一时间。`replaceUserScriptResources` 总是先删后插，因此不经过 UPDATE 分支；真实 installer 沿用既有事务与通知缓冲。
+
 ## 5. 验证入口
+
+资源 upsert 的独立旧实现差分与真实调用方验证：
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-resource-upsert.test.ts tests/scripts/user-script-resource-upsert-callers.test.ts
+```
+
+专用 Electron 原生资源 upsert 套件由 `pnpm test:db` 和 `pnpm test:all` 串行执行。
 
 资源删除的独立旧实现差分与真实调用方验证：
 
