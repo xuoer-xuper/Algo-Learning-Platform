@@ -174,3 +174,6 @@ focused37/runtime15/native9 with12closed,
 all279files4964tests/UI23/build pass.
 1267sources/12reviewed and original D62 remain stable. The task ledger
 preserves first diagnostics and exact hook/remote acceptance.
+
+Final acceptance: work3fd7510, PR64, featureCI48242160910,
+squashacdbdbe, testedtreef02eaa13 and exact PR8CI48248189558 all pass. Phase3 stays open.

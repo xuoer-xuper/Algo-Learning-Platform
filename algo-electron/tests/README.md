@@ -39,6 +39,7 @@
   - GM 值删除以独立旧 SQL／完整 wrapper 对照两个原始绑定、原生结果和两次 changes；真实 Electron 专项验证空子 ID、墓碑父、只读错误和事务通知，实际 runtime 接线验证成功、缺失、失败及通知与缓存清理顺序。
   - GM 值写入以独立旧 SQL／完整 wrapper 对照 identity lookup 与两分支写入的 2/3/6 原始绑定、两次 ID 读取和 JSON／时钟／UUID 顺序；原生套件及实际 runtime 覆盖可空身份、事务、通知、克隆与缓存行为。
   - 脚本资源读取对照独立旧 SQL／完整 wrapper，验证 13 列原值、1/2 绑定、kind 分支与原排序；原生和实际 runtime 验证 BLOB／时间、空身份与材料化及逐脚本错误边界。
+  - 脚本资源删除对照独立旧 SQL／完整 wrapper，验证原始单绑定、原生结果和两次 changes 读取；真实替换／installer 回归保护部分写入、通知和文件清理顺序。
 - `docs/`
   - Markdown 相对链接、README 覆盖、README 内容质量、总索引覆盖和 `npm run` 脚本引用一致性检查。
 - `electron/`

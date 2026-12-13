@@ -204,3 +204,7 @@
 {"file": ".trellis/tasks/09-17-phase-3-main-process/a7k-verification-2026-12-08.md", "reason": "A7k permanent and remote acceptance ledger"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7k-resource-reads-design.md", "reason": "A7k reviewed raw13 projection, types and runtime read behavior"}
 {"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7k-resource-reads-design-review.md", "reason": "A7k independent design/spec GO and finite verification boundary"}
+{"file": ".trellis/spec/project/drizzle-user-script-resource-delete.md", "reason": "Activated A7l resource DELETE, numeric count and caller/event contracts"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/a7l-verification-2026-12-09.md", "reason": "A7l permanent and remote acceptance ledger"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7l-resource-delete-design.md", "reason": "A7l finite reviewed design and source provenance"}
+{"file": ".trellis/tasks/09-17-phase-3-main-process/research/a7l-resource-delete-design-review.md", "reason": "Independent A7l design/spec approval and activation conditions"}

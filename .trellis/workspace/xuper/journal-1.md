@@ -1491,3 +1491,38 @@ A7j完整集成通过，自动启动A7k资源读取。
 ### Next Steps
 
 - A7k资源读取按已审合同完成实现与完整验收，Phase3/PR8继续开放。
+
+
+## Session 42: 资源读取全门验收并继续资源删除
+<!-- trellis-session: v=2 fp=2ab61c3bd7e1fbf5 -->
+
+**Date**: 2026-12-09
+**Task**: 资源读取全门验收并继续资源删除
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7k完整集成通过，自动启动A7l资源删除。
+
+### Main Changes
+
+- 迁移资源列表两条SELECT，保留raw13、原始BLOB/三时间、nullable ID和原排序。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3fd7510b41fdbee67c4341f5eef5fa7f84dc1ee0` | refactor(scripts): 迁移脚本资源读取并保留原始数据与排序 |
+| `acdbdbef38bdf9ed4b6c28d3faa99f45fc622b09` | refactor(scripts): 迁移脚本资源读取并保留原始数据与排序 (#64) |
+
+### Testing
+
+- [OK] 独立FINAL_GO、完整types/lint/永久focused/native/runtime/all/UI/build、正常hooks/PR64/精确CI48248189558通过，详情见A7k ledger。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7l资源删除按已审合同完成实现与完整验收，Phase3/PR8继续开放。

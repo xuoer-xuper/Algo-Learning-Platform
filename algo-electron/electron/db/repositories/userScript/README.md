@@ -29,6 +29,8 @@
 
 - `resource-reads.ts`：既有连接上的两条资源列表查询，保留 kind 分支、1/2 原始绑定、13 列与两种排序；BLOB／三时间保持原值，ID 类型如实可空，既有 kind／encoding 类型由单一来源导出。
 
+- `resource-delete.ts`：既有连接上的单条资源删除，保留 scriptId 原始绑定与原生 RunResult；wrapper 保持两次 changes 读取、条件通知与原始数字返回。
+
 ## 3. 封装函数
 
 - 查询：`getAllScripts()`、`getEnabledScripts()`、`getScriptById(id)`、`getScriptByIdentity(namespace, identityName)`、`getLegacyScriptByIdentityName(identityName)`。
@@ -87,7 +89,18 @@ GM 值写入先校验 scriptId/key 并序列化，再取库和时间。已有记
 
 资源列表保留 NULL／空子 ID 和墓碑父资源，不归一化 BLOB、时间或 kind。runtime 继续独立处理每个脚本的资源加载错误；材料化仍按声明数量、顺序、URL、integrity 和 fetched_at 校验，require 使用原 utf8 解码，resource 使用原 base64 转换。读取兼容范围为已验收的 13 列物理 schema。
 
+资源删除仅按 script_id 匹配，包含两种资源、NULL／空子 ID 和墓碑父资源。直接 replacement 继续先删再逐项写入，失败保留既有部分效果；真实 installer 沿用现有事务／通知／文件清理顺序。
+
 ## 5. 验证入口
+
+资源删除的独立旧实现差分与真实调用方验证：
+
+```powershell
+cd algo-electron
+npx vitest run tests/db/user-script-resource-delete.test.ts tests/scripts/user-script-resource-delete-callers.test.ts
+```
+
+专用 Electron 原生资源删除套件由 `pnpm test:db` 和 `pnpm test:all` 串行执行。
 
 资源读取的独立旧实现差分与实际 runtime 接线：
 

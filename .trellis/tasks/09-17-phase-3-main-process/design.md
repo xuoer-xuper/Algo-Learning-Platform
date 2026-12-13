@@ -1127,3 +1127,7 @@ Keep the independently proven install recovery and interrupted-drag cleanup.
 ## A7k 脚本资源读取（2026-12-08 实施 GO）
 
 合同为 project/drizzle-user-script-resource-reads.md；两个显式 handle helper、raw13 projection 与原 ternary。保持 frozen13 schema 范围、NULL/空ID、墓碑父、原始内容及 raw timestamps；有限独立oracle/focused/native/actualruntime，不引入新成本工程。
+
+## A7l 脚本资源删除（2026-12-09 实施 GO）
+
+合同为project/drizzle-user-script-resource-delete.md。显式handle helper返回原生RunResult，wrapper仅import/initializer替换；维持单个原始绑定与两次changes访问，直接replacement无新增事务，persistUserScriptInstall沿用既有事务/事件/文件边界。有限oracle/focused/native/caller验证。

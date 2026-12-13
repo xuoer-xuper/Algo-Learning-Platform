@@ -3,6 +3,7 @@ import { getDb } from '../connection'
 import { nowMillis } from '../../shared/time'
 import { emitDataChanged } from '../../shared/dataEvents'
 import { deleteUserScriptValueRow } from './userScript/value-delete'
+import { deleteUserScriptResourceRows } from './userScript/resource-delete'
 import {
   findUserScriptValueIdentityRow,
   prepareInsertUserScriptValueRow,
@@ -190,9 +191,7 @@ export function listUserScriptResources(
 }
 
 export function deleteUserScriptResources(scriptId: string): number {
-  const result = getDb()
-    .prepare('DELETE FROM user_script_resources WHERE script_id = ?')
-    .run(scriptId)
+  const result = deleteUserScriptResourceRows(getDb(), scriptId)
   if (result.changes > 0) emitDataChanged(['scripts'])
   return result.changes
 }
