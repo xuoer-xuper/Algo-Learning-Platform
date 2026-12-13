@@ -47,6 +47,7 @@ import { IPC_CHANNELS } from '../../src/shared/constants/channels'
 import type {
   UserScriptCodeView,
   UserScriptOpenEditorResult,
+  UserScriptRecord,
   UserScriptSaveInput,
 } from '../../src/shared/types/scripts'
 
@@ -60,14 +61,6 @@ interface RegisterScriptsIpcOptions {
   getUserScriptInstallRegistry?: () => PendingUserScriptInstallRegistry | null
   getUserScriptRemoteInstaller?: () => UserScriptRemoteInstaller | null
   getUserScriptUpdateService?: () => UserScriptUpdateService | null
-}
-
-interface UserScriptSummary {
-  id: string
-  name: string
-  enabled: boolean
-  site_ids_json: string | null
-  has_file: boolean
 }
 
 /*
@@ -154,9 +147,16 @@ export function registerScriptsIpc(options: RegisterScriptsIpcOptions = {}): voi
       }
     }
 
-    const response = decision.existing
-      ? await showImportConfirmation(parent, decision.versionComparison)
-      : 0
+    let response: number
+    if (decision.action === 'update' && decision.existing?.id === null) {
+      const copyResponse = await showMissingIdImportConfirmation(parent)
+      if (copyResponse !== 0) return null
+      response = 1
+    } else {
+      response = decision.existing
+        ? await showImportConfirmation(parent, decision.versionComparison)
+        : 0
+    }
     if (response === 2) return null
     const importDecision =
       decision.existing && response === 1
@@ -270,6 +270,9 @@ export function registerScriptsIpc(options: RegisterScriptsIpcOptions = {}): voi
             installer.clear(installId)
             return { status: 'stale' as const }
           }
+        }
+        if (decision.action === 'update' && decision.existing?.id === null) {
+          throw new Error('同身份脚本缺少 ID，无法更新；请另存为本地副本。')
         }
         const validatorsApply = installValidatorsApply(
           decision,
@@ -417,7 +420,7 @@ function installValidatorsApply(
   return target.url === source.url || target.url === final.url
 }
 
-function toUserScriptSummary(script: ReturnType<typeof getAllScripts>[number]): UserScriptSummary {
+function toUserScriptSummary(script: ReturnType<typeof getAllScripts>[number]): UserScriptRecord {
   return {
     id: script.id,
     name: script.name,
@@ -437,6 +440,22 @@ function getLiveParentWindow(
   } catch {
     return null
   }
+}
+
+async function showMissingIdImportConfirmation(parent: BrowserWindow | null): Promise<number> {
+  const options: MessageBoxOptions = {
+    type: 'question',
+    title: '导入用户脚本',
+    message: '同身份脚本缺少 ID，无法更新；请另存为本地副本。',
+    buttons: ['另存为本地副本', '取消'],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true,
+  }
+  const result = parent
+    ? await dialog.showMessageBox(parent, options)
+    : await dialog.showMessageBox(options)
+  return result.response
 }
 
 async function showImportConfirmation(

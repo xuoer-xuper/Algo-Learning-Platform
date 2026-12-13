@@ -22,6 +22,7 @@
 - URL 必须是 HTTPS、无 userinfo、命中站点域名和登录 pattern；多个凭据时 fail closed，等待 B4.4 的显式账户选择。
 - 主进程只发送一次性 `oj-credentials:fill` payload 到 `ojPreload`；preload 再校验当前 URL 后填入用户名和密码，绝不自动提交表单。
 - 页面导航、SPA 原位导航、reload、销毁和异步解密均有 generation/stale guard，旧页面结果不会写入新页面。
+- 按列表顺序选择首个 URL／登录规则匹配的站点；若该站点 ID 为 NULL，捕获和填充在调用 Vault 前停止，不改选后面的重叠域站点。不得把 NULL 转成表示全量查询的 `undefined`；待处理选择、捕获和填充载荷仍只使用字符串身份。
 
 ## 3. 安全边界
 

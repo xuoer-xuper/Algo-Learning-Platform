@@ -1,4 +1,4 @@
-import type { SiteImportPreview } from '../../../../src/shared/types/sites'
+import type { SiteConfigReadRecord, SiteImportPreview } from '../../../../src/shared/types/sites'
 export interface SiteConfigData {
   id: string
   name: string
@@ -31,10 +31,13 @@ export interface SiteConfigRow {
   is_builtin: number
 }
 
+export type SiteConfigReadData = SiteConfigReadRecord
+export type SiteConfigReadRow = Omit<SiteConfigRow, 'id'> & { id: string | null }
+
 export interface SitesExportData {
   version: number
   exportedAt: number
-  sites: SiteConfigData[]
+  sites: SiteConfigReadData[]
 }
 
 export interface ImportPreviewResult {
@@ -43,7 +46,9 @@ export interface ImportPreviewResult {
   error?: string
 }
 
-export function rowToSite(row: SiteConfigRow): SiteConfigData {
+export function rowToSite(row: SiteConfigRow): SiteConfigData
+export function rowToSite(row: SiteConfigReadRow): SiteConfigReadData
+export function rowToSite(row: SiteConfigReadRow): SiteConfigReadData {
   return {
     id: row.id,
     name: row.name,

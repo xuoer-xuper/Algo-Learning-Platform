@@ -1,4 +1,4 @@
-import type { NoteItem } from './notesTypes'
+import type { NoteCreatedItem, NoteItem } from './notesTypes'
 import type { ProblemRecord } from '@shared/types/problem'
 import type { ProblemDetailView } from './problemTypes'
 
@@ -54,7 +54,7 @@ export function listNotesByProblem(problemId: string): Promise<NoteItem[]> {
   return window.api.notes.listByProblem(problemId)
 }
 
-export function createProblemNote(problemId: string): Promise<NoteItem> {
+export function createProblemNote(problemId: string): Promise<NoteCreatedItem> {
   return window.api.notes.create({
     problemId,
     title: '未命名笔记',

@@ -3,6 +3,7 @@ import {
   getAllScripts,
   getScriptById,
   type UserScript,
+  type UserScriptRead,
 } from '../db/repositories/userScriptRepository'
 import { getUserScriptUpdateState } from '../db/repositories/userScriptRuntimeRepository'
 import { logger, type Logger } from '../shared/logger'
@@ -113,6 +114,10 @@ export class UserScriptUpdateService {
     const scripts = this.dependencies.getAllScripts()
     const results: UserScriptUpdateResult[] = []
     for (const script of scripts) {
+      if (!hasNonNullScriptId(script)) {
+        results.push(toResult(script, 'skipped'))
+        continue
+      }
       if (!this.shouldCheck(script, force)) {
         results.push(toResult(script, 'skipped'))
         continue
@@ -413,7 +418,7 @@ function fileNameFromUrl(value: string): string {
 }
 
 function toResult(
-  script: UserScript,
+  script: UserScriptRead,
   status: UserScriptUpdateResultStatus,
 ): UserScriptUpdateResult {
   return {
@@ -423,4 +428,9 @@ function toResult(
     previousVersion: script.version,
     version: script.version,
   }
+}
+
+// This is stored-ID narrowing only; non-null strings keep their existing rules.
+function hasNonNullScriptId(script: UserScriptRead): script is UserScript {
+  return script.id !== null
 }

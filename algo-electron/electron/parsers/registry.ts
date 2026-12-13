@@ -47,12 +47,13 @@ export function getAdapterForUrl(url: string): ProblemParserAdapter | null {
   if (!site) return null
 
   const adapterId = site.adapter || site.id
-  const customAdapter = customParserAdapters.get(adapterId)
+  const customAdapter = adapterId === null ? undefined : customParserAdapters.get(adapterId)
   if (customAdapter && (!customAdapter.match || customAdapter.match(url))) {
     return customAdapter
   }
 
-  const runtimeAdapter = getRuntimeAdapter(adapterId) ?? getRuntimeAdapterForUrl(url)
+  const runtimeAdapter =
+    (adapterId === null ? undefined : getRuntimeAdapter(adapterId)) ?? getRuntimeAdapterForUrl(url)
   if (!runtimeAdapter?.matchProblem(url)) return null
 
   return {
@@ -67,19 +68,20 @@ export function parseUrl(url: string): ProblemIdentity | null {
   if (!site) return null
 
   const adapterId = site.adapter || site.id
-  const customAdapter = customParserAdapters.get(adapterId)
+  const customAdapter = adapterId === null ? undefined : customParserAdapters.get(adapterId)
   if (customAdapter && (!customAdapter.match || customAdapter.match(url)) && customAdapter.parse) {
     const identity = customAdapter.parse(url)
     if (identity) return identity
   }
 
-  const runtimeAdapter = getRuntimeAdapter(adapterId) ?? getRuntimeAdapterForUrl(url)
+  const runtimeAdapter =
+    (adapterId === null ? undefined : getRuntimeAdapter(adapterId)) ?? getRuntimeAdapterForUrl(url)
   if (runtimeAdapter?.matchProblem(url)) {
     const identity = runtimeAdapter.parseProblem(url, { url })
     if (identity) return identity
   }
 
-  if (site.problemUrlPatterns?.length) {
+  if (site.id !== null && site.problemUrlPatterns?.length) {
     return parseConfigUrl(url, site.id, site.domains, site.problemUrlPatterns)
   }
 

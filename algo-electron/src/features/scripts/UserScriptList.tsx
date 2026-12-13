@@ -1,3 +1,5 @@
+import { useId } from 'react'
+import { isUserScriptId, userScriptIdReason, userScriptListKey } from '@shared/user-script-id'
 import { Button, Empty, IconButton } from '../../components/ui'
 import type { UserScriptRecord } from '@shared/types/scripts'
 import type { ScriptSite } from './types'
@@ -41,6 +43,7 @@ export function UserScriptList({
   onEdit,
   onDelete,
 }: UserScriptListProps) {
+  const reasonIdPrefix = useId()
   return (
     <div className="scripts-body">
       <div className="scripts-toolbar">
@@ -78,12 +81,14 @@ export function UserScriptList({
             </tr>
           </thead>
           <tbody>
-            {scripts.map((script) => {
+            {scripts.map((script, index) => {
               const selectedSitesText = formatSelectedSites(script, sites)
+              const actionable = isUserScriptId(script.id)
+              const reasonId = actionable ? undefined : `${reasonIdPrefix}-${index}`
 
               return (
                 <tr
-                  key={script.id}
+                  key={userScriptListKey(script.id, index)}
                   className={script.enabled ? 'scripts-row' : 'scripts-row scripts-row-off'}
                 >
                   <td className="scripts-col-status">
@@ -91,7 +96,12 @@ export function UserScriptList({
                       type="checkbox"
                       className="scripts-check"
                       checked={script.enabled}
-                      onChange={(e) => onToggle(script.id, e.target.checked)}
+                      disabled={!actionable}
+                      aria-label={`${script.enabled ? '停用' : '启用'}脚本 ${script.name}`}
+                      aria-describedby={reasonId}
+                      onChange={(e) => {
+                        if (isUserScriptId(script.id)) onToggle(script.id, e.target.checked)
+                      }}
                       title={script.enabled ? '停用脚本' : '启用脚本'}
                     />
                   </td>
@@ -101,6 +111,11 @@ export function UserScriptList({
                       <div className="scripts-name-text">
                         <span className="scripts-name">{script.name}</span>
                         {script.has_file && <span className="scripts-path">本地托管</span>}
+                        {!actionable && (
+                          <span id={reasonId} className="scripts-action-reason">
+                            {userScriptIdReason(script.id)}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </td>
@@ -108,14 +123,27 @@ export function UserScriptList({
                     {selectedSitesText}
                   </td>
                   <td className="scripts-actions">
-                    <Button size="sm" variant="ghost" icon="edit" onClick={() => onEdit(script)}>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      icon="edit"
+                      disabled={!actionable}
+                      aria-describedby={reasonId}
+                      onClick={() => {
+                        if (isUserScriptId(script.id)) onEdit(script)
+                      }}
+                    >
                       配置
                     </Button>
                     <IconButton
                       icon="trash"
                       title="移除脚本"
                       danger
-                      onClick={() => onDelete(script.id)}
+                      disabled={!actionable}
+                      aria-describedby={reasonId}
+                      onClick={() => {
+                        if (isUserScriptId(script.id)) onDelete(script.id)
+                      }}
                     />
                   </td>
                 </tr>

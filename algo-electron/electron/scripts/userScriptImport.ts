@@ -18,7 +18,7 @@ export interface UserScriptIdentity {
 }
 
 export interface ExistingUserScriptIdentity {
-  id: string
+  id: string | null
   namespace?: string | null
   identityName: string
   version?: string | null

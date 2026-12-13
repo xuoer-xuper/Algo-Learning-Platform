@@ -62,7 +62,7 @@ jobs:
             ${{ runner.os }}-electron-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: node scripts/install-ci-dependencies.mjs
 
       - name: Run core guard
         run: pnpm run test:core
@@ -108,7 +108,7 @@ jobs:
             ${{ runner.os }}-electron-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: node scripts/install-ci-dependencies.mjs
 
       - name: Run Electron startup smoke
         run: pnpm run test:electron
@@ -152,7 +152,7 @@ jobs:
             ${{ runner.os }}-electron-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: node scripts/install-ci-dependencies.mjs
 
       - name: Run automated validation
         run: pnpm run test:all
@@ -201,7 +201,7 @@ jobs:
             ${{ runner.os }}-electron-builder-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: node scripts/install-ci-dependencies.mjs
 
       - name: Build and inspect packaged main process
         run: pnpm run build:check
@@ -257,7 +257,7 @@ jobs:
             ${{ runner.os }}-electron-builder-
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: node scripts/install-ci-dependencies.mjs
 
       - name: Build candidate without publishing
         run: pnpm run build:win

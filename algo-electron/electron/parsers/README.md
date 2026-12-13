@@ -64,6 +64,7 @@
 
 - 新站点提交监测不要放回 `parsers/`，应放到 `adapters/sites/{site}/`。
 - `parseUrl()` 必须尊重站点启用状态。
+- 域名匹配保留列表中的首条结果，包括 ID 为 NULL 的行；仍先尝试该行的显式 adapter 和原 URL adapter 兜底。只有最后的配置 pattern 分支在 ID 为 NULL 时停止，避免向 coach／session 传递无效 platform，不改选后续重叠域站点。
 - 启用站点来源统一通过 `enabledSites.ts`，不要在调用方复制内置域名兜底。
 - 用户配置 pattern 解析统一通过 `configPattern.ts`，不要在 registry 或 renderer 中重复占位符解析。
 - 标题清洗不能覆盖有效人工标题，覆盖逻辑以 `shouldReplaceScrapedTitle()` 为准。

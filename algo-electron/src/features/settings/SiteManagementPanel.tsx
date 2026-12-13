@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
+import { isSiteId, siteListKey } from '@shared/site-id'
 import { Button, ConfirmDialog, IconButton } from '../../components/ui'
 import { useIpcQuery } from '../../hooks/useIpcQuery'
 import { useIpcQueryError } from '../../hooks/useIpcQueryError'
@@ -15,7 +16,7 @@ import {
   toggleSiteEnabled,
 } from './settingsApi'
 import type { NewSiteDraft } from './siteManagementTypes'
-import type { SiteConfigRecord, SiteImportPreview } from '@shared/types/sites'
+import type { SiteConfigReadRecord, SiteConfigRecord, SiteImportPreview } from '@shared/types/sites'
 
 const EMPTY_SITE_DRAFT: NewSiteDraft = {
   id: '',
@@ -26,6 +27,7 @@ const EMPTY_SITE_DRAFT: NewSiteDraft = {
 }
 
 export function SiteManagementPanel() {
+  const reasonIdPrefix = useId()
   const query = useIpcQuery(loadSiteConfigs, [], { tables: ['sites'] })
   const sites = query.data ?? []
   useIpcQueryError(query.error, '站点列表读取')
@@ -38,13 +40,14 @@ export function SiteManagementPanel() {
   const [newSiteDraft, setNewSiteDraft] = useState<NewSiteDraft>(EMPTY_SITE_DRAFT)
   const [newSiteError, setNewSiteError] = useState('')
   /** 待删除站点（ConfirmDialog 打开态，替代原生 confirm） */
-  const [pendingDelete, setPendingDelete] = useState<SiteConfigRecord | null>(null)
+  const [pendingDelete, setPendingDelete] = useState<SiteConfigReadRecord | null>(null)
 
   const loadSites = () => {
     void query.refetch()
   }
 
-  const handleToggleSite = async (id: string, enabled: boolean) => {
+  const handleToggleSite = async (id: string | null, enabled: boolean) => {
+    if (!isSiteId(id)) return
     await toggleSiteEnabled(id, enabled)
     loadSites()
   }
@@ -198,33 +201,51 @@ export function SiteManagementPanel() {
         />
       )}
       <div className="site-list">
-        {sites.map((s) => (
-          <div key={s.id} className={s.enabled ? 'site-item' : 'site-item site-item-off'}>
-            <div className="site-info">
-              <span className="site-name">{s.name}</span>
-              <span className="site-domains">{s.domains.join(', ')}</span>
+        {sites.map((s, index) => {
+          const actionable = isSiteId(s.id)
+          const reasonId = `${reasonIdPrefix}-${index}`
+          return (
+            <div
+              key={siteListKey(s.id, index)}
+              className={s.enabled ? 'site-item' : 'site-item site-item-off'}
+            >
+              <div className="site-info">
+                <span className="site-name">{s.name}</span>
+                <span className="site-domains">{s.domains.join(', ')}</span>
+                {!actionable && (
+                  <span id={reasonId} className="site-action-reason">
+                    站点 ID 缺失或无效，无法启用、禁用或删除。
+                  </span>
+                )}
+              </div>
+              <div className="site-actions">
+                <Button
+                  size="sm"
+                  className={s.enabled ? 'site-toggle enabled' : 'site-toggle'}
+                  title={s.enabled ? '点击禁用该站点' : '点击启用该站点'}
+                  disabled={!actionable}
+                  aria-describedby={actionable ? undefined : reasonId}
+                  onClick={() => handleToggleSite(s.id, !s.enabled)}
+                >
+                  {s.enabled ? '已启用' : '已禁用'}
+                </Button>
+                {!s.isBuiltin && (
+                  <IconButton
+                    icon="trash"
+                    danger
+                    title="删除站点"
+                    className="site-delete"
+                    disabled={!actionable}
+                    aria-describedby={actionable ? undefined : reasonId}
+                    onClick={() => {
+                      if (isSiteId(s.id)) setPendingDelete(s)
+                    }}
+                  />
+                )}
+              </div>
             </div>
-            <div className="site-actions">
-              <Button
-                size="sm"
-                className={s.enabled ? 'site-toggle enabled' : 'site-toggle'}
-                title={s.enabled ? '点击禁用该站点' : '点击启用该站点'}
-                onClick={() => handleToggleSite(s.id, !s.enabled)}
-              >
-                {s.enabled ? '已启用' : '已禁用'}
-              </Button>
-              {!s.isBuiltin && (
-                <IconButton
-                  icon="trash"
-                  danger
-                  title="删除站点"
-                  className="site-delete"
-                  onClick={() => setPendingDelete(s)}
-                />
-              )}
-            </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
       <ConfirmDialog
         open={pendingDelete !== null}
@@ -237,7 +258,7 @@ export function SiteManagementPanel() {
         onConfirm={() => {
           const target = pendingDelete
           setPendingDelete(null)
-          if (target) void deleteSiteConfig(target.id).then(loadSites)
+          if (target && isSiteId(target.id)) void deleteSiteConfig(target.id).then(loadSites)
         }}
         onCancel={() => setPendingDelete(null)}
       />

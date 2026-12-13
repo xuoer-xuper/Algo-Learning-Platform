@@ -1,6 +1,6 @@
 import fs from 'node:fs'
-import { getEnabledScripts, type UserScript } from '../db/repositories/userScriptRepository'
-import { getEnabledSites, type SiteConfigData } from '../db/repositories/siteRepository'
+import { getEnabledScripts, type UserScriptRead } from '../db/repositories/userScriptRepository'
+import { getEnabledSites, type SiteConfigReadData } from '../db/repositories/siteRepository'
 import {
   isUserScriptUrlExcluded,
   matchesUserScriptUrl,
@@ -12,8 +12,8 @@ import { logger } from '../shared/logger'
 const log = logger.scope('userscript')
 
 interface UserScriptServiceDependencies {
-  getEnabledScripts: () => UserScript[]
-  getEnabledSites: () => SiteConfigData[]
+  getEnabledScripts: () => UserScriptRead[]
+  getEnabledSites: () => SiteConfigReadData[]
   fileExists: (filePath: string) => boolean
   readFile: (filePath: string) => string
 }
@@ -26,7 +26,7 @@ interface PersistedMatchRules {
 }
 
 interface CachedUserScriptDefinition {
-  script: UserScript
+  script: UserScriptRead
   rules: PersistedMatchRules
   siteIds: string[]
   requires: UserScriptResourceReference[]
@@ -43,13 +43,13 @@ const defaultDependencies: UserScriptServiceDependencies = {
 export class UserScriptService {
   private readonly dependencies: UserScriptServiceDependencies
   private cachedDefinitions: CachedUserScriptDefinition[] | null = null
-  private cachedEnabledSites: SiteConfigData[] = []
+  private cachedEnabledSites: SiteConfigReadData[] = []
 
   public constructor(dependencies: Partial<UserScriptServiceDependencies> = {}) {
     this.dependencies = { ...defaultDependencies, ...dependencies }
   }
 
-  public getMatchingScripts(url: string): UserScript[] {
+  public getMatchingScripts(url: string): UserScriptRead[] {
     return this.getMatchingScriptsWithMeta(url).map((entry) => entry.script)
   }
 
@@ -93,12 +93,12 @@ export class UserScriptService {
     log.debug('runtime-cache-refreshed', { count: definitions.length })
   }
 
-  public getEnabledScriptsSnapshot(): UserScript[] {
+  public getEnabledScriptsSnapshot(): UserScriptRead[] {
     return this.getCachedDefinitions().map((definition) => definition.script)
   }
 
   public getMatchingScriptsWithMeta(url: string): Array<{
-    script: UserScript
+    script: UserScriptRead
     requires: UserScriptResourceReference[]
     resources: Array<UserScriptResourceReference & { name: string }>
   }> {
@@ -113,7 +113,7 @@ export class UserScriptService {
     const definitions = this.getCachedDefinitions()
     if (definitions.length === 0) return []
     const results: Array<{
-      script: UserScript
+      script: UserScriptRead
       requires: UserScriptResourceReference[]
       resources: Array<UserScriptResourceReference & { name: string }>
     }> = []
@@ -155,7 +155,7 @@ export class UserScriptService {
     return this.cachedDefinitions ?? []
   }
 
-  private readScriptCode(script: UserScript): string {
+  private readScriptCode(script: UserScriptRead): string {
     if (script.file_path && this.dependencies.fileExists(script.file_path)) {
       try {
         return this.dependencies.readFile(script.file_path)
@@ -171,7 +171,7 @@ export class UserScriptService {
   }
 }
 
-function parsePersistedRules(script: UserScript): PersistedMatchRules | null {
+function parsePersistedRules(script: UserScriptRead): PersistedMatchRules | null {
   const matches = parseStringArray(script.match_urls_json)
   const includes = parseStringArray(script.include_rules_json)
   const excludes = parseStringArray(script.exclude_rules_json)
@@ -193,7 +193,7 @@ function parseStringArray(value: string): string[] | null {
 function matchesExplicitSiteBinding(
   domain: string,
   siteIds: readonly string[],
-  enabledSites: readonly SiteConfigData[],
+  enabledSites: readonly SiteConfigReadData[],
 ): boolean {
   return siteIds.some((siteId) => {
     const site = enabledSites.find((candidate) => candidate.id === siteId)

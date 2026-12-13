@@ -24,6 +24,12 @@
 - 支持保存图片附件并返回 Markdown 相对路径。
 - 支持安全解析附件路径。
 - 支持删除单条笔记或题目关联笔记。
+- 正文、图片、附件解析、删除的文件路径读取共用 `db/repositories/notes/file-path.ts`；标题/类型更新委托 `db/repositories/notes/title-type.ts`，最终删除委托 `db/repositories/notes/delete.ts`。这些写入保留原连接、时钟、文件顺序及两次 `changes` 判断。
+- 正文更新委托 `db/repositories/notes/content.ts`，单行 CTE 保留四个原始绑定；路径查询仍在 catch 外，文件、时钟、字数、SQL 和通知顺序不变。正文不读 `changes`，成功的零变更仍通知并返回 true。
+- 创建写入委托 `db/repositories/notes/create.ts`，立即准备的工厂保留九个绑定，以及文件、字数、prepare、第二次输入读取、run、通知、第三次输入读取的顺序；不读取原生结果，成功零变更仍返回原构造对象。失败不补偿已写文件，SQL 回滚也不恢复文件。
+- 三个完整读取委托 `db/repositories/notes/reads.ts`，分别保持一个、零个、一个原生参数，列表仅按更新时间倒序；墓碑、孤立记录和空 ID 均保留。三时间列保持原值，service 仍返回原九字段。详情仅在缓存为假值时回读文件，保留完整旧标题头，不修复缓存或字数。
+- 读取类型允许可空 ID 与任意字符串类型；创建返回的 ID 仍为字符串。批量删除经私有 `deleteStoredNote`，空 ID 仍先执行原生等值查询，缺失即返回 false；不会跳过查询掩盖数据库错误。只有注入的不可能“NULL 参数却查到行”才在文件操作前明确报错，公开删除输入不变。
+- 标题/类型只更新 DB 元数据，不改 Markdown 或附件的路径、内容；保留原生绑定、错误与调用方事务语义。
 
 `noteAssetProtocol.ts`：
 
@@ -87,11 +93,19 @@ DB 中的 `content` 是正文缓存；Markdown 文件是外部编辑器可直接
 
 ## 6. 测试入口
 
-当前没有独立 notes 单元测试。修改后至少运行：
+文件路径查询以独立旧 SQL/orchestration oracle 对照；真实 Electron 应用测试验证隔离 SQLite、Markdown 和附件，不以 mock 文件系统代替原生验收：
 
 ```powershell
 cd algo-electron
-node node_modules\typescript\bin\tsc --noEmit
+pnpm test:db
+pnpm test:all
 ```
 
-涉及文件读写时需要手测创建、编辑、插图、删除和外部打开目录。
+`tests/db/notes-file-path-reads.test.ts` 覆盖查询、调用顺序和异常；
+`tests/db/notes-title-type-writes.test.ts` 以独立原 SQL 对照标题/类型更新、原生结果和事件顺序；
+`tests/db/notes-delete-writes.test.ts` 复用原删除编排 oracle，验证单条原生删除、文件先行、NULL 列表及批量部分成功；
+`tests/db/notes-content-writes.test.ts` 以独立原 UPDATE 和不变的正文编排 oracle 验证四个绑定、原生结果、catch 边界及文件先行语义；
+`tests/db/notes-create-writes.test.ts` 以独立原 INSERT 和创建编排 oracle 验证九个绑定、立即 prepare、三次输入读取、结果/事件和文件部分成功；
+`tests/electron/notes-file-path-storage.test.ts` 由 DB 门启动真实应用，不运行于 Vitest 的 Electron double。
+真实应用测试同时验证标题/类型更新不改 Markdown 和附件。数据库事务回滚不恢复已写入或删除的文件；现有双存储部分成功和保存结果问题不属于这些查询迁移的修复范围。
+涉及文件读写时仍需手测创建、编辑、插图、删除和外部打开目录。

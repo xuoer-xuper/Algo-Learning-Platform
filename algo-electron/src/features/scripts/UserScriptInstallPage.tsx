@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { Button, Icon, Skeleton } from '../../components/ui'
 import {
   cancelRemoteUserScriptInstall,
@@ -26,6 +26,8 @@ export function UserScriptInstallPage({ installId, onClose }: UserScriptInstallP
   const preview = invalidatedPreviewFor === installId ? undefined : previewQuery.data
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const blockedReasonId = useId()
+  const blockedUpdate = preview?.action === 'update' && preview.existingScriptId === null
 
   useEffect(() => {
     if (query.error || previewQuery.error) setError('读取远程脚本失败，请稍后重试。')
@@ -51,6 +53,7 @@ export function UserScriptInstallPage({ installId, onClose }: UserScriptInstallP
 
   const finish = async (action: UserScriptInstallAction) => {
     if (busy) return
+    if (action === 'install' && blockedUpdate) return
     setBusy(true)
     setError(null)
     try {
@@ -198,18 +201,28 @@ export function UserScriptInstallPage({ installId, onClose }: UserScriptInstallP
           {error}
         </p>
       )}
+      {blockedUpdate && (
+        <p id={blockedReasonId} className="script-install-boundary">
+          同身份脚本缺少 ID，无法更新；请另存为本地副本。
+        </p>
+      )}
       <div className="script-install-actions">
         {preview && (
           <Button
-            variant={riskyOverwrite ? 'secondary' : 'primary'}
-            disabled={busy}
+            variant={riskyOverwrite || blockedUpdate ? 'secondary' : 'primary'}
+            disabled={busy || blockedUpdate}
+            aria-describedby={blockedUpdate ? blockedReasonId : undefined}
             onClick={() => void finish('install')}
           >
             {installLabel}
           </Button>
         )}
         {preview?.action === 'update' && (
-          <Button variant="secondary" disabled={busy} onClick={() => void finish('copy')}>
+          <Button
+            variant={blockedUpdate ? 'primary' : 'secondary'}
+            disabled={busy}
+            onClick={() => void finish('copy')}
+          >
             另存为本地副本
           </Button>
         )}

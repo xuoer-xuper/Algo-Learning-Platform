@@ -55,6 +55,7 @@ app
     globalThis.__ALP_SCREENSHOT_MOUSE_CAPTURE__ = { ignore: true, updates: 0 }
 
     await win.loadFile(htmlPath)
+    if (process.env.ALP_SCREENSHOT_TRANSPARENT !== 'true') win.center()
     win.show()
     win.focus()
     win.webContents.focus()

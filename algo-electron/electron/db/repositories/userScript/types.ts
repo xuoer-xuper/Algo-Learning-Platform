@@ -37,6 +37,9 @@ export interface UserScriptRow extends Omit<
   noframes: number
 }
 
+export type UserScriptRead = Omit<UserScript, 'id'> & { id: string | null }
+export type UserScriptReadRow = Omit<UserScriptRow, 'id'> & { id: string | null }
+
 type OptionalMetadataField =
   | 'include_rules_json'
   | 'exclude_rules_json'

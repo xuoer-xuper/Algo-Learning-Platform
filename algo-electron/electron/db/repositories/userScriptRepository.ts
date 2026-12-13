@@ -1,5 +1,7 @@
 export type {
   UserScript,
+  UserScriptRead,
+  UserScriptReadRow,
   UserScriptRow,
   UserScriptUpdateInput,
   UserScriptWriteInput,

@@ -16,6 +16,7 @@ import {
   type UserScriptRuntimeScriptSnapshot,
 } from './userScriptRuntimeProtocol'
 import { errorMessage } from '../shared/errors'
+import type { UserScript, UserScriptRead } from '../db/repositories/userScript/types'
 
 interface UserScriptRuntimeDependencies {
   userScriptService: Pick<
@@ -69,6 +70,12 @@ export class UserScriptRuntime {
       const nextValues = new Map<string, Map<string, unknown>>()
       const nextResources = new Map<string, UserScriptResource[]>()
       for (const script of this.dependencies.userScriptService.getEnabledScriptsSnapshot()) {
+        if (script.id === null) {
+          this.dependencies.logger.warn('userscript.runtime-script-id-missing', {
+            scriptName: script.name.slice(0, 256),
+          })
+          continue
+        }
         try {
           nextValues.set(
             script.id,
@@ -159,6 +166,7 @@ export class UserScriptRuntime {
       resources: Array<UserScriptResourceReference & { name: string }>
     },
   ): UserScriptRuntimeScriptSnapshot[] {
+    if (!hasNonNullScriptId(script)) return []
     const materialized = materializeResources(metadata, this.resourcesByScript.get(script.id) ?? [])
     if (!materialized) {
       this.dependencies.logger.warn('userscript.runtime-resource-cache-invalid', {
@@ -197,6 +205,11 @@ export class UserScriptRuntime {
       },
     ]
   }
+}
+
+// This narrows only stored nullability, not the separate runtime/IPC ID policies.
+function hasNonNullScriptId(script: UserScriptRead): script is UserScript {
+  return script.id !== null
 }
 
 function scriptRevision(

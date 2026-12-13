@@ -34,6 +34,7 @@
 - `@exclude` 与 `@exclude-match` 始终优先于站点绑定和正向 metadata；坏 JSON、未知/禁用站点和非法 URL 均 fail closed。
 - 匹配成功后按 `file_path` 读取脚本文件，并返回保留 URL fragment 完整性声明的 `@require`、`@resource` metadata。
 - 不注册 IPC，不打开文件对话框，不直接处理导入/删除。
+- 读取／缓存保留可空 ID 定义，规则、文件和 metadata 的处理顺序不变；仅 runtime 在获得执行身份的边界跳过 NULL，不提前从 service 列表过滤。
 
 `userScriptMetadata.ts`：
 
@@ -52,6 +53,7 @@
 
 `UserScriptRuntime.ts`：
 
+- child values/resources 水合前和 snapshot 构建入口仅跳过 NULL ID；每次 refresh 对每个已接纳空行记录一次有界警告，generation/finally通知保持。正常相邻脚本仍可执行，其他字符串的旧校验不改变。
 - `UserScriptService.refresh()` 后只在主进程缓存脚本代码、规则、站点快照和 grant；导航热路径不直接查询 SQLite。
 - 每次 frame 导航生成 nonce/generation，快照只经 OJ 专用同步 IPC 进入固定 preload，不进入 shell renderer。
 - `GM_getValue`/`GM_setValue`/`GM_deleteValue`/`GM_listValues` 与 `GM_info`、`GM_addStyle`、`unsafeWindow` 严格按 `@grant` 作为词法参数提供；未授权名称为 `undefined`，`@grant none` 不获得特权 API。
@@ -87,6 +89,8 @@
 用户脚本 repository 的内部说明见 `electron/db/repositories/userScript/README.md`。
 
 导入确认使用原生父窗口对话框，不新增 renderer 浮层：升级/同版本默认覆盖，降级/未知版本默认取消，所有分支都可另存为关闭自动更新的本地副本。`scripts:save` 只允许修改显示名和站点绑定，不能从 renderer 改写身份、版本、文件路径或源码。
+
+首次 canonical／legacy 匹配到 NULL ID 时仍保留该目标。本地仅提供另存副本／取消；远程先执行已有 stale 检查，再拒绝空 ID 更新并保留预览暂存。直接 installer 在原更新分支内拒绝 NULL，保持外层文件准备、事务和失败清理；空 ID 活动记录继续保护共享文件引用。批量更新为每个空行返回真实名称／版本的 skipped 结果和可空 ID，不读取更新状态或请求网络；所有操作输入、执行身份和成功结果保持字符串。
 
 ## 4. 核心函数
 

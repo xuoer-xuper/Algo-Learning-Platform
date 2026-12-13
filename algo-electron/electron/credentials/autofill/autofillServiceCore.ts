@@ -1,4 +1,4 @@
-import type { SiteConfigData } from '../../db/repositories/siteRepository'
+import type { SiteConfigReadData } from '../../db/repositories/siteRepository'
 import type { CredentialAutofillValue } from '../credentialVaultCore'
 import { resolveCredentialAutofillTarget, type CredentialAutofillTarget } from './autofillPolicy'
 import type { OjCredentialFillPayload } from './credentialAutofillBridge'
@@ -20,7 +20,7 @@ export interface AutofillWebContents {
 }
 
 export interface CredentialAutofillDependencies {
-  getSites: () => SiteConfigData[]
+  getSites: () => SiteConfigReadData[]
   listCredentials: (siteId: string) => CredentialSummary[]
   getForAutofill: (credentialId: string) => Promise<CredentialAutofillValue | null>
   selectCredential?: (
@@ -93,10 +93,12 @@ export class CredentialAutofillCoordinator {
       this.filledKeys.delete(contents.id)
       return false
     }
+    const siteId = target.siteId
+    if (siteId === null) return false
 
     let credentials: CredentialSummary[]
     try {
-      credentials = this.dependencies.listCredentials(target.siteId)
+      credentials = this.dependencies.listCredentials(siteId)
     } catch {
       return false
     }
@@ -107,7 +109,7 @@ export class CredentialAutofillCoordinator {
     let credential: CredentialSummary | undefined = credentials[0]
     if (credentials.length > 1) {
       const selectedId = await this.dependencies.selectCredential?.(contents, {
-        siteId: target.siteId,
+        siteId,
         pageUrl: url,
         credentials,
       })
@@ -116,7 +118,7 @@ export class CredentialAutofillCoordinator {
       credential = credentials.find((entry) => entry.credentialId === selectedId)
     }
     if (!credential) return false
-    const fillKey = `${url}\n${target.siteId}\n${credential.credentialId}`
+    const fillKey = `${url}\n${siteId}\n${credential.credentialId}`
     if (this.filledKeys.get(contents.id) === fillKey) return false
 
     let autofill: CredentialAutofillValue | null
@@ -130,7 +132,7 @@ export class CredentialAutofillCoordinator {
     if (
       !autofill ||
       autofill.credentialId !== credential.credentialId ||
-      autofill.siteId !== target.siteId
+      autofill.siteId !== siteId
     )
       return false
 

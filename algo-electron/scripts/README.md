@@ -8,6 +8,12 @@ draft creation, downloaded-asset verification and separately authorized publicat
 
 ## Entrypoints
 
+- `install-ci-dependencies.mjs`: runs the frozen pnpm install for CI, with at most
+  two retries for the confirmed Electron/node-gyp connect-timeout signature. Other
+  failures stop immediately and the final nonzero status is preserved. It neither
+  skips lifecycle/integrity checks nor retries tests. See
+  [the install contract](../../.trellis/spec/project/ci-dependency-install.md).
+
 - `release-cli.mjs`: strict stage/argument parsing, safe child-process execution and environment checks.
 - `release-guards.mjs`: exact Git/package/changelog/CI identities, evidence schemas, ASAR/version/YAML/hash validation.
 - `release-workflow.mjs`: metadata preparation, serial build evidence, explicit tag push, draft verification and publication.

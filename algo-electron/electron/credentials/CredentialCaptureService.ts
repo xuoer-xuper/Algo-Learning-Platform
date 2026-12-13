@@ -103,7 +103,9 @@ export class CredentialCaptureService {
       const windowId = this.captureHost?.getWindowId(contents)
       if (!windowId) return false
 
-      const existing = this.vault.list(site.id).find((entry) => entry.username === username) ?? null
+      const siteId = site.id
+      if (siteId === null) return false
+      const existing = this.vault.list(siteId).find((entry) => entry.username === username) ?? null
       let isUpdate = false
       if (existing) {
         const current = await this.vault.getForAutofill(existing.credentialId)
@@ -123,7 +125,7 @@ export class CredentialCaptureService {
       const captureId = randomUUID()
       const prompt: CredentialCapturePrompt = {
         captureId,
-        siteId: site.id,
+        siteId,
         siteName: site.name,
         username,
         displayName: existing?.displayName ?? null,
@@ -136,7 +138,7 @@ export class CredentialCaptureService {
         windowId,
         contentsId,
         generation,
-        siteId: site.id,
+        siteId,
         username,
         password,
         prompt,

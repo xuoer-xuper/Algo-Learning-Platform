@@ -1,4 +1,5 @@
 import { formatForDisplay } from '@shared/time'
+import { isSiteId, siteListKey } from '@shared/site-id'
 import { useEffect, useState } from 'react'
 import { Button, ConfirmDialog, Empty, IconButton, Input, Skeleton } from '../../components/ui'
 import {
@@ -14,7 +15,7 @@ import {
 } from './settingsApi'
 import { useIpcQuery } from '../../hooks/useIpcQuery'
 import type { PlatformAccount } from '@shared/types/rating'
-import type { SiteConfigRecord } from '@shared/types/sites'
+import type { SiteConfigReadRecord } from '@shared/types/sites'
 import type { CredentialSummary } from '@shared/types/credentials'
 import type { CookieSafeSiteSummary } from '@shared/types/cookies'
 
@@ -23,12 +24,12 @@ interface CredentialsPageProps {
 }
 
 interface CredentialSiteState {
-  site: SiteConfigRecord
+  site: SiteConfigReadRecord
   credentials: CredentialSummary[]
   cookieSummary: CookieSafeSiteSummary | null
 }
 
-function loginUrlForSite(site: SiteConfigRecord): string {
+function loginUrlForSite(site: SiteConfigReadRecord): string {
   const homeUrl = site.homeUrl ?? `https://${site.domains[0] ?? ''}`
   const pattern = site.loginUrlPatterns?.find((value) => value.trim().length > 0)
   if (!pattern) return homeUrl
@@ -76,19 +77,19 @@ export function CredentialsPage({ onClose }: CredentialsPageProps) {
         loadCredentialSummaries(),
         Promise.all(
           sites.map(async (site) => {
+            if (!isSiteId(site.id)) return null
             try {
-              return [site.id, await loadCookieSummaryForSite(site.id)] as const
+              return await loadCookieSummaryForSite(site.id)
             } catch {
-              return [site.id, null] as const
+              return null
             }
           }),
         ),
       ])
-      const cookieMap = new Map(cookieSummaries)
-      const siteStates: CredentialSiteState[] = sites.map((site) => ({
+      const siteStates: CredentialSiteState[] = sites.map((site, index) => ({
         site,
         credentials: credentials.filter((credential) => credential.siteId === site.id),
-        cookieSummary: cookieMap.get(site.id) ?? null,
+        cookieSummary: cookieSummaries[index],
       }))
       return { siteStates }
     },
@@ -174,14 +175,23 @@ export function CredentialsPage({ onClose }: CredentialsPageProps) {
             {loading && <Skeleton rows={3} label="平台登录态读取中" />}
             {!loading && siteStates.length === 0 && <Empty compact>暂无站点配置</Empty>}
             <div className="site-list">
-              {siteStates.map(({ site, credentials, cookieSummary }) => (
-                <div key={site.id} className="site-item">
+              {siteStates.map(({ site, credentials, cookieSummary }, index) => (
+                <div key={siteListKey(site.id, index)} className="site-item">
                   <div className="site-info">
                     <span className="site-name">{site.name}</span>
                     <span className="site-domains">
-                      {cookieSummary?.has_cookies ? '已检测到持久登录态' : '未检测到登录 Cookie'} ·{' '}
-                      {credentials.length} 组凭据
+                      {!isSiteId(site.id)
+                        ? '登录 Cookie 状态不可用'
+                        : cookieSummary?.has_cookies
+                          ? '已检测到持久登录态'
+                          : '未检测到登录 Cookie'}{' '}
+                      · {credentials.length} 组凭据
                     </span>
+                    {!isSiteId(site.id) && (
+                      <span className="site-action-reason">
+                        站点 ID 缺失或无效，无法查询登录 Cookie。
+                      </span>
+                    )}
                   </div>
                   <div className="site-actions">
                     <Button

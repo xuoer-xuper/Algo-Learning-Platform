@@ -1,6 +1,6 @@
 import type { NewSiteDraft } from './siteManagementTypes'
 import type { PlatformAccount } from '@shared/types/rating'
-import type { SiteConfigRecord } from '@shared/types/sites'
+import type { SiteConfigReadRecord, SiteConfigRecord } from '@shared/types/sites'
 import type { RealtimeSubmissionStatus } from '@shared/types/submission'
 import type { OverviewStats } from '@shared/types/stats'
 import type {
@@ -77,7 +77,7 @@ export async function syncCodeforcesRatingProfile(handle: string): Promise<{
   return { result, account }
 }
 
-export function loadSites(): Promise<SiteConfigRecord[]> {
+export function loadSites(): Promise<SiteConfigReadRecord[]> {
   return window.api.sites.getAll()
 }
 
