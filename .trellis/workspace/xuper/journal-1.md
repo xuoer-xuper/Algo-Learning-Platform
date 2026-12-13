@@ -1491,3 +1491,76 @@ A7j完整集成通过，自动启动A7k资源读取。
 ### Next Steps
 
 - A7k资源读取按已审合同完成实现与完整验收，Phase3/PR8继续开放。
+
+
+## Session 42: 资源读取全门验收并继续资源删除
+<!-- trellis-session: v=2 fp=2ab61c3bd7e1fbf5 -->
+
+**Date**: 2026-12-09
+**Task**: 资源读取全门验收并继续资源删除
+**Branch**: `refactor/drizzle`
+
+### Summary
+
+A7k完整集成通过，自动启动A7l资源删除。
+
+### Main Changes
+
+- 迁移资源列表两条SELECT，保留raw13、原始BLOB/三时间、nullable ID和原排序。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `3fd7510b41fdbee67c4341f5eef5fa7f84dc1ee0` | refactor(scripts): 迁移脚本资源读取并保留原始数据与排序 |
+| `acdbdbef38bdf9ed4b6c28d3faa99f45fc622b09` | refactor(scripts): 迁移脚本资源读取并保留原始数据与排序 (#64) |
+
+### Testing
+
+- [OK] 独立FINAL_GO、完整types/lint/永久focused/native/runtime/all/UI/build、正常hooks/PR64/精确CI48248189558通过，详情见A7k ledger。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- A7l资源删除按已审合同完成实现与完整验收，Phase3/PR8继续开放。
+
+
+## Session 43: 脚本资源删除接续实施与本地验收
+<!-- trellis-session: v=2 fp=16d7258a2d1db946 -->
+
+**Date**: 2026-12-13
+**Task**: 脚本资源删除接续实施与本地验收
+**Branch**: `codex/drizzle-user-script-resource-delete`
+
+### Summary
+
+接续上一会话中断的A7l：补齐被登记但缺失的focused/native/caller三个测试文件，独立复核GO后修复两项测试强度缺口，本地全量门通过。
+
+### Main Changes
+
+- 仅迁移deleteUserScriptResources的单条DELETE；helper、冻结oracle与最小wrapper沿用上一会话写法，未改产品其他代码。
+- 新增focused36、Electron原生8与真实调用方16；一条用例钉住交给原生驱动的SQL原文，8个有限反例同时运行产品实现。
+- 同步规范、迁移状态、implement清单、验收台账与本切片说明；纳入被A7k台账链接的诊断文档。
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `bc612a7` | refactor(scripts): 迁移脚本资源删除并保留原生计数与通知顺序 |
+
+### Testing
+
+- [OK] 独立只读复核GO：MEDIUM（wrapper绕过helper不可检出）与LOW（反例未经产品代码）已修并以变异验证。
+- [OK] 逐层变异实测：谓词收窄focused31/native7失败；缓存changes focused18/native5失败；改回原生SQL focused1失败（修复前全绿）。
+- [OK] 两套TypeScript、lint、架构22/22、安全、文档通过；test:all 281文件5016项、29次Electron原生执行、UI23；build:check通过。
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- 正常hooks/立即push，特性CI、受测squash树与精确PR8集成CI通过后，从合并提交继续资源upsert（A7m）。

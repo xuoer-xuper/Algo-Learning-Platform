@@ -990,6 +990,18 @@ No active phase is complete merely because this slice is accepted.
 - [x] helper/最小wrapper/type导出与独立oracle/focused37通过，保留raw13/2或1绑定/两排序。
 - [x] native9/12closed与runtime15通过；精确runner/4README与旧断言保持。
 - [x] 独立FINAL_GO、完整2types/full lint/UTC329、父串行all279files4964tests/UI23/build通过；1267source/12reviewed/原D62保持。
-- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+- [x] work3fd7510正常hooks/立即push，PR64CI48242160910、squashacdbdbe同受测树f02eaa13、精确PR8CI48248189558通过；自动继续A7l。
 
 core拥有helper/wrapper/oracle/focused；第二实施拥有native/runtime；父拥有runner/README/spec/记录/Git及串行实际门，最多3活跃代理，无递归。
+
+## A7l 脚本资源删除（2026-12-09 实施 GO）
+
+- [x] 独立设计/规范GO、A7k精确集成与来源重核通过；从受测合并提交激活分支。
+- [x] helper/最小wrapper与独立oracle/focused36通过，保留单绑定、原生结果与两次changes读取；一条用例钉住交给原生驱动的SQL原文，8个有限反例同时运行产品实现。
+- [x] native8（62连接全关）/caller16通过；精确runner/Vitest排除/4README与全部旧断言保持。
+- [x] 独立只读复核GO（M1路由断言、L1反例接入产品已修）、完整2types/full lint/架构22/安全/文档、父串行all/UI23/build通过。
+- [ ] 正常hooks/立即push、精确featureCI/受测squash树/精确integration后下一项。
+
+2026-12-13接续中断的实施：上一会话只留下helper、oracle、最小wrapper与父代理的登记，被登记的三个测试文件缺失，本次按合同补齐；实测数字、变异表与首次失败见[验收台账](./a7l-verification-2026-12-09.md)。
+
+core拥有helper/wrapper/oracle/focused；第二实施拥有native/caller；父拥有runner/README/spec/记录/Git及串行实际门，最多3活跃代理，无递归。

@@ -433,3 +433,7 @@ A7i已通过PR62/精确CI48036493575。仅迁移setUserScriptValue的identity SE
 ### A7k：脚本资源读取（2026-12-08 实施 GO）
 
 仅迁移 listUserScriptResources 两条 SELECT，保留 kind 先分支、2/1 原始绑定、完整13列/两排序和原始 BLOB/三时间。schema-derived ID 如实可空；既有 kind/encoding 单一类型导出。runtime 产品和其加载/材料化错误阶段保持。前序精确集成、独立设计/规范及来源重核全部通过。
+
+### A7l：脚本资源删除（2026-12-09 实施 GO）
+
+仅迁移deleteUserScriptResources单条DELETE；保留scriptId原始绑定、native RunResult、两次changes读取与数字返回/通知顺序。资源替换的逐项和部分写入行为、真实installer的事务/事件/文件清理保持。A7k精确集成、独立设计/规范与来源重核已通过。

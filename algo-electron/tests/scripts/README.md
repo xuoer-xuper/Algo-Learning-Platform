@@ -6,6 +6,8 @@
 
 ## 2. 当前覆盖
 
+- `user-script-resource-delete-callers.test.ts`：真实资源替换验证空替换、逐项处理与失败后的部分效果；真实 installer 以旧资源命中删除失败，验证事务／通知以及新建和复用目标文件的清理边界。
+
 - `user-script-resource-runtime.test.ts`：真实 runtime 与仓库验证空 ID 资源仍可材料化、require 顺序、文本／二进制输出、fetched_at 为零，以及逐脚本读取失败与无效资源的既有处理。
 
 - `user-script-value-set-runtime.test.ts`：实际 runtime 与仓库验证新增／更新、NULL-ID 空更新后的缓存行为、SQL 失败、禁用脚本、通知先于普通缓存更新，以及重入刷新跳过克隆／缓存写入。克隆失败区分直接自动提交与逃逸外层事务的回滚语义。
